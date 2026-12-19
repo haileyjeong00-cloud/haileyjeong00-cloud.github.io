@@ -1650,6 +1650,7 @@ function renderToday(){
    ============================================================ */
 var EL_GEN=[1,2,3,4,0];  /* 목→화→토→금→수→목 */
 var EL_CTL=[2,3,4,0,1];  /* 목→토→수→화→금→목 */
+function roP(w){return hasBatchim(w)?'으로':'로';}
 function elRel(a,b){
   if(a===b)return 'same';
   if(EL_GEN[a]===b)return 'a_to_b';
@@ -2045,7 +2046,7 @@ function buildNewyearReport(s){
   h+='<div class="rep-kicker-row">'
     +'<span class="rep-big">'+yKicker+'</span>'
     +'<span class="rep-yearpill"><b>丁</b>火 · <b>未</b>土</span></div>';
-  h+='<p class="rep-p">'+yDescByGroup[yGrp]+' '+yBranchByGroup[bGrp]+' 내 일주 '+S_JA[s.dayStem]+B_JA[s.dayBranch]+' 기준으로는 '+S_JA[Y2027_STEM]+S_JA[mainStemOfBranch(Y2027_BRANCH)]+'이 '+ySip+'·'+bSip+'으로 들어오는 해예요.</p>';
+  h+='<p class="rep-p">'+yDescByGroup[yGrp]+' '+yBranchByGroup[bGrp]+' 내 일주 '+S_JA[s.dayStem]+B_JA[s.dayBranch]+' 기준으로는 천간 丁이 '+ySip+', 지지 未 정기가 '+bSip+roP(bSip)+' 들어오는 해예요.</p>';
   h+='<p class="rep-p">'+il.y2027+'</p>';
   h+='<div class="rep-keywords"><span class="rep-kw-k">2027 키워드</span>'+pills([yKicker,a.typeKo+' 사주',yongKo+' 보완',topM[0].label.replace(/\(.*$/,'')+' '+topM[0].mSip])+'</div>';
   h+='</div>';
@@ -2096,7 +2097,7 @@ function buildNewyearReport(s){
 
   /* 4. 월별 */
   h+='<div class="rep-sec">'+secHead('📅','2027 월별 흐름','입춘 2027.2 ~ 2028.1');
-  h+='<p class="rep-p">2027년 한 해를 세운 丁未와 월주 12개로 나눠, 용신·희신·기신과 내 일지의 합·충을 함께 봤어요. <b>'+topM.map(function(m){return m.label+'('+m.mSip+')';}).join(' · ')+'</b>은 힘이 실리는 달, <b>'+lowM.map(function(m){return m.label+'('+m.mSip+')';}).join(' · ')+'</b>은 여유를 둬야 하는 달이에요.</p>';
+  h+='<p class="rep-p">2027년 한 해를 세운 丁未와 월주 12개로 나눠, 용신·희신·기신과 내 일지의 합·충을 함께 봤어요. <b>'+topM.map(function(m){return m.label+' '+m.mSip;}).join(' · ')+'</b>은 힘이 실리는 달, <b>'+lowM.map(function(m){return m.label+' '+m.mSip;}).join(' · ')+'</b>은 여유를 둬야 하는 달이에요.</p>';
   h+='<div class="mchart"><span class="mchart-k">좋은 달</span><div class="mchart-row">';
   for(var ci=0;ci<ms.length;ci++){
     var cm=ms[ci],cls=cm.tone==='great'?'great':cm.tone==='good'?'good':cm.tone==='caution'?'caution':'plain';
