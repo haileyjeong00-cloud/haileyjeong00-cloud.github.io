@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
-<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세와 1:1 궁합 리포트는 결제 후 이 화면에서 바로 열람.">
+<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트, 01~09 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
 <title>당신의 사주</title>
 <style>
 /* ============================================================
@@ -934,11 +934,132 @@ footer .fin{border-top:1px solid var(--line-2);margin-top:11px;padding-top:10px;
   .order-step-n{color:#171322}
   .paid-cta,.order-view{color:#fff}
 }
+/* ---------- 선착순 할인 타이머 배너 ---------- */
+.deal-bar{
+  position:sticky;top:0;z-index:60;
+  display:flex;justify-content:center;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  pointer-events:none;
+  background:var(--bg);
+  box-shadow:0 12px 18px -18px rgba(36,31,26,.45);
+}
+.deal-pill{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:9px;
+  max-width:100%;min-height:44px;
+  padding:6px 7px 6px 17px;border:0;border-radius:99px;cursor:pointer;
+  font-family:inherit;color:#FFF4EC;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#8E4659,#B4596F 52%,#96465C);
+  box-shadow:0 14px 26px -18px rgba(120,40,60,.95), inset 0 1px 0 rgba(255,255,255,.30);
+  transition:transform .12s,filter .15s;
+}
+.deal-pill:active{transform:translateY(1px);filter:brightness(.97)}
+.deal-pill:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.deal-txt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-time{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:84px;padding:4px 11px;border-radius:99px;
+  background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.30);
+  font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;color:#fff;line-height:1.5;
+}
+@media (max-width:400px){
+  .deal-pill{font-size:12.5px;padding:5px 6px 5px 13px;gap:7px}
+  .deal-time{min-width:78px;font-size:13px;padding:3px 9px}
+}
+/* ---------- 이름 입력 ---------- */
+input[type=text]{
+  width:100%;appearance:none;-webkit-appearance:none;
+  font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:.01em;
+  color:var(--ink);background:var(--card-2);
+  border:1.5px solid var(--line);border-radius:14px;
+  padding:11px 13px;min-height:48px;
+}
+input[type=text]::placeholder{color:var(--muted);font-weight:500}
+input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+/* ---------- 연애사주 상품 카드 ---------- */
+.paid.paid-love{
+  border-color:rgba(182,90,114,.34);
+  background:linear-gradient(176deg,#FFF1F4 0%,var(--card) 38%,var(--card) 100%);
+}
+@media (prefers-color-scheme: dark){
+  .paid.paid-love{background:linear-gradient(176deg,#2C1B21 0%,var(--card) 40%,var(--card) 100%);}
+}
+.paid-love .paid-strip{background:linear-gradient(90deg,#B65A72,#FF8FA3 55%,#FFC08A)}
+.paid-love .paid-kicker{color:#A64962;letter-spacing:.12em}
+@media (prefers-color-scheme: dark){.paid-love .paid-kicker{color:#FF9DB3}}
+.price-wrap{margin-left:auto;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.price-wrap .price{margin-left:0}
+.price-orig{font-size:11px;font-weight:600;color:var(--muted);text-decoration:line-through;letter-spacing:.01em}
+.paid.unlocked .price-orig{display:none}
+.paid-love .paid-top .price{color:#A64962;background:#FDE7EC}
+@media (prefers-color-scheme: dark){.paid-love .paid-top .price{color:#FFB3C4;background:#3A2029}}
+.love-toc{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.paid .love-toc li{
+  display:flex;align-items:baseline;gap:11px;min-width:0;
+  padding:8px 2px;border-bottom:1px dashed var(--line);
+}
+.paid .love-toc li::before{content:none;display:none}
+.love-toc .n{
+  flex:0 0 auto;width:24px;font-family:var(--display);font-weight:400;
+  font-size:16px;line-height:1.2;color:#B65A72;font-variant-numeric:tabular-nums;
+}
+@media (prefers-color-scheme: dark){.love-toc .n{color:#FF9DB3}}
+.love-toc .t{min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.01em}
+.love-toc li:last-child{border-bottom:0}
+.paid-cta-love{
+  background:linear-gradient(135deg,#B65A72,#8E3F58 60%,#A64B63);
+  box-shadow:0 14px 26px -16px rgba(142,63,88,.95), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.love-price-note{margin:10px 16px 0}
+.paid.unlocked .love-price-note{display:none}
+.paid{scroll-margin-top:64px}
+.love-ch,.month{scroll-margin-top:64px}
+/* ---------- 연애사주 리포트 ---------- */
+:root{--love:#B65A72;--love-deep:#9C3F5A;--love-soft:#FDE7EC;--love-bg:#FFF3F6;--love-line:rgba(182,90,114,.28)}
+@media (prefers-color-scheme: dark){:root{--love:#FF9DB3;--love-deep:#FFB3C4;--love-soft:#3A2029;--love-bg:#2C1B21;--love-line:rgba(255,157,179,.30)}}
+.love-top .rep-badge{background:var(--love-soft);color:var(--love-deep)}
+.love-top .rep-tag{background:var(--love-soft);color:var(--love-deep)}
+.love-summary{margin-top:10px;border-color:var(--love-line);background:linear-gradient(165deg,var(--love-bg),var(--card-2) 82%)}
+.love-summary .rep-tipcell{background:var(--card);border-color:var(--love-line)}
+.love-summary .rep-tipcell span{color:var(--love-deep)}
+.love-quote{
+  margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--love);
+  background:var(--card);border-radius:0 12px 12px 0;
+  font-size:13px;font-weight:700;color:var(--ink);line-height:1.7;
+}
+.love-pillars{margin-top:10px}
+.love-ch .love-ch-head{display:flex;align-items:flex-start;gap:11px;margin:0 0 10px}
+.love-ch-n{
+  flex:0 0 auto;min-width:40px;font-family:var(--display);font-weight:400;
+  font-size:30px;line-height:.95;letter-spacing:-.02em;color:var(--love);
+  font-variant-numeric:tabular-nums;
+}
+.love-ch-t{margin:0;font-family:var(--display);font-weight:400;font-size:18px;line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
+.love-ch-s{margin:2px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55}
+.love-gauge{margin:2px 0 11px}
+.love-caution{border-color:rgba(232,69,47,.28);background:linear-gradient(165deg,var(--hwa-bg),var(--card-2) 82%)}
+.mcal-cell.is-static{cursor:default}
+.mcal-cell.is-static:hover{border-color:var(--line);box-shadow:none}
+.mcal-cell.is-static.great:hover{border-color:rgba(14,158,116,.42)}
+.mcal-cell.is-static.caution:hover{border-color:rgba(232,69,47,.32)}
+.love-mcal{margin-top:12px}
+.love-line{border-color:var(--love-line);background:linear-gradient(160deg,var(--love-bg),var(--card-2) 86%)}
+.love-line p{font-size:13.5px;font-weight:700;color:var(--ink)}
+.rep-card p.love-line-tip{font-size:11px;font-weight:500;color:var(--muted);margin-top:6px}
+.order-orig{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+<!-- ============ 선착순 할인 타이머 배너 ============ -->
+<div class="deal-bar" id="deal-bar">
+  <button class="deal-pill" type="button" id="deal-btn" data-product="love" aria-label="당신만을 위한 선착순 할인 · 연애사주 리포트 열기">
+    <span class="deal-txt" id="deal-txt">당신만을 위한 선착순 할인</span>
+    <span class="deal-time" id="deal-time" role="timer" aria-label="선착순 할인 남은 시간">00:15:00</span>
+  </button>
+</div>
 
 <header class="hero">
   <div class="logo" aria-hidden="true">🔮</div>
@@ -957,6 +1078,11 @@ footer .fin{border-top:1px solid var(--line-2);margin-top:11px;padding-top:10px;
       <div class="form-title">
         <h2 id="f-title">내 정보 넣기</h2>
         <span>양력 기준</span>
+      </div>
+
+      <div class="field">
+        <label for="name">이름 <span class="hint">선택 · 풀이와 할인 배너에 불러드려요</span></label>
+        <input type="text" id="name" name="name" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="예: 하늘">
       </div>
 
       <div class="field">
@@ -1049,6 +1175,35 @@ footer .fin{border-top:1px solid var(--line-2);margin-top:11px;padding-top:10px;
     <div class="paid-head" id="report">
       <h2>더 깊이 파보기</h2>
       <span class="line" aria-hidden="true"></span>
+    </div>
+
+    <div class="paid paid-love" id="paid-love" data-paid="love">
+      <div class="paid-strip" aria-hidden="true"></div>
+      <div class="paid-in">
+        <div class="paid-kicker">LOVE SAJU REPORT · 01~09</div>
+        <div class="paid-top">
+          <h3>내 연애의 모든 것<br>연애사주 리포트</h3>
+          <span class="price-wrap"><s class="price-orig" id="orig-love">정가 19,900원</s><span class="price" id="price-love">12,900원</span></span>
+        </div>
+        <ol class="love-toc" id="love-toc" aria-label="연애사주 리포트 목차">
+          <li><span class="n">01</span><span class="t">당신이 타고난 연애 성향</span></li>
+          <li><span class="n">02</span><span class="t">연애만 하면 드러나는 내면 결핍</span></li>
+          <li><span class="n">03</span><span class="t">당신이 만나게 될 사람</span></li>
+          <li><span class="n">04</span><span class="t">연애 시작 시기와 만남 장소</span></li>
+          <li><span class="n">05</span><span class="t">그 사람의 날 향한 첫인상</span></li>
+          <li><span class="n">06</span><span class="t">그 사람과의 결혼 가능성</span></li>
+          <li><span class="n">07</span><span class="t">반드시 피해야 할 악연</span></li>
+          <li><span class="n">08</span><span class="t">상대를 유혹할 수 있는 맞춤 비법</span></li>
+          <li><span class="n">09</span><span class="t">연애할 때 조심해야 하는 실수</span></li>
+        </ol>
+        <div class="locked" id="locked-love">
+          <div class="blur" id="blur-love" aria-hidden="true"></div>
+          <div class="cover"><span>결제하면 01~09 전체 열람</span></div>
+        </div>
+      </div>
+      <button class="paid-cta paid-cta-love" type="button" id="cta-love" data-product="love">내 다음 연애 상대 확인하기</button>
+      <p class="paid-note love-price-note"><b>선착순 할인</b> — 정가 19,900원 → 지금 12,900원. 위 타이머가 흐르는 동안의 할인가예요.</p>
+      <div class="paid-report" id="report-love" hidden></div>
     </div>
 
     <div class="paid" id="paid-newyear" data-paid="newyear">
@@ -1508,7 +1663,7 @@ var EL_TIP=[
 /* ============================================================
    3. 화면
    ============================================================ */
-var state={date:'2000-10-03',slot:-1,gender:''};
+var state={date:'2000-10-03',slot:-1,gender:'',name:''};
 var CUR=null;
 var saving=true;
 
@@ -3093,6 +3248,690 @@ function matchPreview(s,p){
 }
 
 /* ============================================================
+   5-2. 연애사주 리포트 (01~09)
+   ============================================================ */
+function escHtml(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function yangStemOfEl(el){return [0,2,4,6,8][el];}
+function loveStarTarget(s){return s.gender==='f'?'관성':(s.gender==='m'?'재성':'');}
+function isLoveStarSip(sip,s){
+  var t=loveStarTarget(s),g=sipGroup(sip);
+  return t?g===t:(g==='관성'||g==='재성');
+}
+function partnerInfo(s){
+  var a=analyzeSaju(s);
+  var de=S_EL[s.dayStem];
+  var isF=s.gender==='f',isM=s.gender==='m';
+  var starEl=isF?EL_CTL.indexOf(de):(isM?EL_CTL[de]:S_EL[mainStemOfBranch(s.dayBranch)]);
+  var starName=isF?'관성(官星)':(isM?'재성(財星)':'배우자궁');
+  var starSip=isF?'정관·편관':(isM?'정재·편재':'일지 본기');
+  var pStem=yangStemOfEl(starEl);
+  return {a:a,el:starEl,name:starName,sipLabel:starSip,pStem:pStem,
+    partnerSip:sipseong(s.dayStem,pStem),
+    meToPartner:sipseong(pStem,s.dayStem),
+    spouseSip:sipseong(s.dayStem,mainStemOfBranch(s.dayBranch)),
+    rel:elRel(starEl,de),isF:isF,isM:isM};
+}
+function loveTitles(rawName){
+  var nm=(rawName||'').trim();
+  var who=nm?escHtml(nm)+' 님이':'당신이';
+  return [
+    who+' 타고난 연애 성향',
+    '연애만 하면 드러나는 내면 결핍',
+    who+' 만나게 될 사람',
+    '연애 시작 시기와 만남 장소',
+    '그 사람의 날 향한 첫인상',
+    '그 사람과의 결혼 가능성',
+    '반드시 피해야 할 악연',
+    '상대를 유혹할 수 있는 맞춤 비법',
+    '연애할 때 조심해야 하는 실수'
+  ];
+}
+function loveTocHTML(rawName){
+  var t=loveTitles(rawName),h='',i;
+  for(i=0;i<t.length;i++){
+    h+='<li><span class="n">0'+(i+1)+'</span><span class="t">'+t[i]+'</span></li>';
+  }
+  return h;
+}
+
+/* --- 01. 일간 10종 — 타고난 연애 성향 --- */
+var LOVE_STEM=[
+ {title:'곧게 뻗는 큰 나무의 사랑',
+  love:'한번 마음이 꽂히면 직진하는 사람. 마음에 드는 사람이 생기면 친구·동료를 통해 자연스럽게 판을 깔고, 상대가 나에게 기대게 만드는 데 재능이 있어요. 연애에서도 "내가 이끌고 간다"는 리더 기질이 그대로 나와요.',
+  charm:'당당함과 책임감이 가장 큰 무기예요. 상대는 "이 사람과 있으면 큰일이 나도 알아서 해결될 것 같다"는 안정감을 느껴요. 솔직해서 밀당을 오래 못 하는데, 그 꾸밈없는 태도가 오히려 호감을 키워요.',
+  flaw:'주도권을 너무 빨리 쥐려다 상대가 숨차 할 수 있어요. "이렇게 하자"를 고르기 전에 "너는 어떻게 하고 싶어?"를 한 번 묻는 것만으로 관계의 온도가 크게 달라져요.'},
+ {title:'바람에 맞춰 휘는 덩굴의 사랑',
+  love:'좋아하는 사람 앞에서는 상대의 취향과 일정에 맞춰 주는 다정한 사람. 관계의 분위기를 읽는 눈치가 빨라 상대가 원하는 게 무엇인지 누구보다 먼저 알아채고 먼저 챙겨요. 겉은 순해 보여도 마음먹은 사람은 조용히 끝까지 잡아요.',
+  charm:'부드럽고 섬세한 공감이 무기예요. 상대의 말끝에 담긴 기분을 알아듣고 한 번 더 물어봐 주는데, 이게 사람을 오래 기억하게 해요. 함께 있으면 편안함을 주는 사람이에요.',
+  flaw:'상대에게 맞춰 주다 정작 내 속마음을 놓치기 쉬워요. "나는 이게 좋아"를 말로 꺼내는 연습을 해야 서운함이 쌓이지 않아요. 참다가 한 번에 터지는 패턴만 고치면 아주 오래 가요.'},
+ {title:'방에 들어오면 온도가 오르는 태양의 사랑',
+  love:'마음이 얼굴에 다 쓰여 있는 사람. 좋아하면 숨기지 못하고 표현이 시원시원해 상대가 안심하기 쉬워요. 첫눈에 반하는 일이 잦고, 연애를 시작하면 데이트 계획도 분위기도 내가 이끄는 타입이에요.',
+  charm:'밝음과 존재감이 무기예요. 어디에 놓여도 사람들의 시선이 모이고, 그 에너지에 끌려 상대가 먼저 다가오는 경우가 많아요. 뒤끝이 없는 성격도 큰 매력이에요.',
+  flaw:'뜨겁게 시작한 만큼 식는 속도도 빠르고, 기분 나쁜 날엔 말이 날카로워져요. 그날의 감정으로 결론을 내리지 말고 하루만 묵혔다가 이야기하는 습관이 오래가는 사랑의 비결이에요.'},
+ {title:'한 사람만 밝히는 등불의 사랑',
+  love:'여럿에게 두루 호감을 주기보다 한 사람에게 온도를 몰아주는 타입. 조용히 상대를 관찰하다가 필요한 타이밍에 딱 맞는 말을 건네요. 마음을 열기까지 시간이 걸리지만 한번 열면 오래오래 같은 자리를 지켜요.',
+  charm:'섬세한 관찰과 진심이 무기예요. 상대가 말하지 않은 배고픔과 기분까지 읽어 챙겨 주는데, 그런 세심함에 깊이 빠지는 사람이 많아요. 첫 느낌이 대개 맞는 편이라 상대도 그것을 본능적으로 알아요.',
+  flaw:'서운함을 말로 꺼내기보다 조용히 쌓아 두다 마음의 문을 닫아 버려요. "지금 그 말이 서운했어"를 그때그때 짧게 말하는 것만 배우면 훨씬 편안한 연애를 해요.'},
+ {title:'흔들리지 않는 산의 사랑',
+  love:'쉽게 마음을 열지 않지만 한 번 정하면 든든한 산이 되는 사람. 연애에서도 말보다 행동으로 보여 주고, 상대가 힘들 때 조용히 옆에 있어 주는 타입이에요. 표현은 느려도 책임감은 누구보다 묵직해요.',
+  charm:'말수는 적어도 한 번 한 약속은 지키고, 위기에서 오히려 침착해요. 상대는 당신 곁에서 "이 사람은 나를 버리지 않겠다"는 신뢰를 느껴요. 표정이 무뚝뚝해도 속은 누구보다 넓어요.',
+  flaw:'무뚝뚝한 태도와 느린 반응이 상대에게는 무관심으로 읽힐 수 있어요. 좋아하는 마음을 아껴 두지 말고 "오늘 너 보고 싶었어" 같은 한마디를 꼭 얹어 주세요. 그 한마디가 당신의 진심을 전달해 줘요.'},
+ {title:'품고 키우는 흙의 사랑',
+  love:'챙기고 돌보는 게 곧 사랑인 사람. 상대의 식사, 잠, 일정까지 세세하게 챙기고 기억해요. 속을 잘 드러내지 않아 마음을 읽기 어려워 보이지만, 한번 정 붙이면 끝까지 곁에 있어요.',
+  charm:'현실적이고 안정감 있는 다정함이 무기예요. "같이 있으면 살림이 잘 될 것 같다"는 기대를 주고, 상대가 지칠 때 묵묵히 받쳐 줘요. 알뜰하고 성실한 태도도 큰 매력이에요.',
+  flaw:'챙기는 마음이 잔소리로 들리거나, 서운함을 속으로 계산하다 갑자기 삐치기 쉬워요. 원하는 것을 구체적으로 말로 정리해 두고, 화날 때는 결론을 미루는 게 좋아요.'},
+ {title:'결단과 실행의 칼날 같은 사랑',
+  love:'좋아하면 직진, 마음에 들면 바로 행동으로 옮기는 사람. 밀고 당기는 긴장감을 즐기고, 확실하게 표현하는 편이라 상대가 헷갈릴 틈이 없어요. 어려 보여도 속은 의외로 순애보예요.',
+  charm:'결단력과 깔끔함이 무기예요. 좋아하는 사람에게는 시간과 노력을 아끼지 않고, 일이 잘 풀리게 앞장서는 모습에 상대가 끌려요. 뒤끝이 없고 솔직한 점도 좋은 점수예요.',
+  flaw:'직설적인 말이 상대에게 상처가 될 수 있고, 세게 밀 때일수록 상대는 위축돼요. 며칠 두고 생각한 뒤 차분히 얘기하는 것, 그리고 "내가 화난 게 아니라 걱정돼서 그래"처럼 감정을 풀어 설명하는 게 필요해요.'},
+ {title:'쉽게 열지 않고 오래 빛나는 보석의 사랑',
+  love:'좋아하는 티를 잘 안 내지만 신뢰가 쌓이면 누구보다 섬세하게 챙겨요. 기준이 높아 아무에게나 마음을 주지 않고, 한번 마음을 열면 좀처럼 닫지 않아요. 연락 빈도보다 한마디의 진심을 중요하게 봐요.',
+  charm:'정교한 심미안과 섬세함이 무기예요. 상대가 입고 온 옷, 머리 스타일의 작은 변화까지 알아보고 칭찬해 주는데 그 한마디에 마음이 녹아요. 자존심과 품격도 매력으로 보여요.',
+  flaw:'서운하면 말 대신 태도가 차가워지고, 그 차가움을 상대가 읽지 못해 오해가 쌓여요. "나 지금 좀 삐졌어"라고 애교 섞어 알려 주는 게 훨씬 빠른 해결책이에요.'},
+ {title:'넓게 흐르는 바다의 사랑',
+  love:'자유롭고 넓게, 함께 흘러가는 연애를 꿈꾸는 사람. 상대를 좁게 가두지 않고 큰 그림을 그려 주며, 유머와 여유가 있어 함께 있으면 세상이 넓어져요. 마음에 드는 사람에게는 스케일 크게 표현해요.',
+  charm:'넓은 그릇과 유연함이 무기예요. 사람들의 이야기를 다 받아 주면서도 중심을 잃지 않아 상대가 기대고 싶어져요. 새로운 걸 함께 해 보자고 할 때 가장 반짝여요.',
+  flaw:'구속하면 멀어지고 연락이 뜬금없이 길다가 잠잠해져 상대를 불안하게 해요. "바쁠 땐 연락이 뜸할 수 있어"를 미리 말해 두고, 각자의 공간을 인정해 달라고 솔직하게 부탁하면 오래가요.'},
+ {title:'스며들어 깊이 읽는 빗물의 사랑',
+  love:'조용하지만 깊게 스며드는 사랑을 해요. 상대의 감정을 잘 읽고 말없이 곁을 지키며, 한번 마음을 주면 오래 오래 기억해요. 좋아하는 사람 앞에서만 눈빛이 달라지는 타입이에요.',
+  charm:'감수성과 섬세한 관찰이 무기예요. 상대가 힘든 날 말없이 내미는 작은 위로가 깊이 닿아요. 조용한데 알 수 없는 분위기가 사람을 끌어당겨요.',
+  flaw:'혼자 생각이 많아지고 틀어박히기 쉬워 상대가 "내가 뭘 잘못했나" 오해하게 만들어요. 짧게라도 "내가 좀 생각이 많았어, 네 탓 아니야"라고 안부를 전하면 금방 풀려요.'}
+];
+
+/* --- 02. 일지 12종 — 연애만 하면 드러나는 내면 결핍 --- */
+var LOVE_DEFICIT=[
+ '한밤중에 혼자 생각이 많아지는 사람이에요. 낮에는 멀쩡해 보이는데 연애가 깊어질수록 "이 사람이 정말 나를 사랑하나"를 자꾸 확인하고 싶어져요. 답장 한 번이 늦어도 이유를 상상하며 불안해지니, 상대에게는 꼬투리 잡기로, 자신에게는 밤샘 생각으로 나타나요. "불안할 땐 확인해도 돼"라는 약속 한 마디가 이 결핍을 녹여요.',
+ '표현을 아끼고 참는 것이 미덕이라 배운 사람이에요. 서운해도 "괜찮아"를 먼저 말하고, 챙겨 줄수록 상대가 내 마음을 몰라 줘서 외로워져요. 돌아서서 혼자 삭이는 버릇이 사랑을 지치게 해요. 받은 것보다 세 배로 챙기고도 고맙다는 말 한 번 못 듣는 게 결핍의 정체예요.',
+ '먼저 시작하고 이끌어야 직성이 풀려요. 내가 방향을 정하고 상대가 따라오기를 은근히 바라는데, 상대가 자기 길을 가려 하면 "나를 덜 좋아하나" 싶어 불안해져요. 주도권을 내려놓는 연습, 그리고 내가 기대도 괜찮다는 믿음이 필요한 사람이에요.',
+ '분위기와 취향을 맞추느라 정작 내 취향을 말하지 못해요. 상대 기분을 눈치껏 살피다 지치고, 정작 서운한 건 못 내비쳐 쌓아 두었다가 한 번에 터져요. "나는 이게 좋아"를 편하게 말할 수 있는 상대, 내 부드러움을 당연하게 여기지 않는 사람을 만나야 해요.',
+ '겉은 쿨한 척하지만 속은 깊고 무거운 사람이에요. 화를 내거나 삐치는 대신 조용히 마음의 문을 닫아 버려서, 상대는 왜 멀어졌는지조차 몰라요. 변해 버릴까 봐 변화를 무서워하는 마음이 커요. "나 지금 불편해"라고 먼저 말해 주는 연습이 필요해요.',
+ '겉은 차분한데 속은 뜨거워서, 마음에 들면 과하게 몰두해요. 좋아하는 사람의 일거수일투족이 궁금해지고 관계가 내 생각대로 흘러가지 않으면 불안해요. 그 열정을 상대가 부담스러워할 수 있다는 걸 알면 조절이 쉬워져요. 뜨거운 마음의 60%만 먼저 보여 주세요.',
+ '기분이 얼굴에 그대로 나오고 화가 빠르게 올라요. 싸우면 그 자리에서 결론을 내야 직성이 풀리는데 상대는 그 속도를 못 따라와요. "지금 화났지만 네가 싫은 게 아니야"라고 한 박자 두고 말하면 관계가 훨씬 부드러워져요. 뒤끝 없는 게 유일한 무기인 사람이에요.',
+ '다정하고 현실적인데 속을 잘 보여 주지 않아요. 챙기고 돌보는 방식으로만 사랑을 표현하다가 상대가 표현을 안 하면 서운함을 혼자 삼켜요. "나도 안아 주고 싶어" 같은 솔직한 표현을 연습하면 더 가까워져요.',
+ '상황 파악이 빠르고 말이 통하는 사람이에요. 겉은 쿨하고 유연한데 마음이 상하면 재빨리 계산하고 거리를 둬요. 상대가 답을 안 주면 "됐어" 하고 마음부터 닫아 버리는 게 문제예요. 먼저 물어보고 기다려 주는 인내가 필요해요.',
+ '기준이 뚜렷하고 깔끔한 사람이에요. 좋아하는 것에는 섬세한데 싫은 건 분명히 말해 상대가 상처받기 쉬워요. 완벽한 상대를 찾다가 곁에 있는 사람의 다정함을 놓쳐요. "이 정도면 충분히 좋아"라고 자신에게 허락해 주세요.',
+ '의리와 책임감이 강해 연애를 시작하면 앞으로의 일까지 다 짊어지려 해요. 그 무게가 상대에게 부담이 되고, 정작 내 서운함은 "내가 참으면 돼"로 덮어요. 당신이 꼭 지켜야 할 것만 지켜도 충분하다는 걸 기억하세요.',
+ '감수성이 풍부하고 여유로운 사람이에요. 함께 있으면 마음이 편해지지만 그 편안함에 기대어 상대가 날 얼마나 아껴 주는지 확인하지 못해요. "요즘 어때?"를 먼저 물어 주는 작은 관심이 관계를 오래 지켜요.'
+];
+/* 배우자궁(일지 본기) 십신 — 속으로 바라는 사랑 */
+var LOVE_SIP_NEED={
+ '비견':'나와 닮은 동지 — 서로를 경쟁하지 않고 같은 편처럼 이해해 주는 사람을 원해요.',
+ '겁재':'자극과 승부 — 함께 있으면 나도 모르게 불타는, 당당한 사람에게 끌려요.',
+ '식신':'편안함과 즐거움 — 말없이도 마음이 놓이고 잘 먹고 잘 웃는 사람이 좋아요.',
+ '상관':'대화와 재치 — 말이 통하고 지루할 틈 없는 사람에게 약해요.',
+ '편재':'설렘과 기회 — 새로운 걸 함께 해 주고 세상을 넓혀 주는 사람을 원해요.',
+ '정재':'현실적 챙김 — 말보다 행동으로 챙겨 주고 함께 미래를 그려 주는 사람이 좋아요.',
+ '편관':'긴장과 카리스마 — "이 사람에게 나는 특별한가" 싶은 밀고 당김이 끌려요.',
+ '정관':'신뢰와 약속 — 예의를 지키고 책임감 있는, 안정적인 사람에게 마음을 줘요.',
+ '편인':'독특한 시선 — 남들이 못 보는 걸 보고 깊게 이야기하는 사람에게 끌려요.',
+ '정인':'포용과 안식 — 지친 날 기대고 싶고 다정하게 받아 주는 사람이 좋아요.'
+};
+/* 신강·신약 — 사랑에서 드러나는 결 */
+var LOVE_TYPE_LOVE={
+ strong:'타고난 기운이 넘쳐 사랑에서도 주도권을 쥐기 쉬워요. 내가 방향을 정하고 이끄는 힘이 좋지만, 상대가 숨차지 않게 속도를 조금 늦춰 주세요. "네가 하고 싶은 대로 해 봐"라는 한마디가 당신의 사랑을 더 크게 만들어요.',
+ weak:'나를 채워 줄 기운이 필요한 사람이라 사랑에서 기대고 싶은 마음이 커요. 좋아하는 사람에게 맞춰 주다 나를 잃지 않도록, 내가 받고 싶은 사랑을 말로 표현해 보세요. 당신을 단단하게 받쳐 주는 사람에게서 사랑이 잘 자라요.',
+ balanced:'오행이 고르게 균형을 이룬 사람이라 어느 한쪽으로 치우치지 않는 편안한 사랑을 해요. 다만 그 균형이 좋아하는 마음을 흐리게 만들 수 있으니, 설렘은 한 번 더 분명하게 표현해 주세요.'
+};
+
+/* 배우자궁 12 — 결핍을 달래는 한마디 */
+var LOVE_DEFICIT_FIX=[
+ '불안이 올라올 때는 상대에게 "지금 확인이 필요해"라고 말하고, 밤 대신 낮에 이야기하세요.',
+ '챙긴 만큼 "고마워"를 듣고 싶다고 솔직히 말해 보세요. 받는 연습이 필요해요.',
+ '결정을 상대에게 먼저 맡겨 보는 연습 — "오늘 데이트는 네가 정해 줘"가 관계를 부드럽게 해요.',
+ '원하는 것을 메모해 두었다가 하루에 한 가지씩 말로 꺼내 보세요.',
+ '불편한 마음이 3일 이상 이어지면 그때는 꼭 꺼내야 해요. "오늘 얘기 좀 하자"로 시작하세요.',
+ '좋아하는 마음의 열기를 운동·산책으로 나눠 주고, 연락은 상대의 리듬에 맞춰 보세요.',
+ '화가 올라오면 "10분만 진정하고 얘기하자" 말하고 물 한 잔을 마셔요.',
+ '하루에 한 번 "나도 네가 보고 싶었어"처럼 먼저 표현해 보세요.',
+ '답이 늦어도 24시간은 기다려 주기 — "됐어"를 한 번만 참아 보세요.',
+ '상대의 작은 단점은 "저건 나와 다른 점"으로 넘겨 주세요.',
+ '내 책임은 내 몫만 — 상대의 결정은 상대에게 맡기는 연습을 해요.',
+ '하루 한 번 "요즘 어때?"를 먼저 물어보고, 고마운 점을 한 가지 말해 주세요.'
+];
+/* 인연의 별과 내 일간의 오행 관계 */
+var LOVE_DESTINY={
+ a_to_b:'인연의 별이 내 일간에게 기운을 보태는 상생 구조예요. 상대가 나를 챙겨 주고 받쳐 주는 쪽이라 곁에 있으면 마음이 편해지고, 내가 그 사람을 믿고 기댈 수 있어요.',
+ b_to_a:'내 일간이 인연의 별에게 기운을 보내는 구조예요. 내가 먼저 다가가고 챙겨 주고 싶어지는 쪽이라 상대는 내 곁에서 안정감을 느껴요. 다만 내가 다 퍼 주지 않도록 속도 조절이 필요해요.',
+ a_ctl_b:'인연의 별이 내 일간을 다잡는 극(克)의 구조예요. 상대가 나에게 긴장과 자극을 주고 "이 사람에게 나는 특별한가" 싶은 밀고 당김이 생겨요. 표현이 세지면 내가 위축될 수 있으니 서운함을 미루지 말고 말로 꺼내세요.',
+ b_ctl_a:'내 일간이 인연의 별을 이끄는 구조예요. 내가 방향을 잡으면 관계가 빠르게 흘러가지만 표현이 세지면 상대가 주눅 들 수 있어요. 고르는 일은 상대에게 한 번 맡겨 주세요.',
+ same:'인연의 별과 내 일간이 같은 오행이에요. 말이 통하고 취향도 닮아 편하지만 같은 고집이 부딪히면 둘 다 안 물러서요. 한쪽이 먼저 다르게 움직여 보는 것이 열쇠예요.'
+};
+/* 첫 대화 주제 */
+var LOVE_TALK_TOPIC=[
+ '처음 대화는 "요즘 새로 해 보고 싶은 것"이나 "다음에 가 보고 싶은 곳"처럼 앞으로의 이야기로 열어 보세요. 성장 이야기가 서로의 눈을 반짝이게 해요.',
+ '처음 대화는 칭찬과 웃음으로 시작해 보세요. "오늘 분위기 정말 좋아요" 같은 밝은 한마디면 대화가 금방 뜨거워져요.',
+ '처음 대화는 익숙한 일상 이야기 — 동네 맛집, 어릴 적 이야기, 좋아하는 음식처럼 편안한 주제가 마음을 열어요.',
+ '처음 대화는 취향과 기준 이야기가 잘 통해요. 영화·전시·좋아하는 브랜드처럼 "이 사람은 무엇을 좋아하나"를 알아가는 질문이 좋아요.',
+ '처음 대화는 깊고 조용한 이야기 — 여행에서 본 것, 어린 시절 기억, 요즘 고민 같은 진솔한 주제가 스며들어요.'
+];
+/* 첫 연락 한 줄 */
+var LOVE_LINE=[
+ '“오늘 얘기 더 나누고 싶었는데 시간이 아쉬웠어요. 주말에 커피 한잔 어때요?”',
+ '“아까 말했던 그 카페 기억나세요? 다음엔 같이 가요.”',
+ '“오늘 같이 있어서 진짜 즐거웠어요! 다음에 또 봐요.”',
+ '“오늘 해 주신 그 얘기 계속 생각났어요. 잘 들어갔어요?”',
+ '“오늘 편하게 잘 챙겨 주셔서 고마웠어요. 다음엔 제가 맛있는 거 대접할게요.”',
+ '“오늘 드신 거 괜찮았어요? 내일도 잘 챙겨 먹어요.”',
+ '“오늘 솔직히 말해서 좀 더 가까워지고 싶었어요. 다음에 또 만나요.”',
+ '“오늘 그 옷 색 정말 잘 어울렸어요. 다음에 전시 같이 가요.”',
+ '“오늘 얘기는 짧았는데 왠지 자꾸 생각나요. 다음에 여유 있을 때 또 이야기해요.”',
+ '“오늘 얘기 들어 주셔서 고마웠어요. 잘 자요.”'
+];
+/* --- 03. 만나게 될 사람 --- */
+var LOVE_PARTNER_EL=[
+ '키가 크거나 늘씬한 인상, 눈이 맑고 표정이 싱그러운 사람이에요. 첫인상은 "좋은 동네에서 자란 듯"한 단정함이고, 머리카락이 길거나 움직임이 부드러워요. 차림새는 트렌디보다 깔끔한 셔츠·니트·운동화 같은 자연스러운 스타일이 잘 어울립니다.',
+ '피부가 밝고 눈빛이 반짝이며 웃을 때 얼굴 전체가 환해지는 사람이에요. 존재감이 커서 방에 들어오면 시선이 가요. 옷 색은 따뜻한 레드·코랄·오렌지, 액세서리로 포인트를 주는 화려한 스타일을 좋아합니다.',
+ '인상이 둥글고 듬직하며 말할 때 표정이 편안한 사람이에요. 유행보다 편한 옷을 즐기고 목소리가 낮고 차분해요. 데님·베이지·갈색 계열, 오래 입은 듯 자연스러운 차림에서 안정감이 느껴집니다.',
+ '이목구비가 또렷하고 피부가 하얗거나 분위기가 차갑게 느껴지는 사람이에요. 깔끔하고 단정한 헤어, 각 잡힌 코트·셔츠가 잘 어울려요. 말투가 간결하고 "이 사람은 기준이 있겠다" 싶은 품격이 있어요.',
+ '눈이 깊고 조용한 분위기, 어딘가 생각이 많아 보이는 사람이에요. 키가 크거나 몸이 유연하고 움직임이 조용해요. 네이비·블루·검정 계열, 재질이 부드러운 옷을 좋아하고 향수나 목소리로 기억되는 타입이에요.'
+];
+var LOVE_PARTNER_SIP={
+ '비견':'나와 비슷한 온도의 동료형. 자존심이 있고 자기 일에 자부심이 커요. 친구·동료로 지내다 사랑으로 번지는 경우가 많고, 직업은 전문직·연구·개발처럼 자기 분야가 뚜렷한 쪽이에요.',
+ '겁재':'자신감 넘치고 승부욕 있는 타입. 모임에서 분위기를 이끌고 운동·영업·사업처럼 판을 벌이는 일에 강해요. 다만 지출이 크고 고집이 세니 재정 관리를 함께 정해 두면 좋아요.',
+ '식신':'낙천적이고 편안한 사람. 잘 먹고 잘 웃고, 요리·교육·서비스·콘텐츠처럼 사람을 편하게 하는 일에 어울려요. 표현이 부드러워 곁에 있으면 마음이 놓여요.',
+ '상관':'말솜씨 좋고 재치 있는 사람. 디자인·방송·마케팅·기술처럼 재주를 파는 일에서 빛나요. 기분에 따라 말이 세질 수 있지만 미워서 그런 건 아니에요.',
+ '편재':'활동적이고 통 크며 사람을 끌어모으는 타입. 영업·사업·유통·투자처럼 흐름을 타는 일에 강해요. 여행과 새로운 경험을 좋아하고 마음이 넓어 상대를 잘 챙겨요.',
+ '정재':'성실하고 현실적인 사람. 월급·자산 관리에 강하고 약속한 돈은 제때 씁니다. 회계·금융·행정·요식업처럼 꾸준함이 돈이 되는 일에 어울려요. 결혼 생활을 함께 설계하기 좋은 타입이에요.',
+ '편관':'카리스마 있고 추진력이 센 사람. 조직·법조·경찰·스포츠처럼 강한 기운을 쓰는 일에서 두각을 보여요. 밀고 당기는 긴장감을 주지만 속은 의외로 외로움을 잘 타요.',
+ '정관':'예의 바르고 책임감 있는 사람. 조직·공직·교육·대기업처럼 규율 있는 자리에 잘 어울려요. 겉으로는 차갑게 보여도 한 가정을 책임지려는 마음이 깊어요.',
+ '편인':'독특하고 생각이 깊은 사람. 예술·연구·기획·심리·IT처럼 남과 다른 시선이 필요한 일에 강해요. 혼자만의 시간을 좋아하지만 그만큼 상대의 내면을 깊게 이해해요.',
+ '정인':'다정하고 포용력 있는 사람. 교육·상담·의료·복지처럼 사람을 돌보는 일이 어울려요. 말보다 마음으로 받쳐 주고 상대가 지칠 때 기대고 싶게 만드는 사람이에요.'
+};
+var LOVE_MEET=[
+ '배움과 성장이 있는 곳 — 직장·학교·스터디, 독서모임·강의, 공원 산책길, 스포츠 동호회. 봄·아침 시간에, 누군가를 소개받거나 함께 배우는 자리에서 인연이 열려요.',
+ '사람이 모이고 분위기가 뜨거운 곳 — 모임·파티·축제·공연장, 햇빛 드는 카페, 전망대. 낮 시간·여름에, 친구의 소개나 메신저·SNS로 연결된 자리에서 인연이 와요.',
+ '익숙하고 편안한 곳 — 동네 맛집·전통시장·카페, 직장·학교, 가족 모임, 여행지의 조용한 마을. 오후 시간·환절기에, 오래 알고 지내던 사람 사이에서 인연이 열려요.',
+ '정리되고 품격 있는 곳 — 전시관·미술관·북카페, 회사·계약 자리, 운동·헬스, 깔끔한 레스토랑. 저녁 시간·가을에, 일이나 취향을 통해 신뢰로 이어지는 인연이에요.',
+ '흐름과 사람이 오가는 곳 — 강변·바다·물가, 조용한 카페, 여행지, 온라인 모임·커뮤니티. 밤 시간·겨울에, 대화가 깊어지며 스며드는 인연이에요.'
+];
+var STAR_POS_TXT={
+ '년주':'년주(年柱) — 어릴 적 인연, 고향·가족 소개, 또는 먼 곳에서 오는 인연이에요. 나보다 연상이거나 나이 차가 조금 있는 사람일 수 있어요.',
+ '월주':'월주(月柱) — 직장·학교·사회 활동처럼 내 일상이 오가는 자리에서 만나요. 같은 동네·같은 업계일 가능성이 커요.',
+ '시주':'시주(時柱) — 일상의 작은 접점, 온라인·동호회, 또는 천천히 나중에 열리는 인연이에요.',
+ '년지':'년지(年支) — 가족·고향·오랜 지인을 통해 연결되는 인연이에요.',
+ '월지':'월지(月支) — 사회생활의 한가운데, 내가 열심히 하는 일 그 자리에서 인연이 열려요.',
+ '시지':'시지(時支) — 나만의 취미·일상의 접점, 또는 늦게 피는 인연이에요.'
+};
+function loveStarPositions(s){
+  var out=[],i;
+  var stems=[['년주',s.yearStem],['월주',s.monthStem]];
+  if(s.hourStem!==null)stems.push(['시주',s.hourStem]);
+  for(i=0;i<stems.length;i++){
+    if(isLoveStarSip(sipseong(s.dayStem,stems[i][1]),s))out.push(stems[i][0]);
+  }
+  var brs=[['년지',s.yearBranch],['월지',s.monthBranch]];
+  if(s.hourBr!==null)brs.push(['시지',s.hourBr]);
+  for(i=0;i<brs.length;i++){
+    if(isLoveStarSip(sipseong(s.dayStem,mainStemOfBranch(brs[i][1])),s))out.push(brs[i][0]);
+  }
+  return out;
+}
+
+/* --- 04. 2027 월별 연애 한마디 --- */
+var BR_LOVE_HEAD=[
+ '밤이 길어지고 마음이 깊어지는 달','천천히 쌓아 가는 인연이 돈독해지는 달','새싹처럼 설렘이 트이는 달','꽃 피듯 마음이 열리고 만남이 늘어나는 달',
+ '흐름이 바뀌고 새 인연이 들어오는 달','열기가 오르고 고백에 용기가 나는 달','햇살처럼 드러내고 표현이 빛나는 달','중심을 잡고 관계가 깊어지는 달',
+ '말이 통하고 사람이 모이는 달','정리되고 진심이 또렷해지는 달','신뢰가 쌓이고 약속이 굳어지는 달','물 흐르듯 스며들어 오래 남는 달'
+];
+var BR_LOVE_MONTH=[
+ '자수(子水)의 기운이 밤의 감수성을 깨워요. 늦은 시간의 진솔한 대화가 마음을 가깝게 하지만, 혼자 생각이 깊어지지 않게 안부를 먼저 물어보세요.',
+ '축토(丑土)의 기운이 현실과 안정을 불러와요. 약속을 지키고 작은 것을 챙기는 모습이 신뢰로 쌓이는 달이에요.',
+ '인목(寅木)의 기운이 새 시작을 밀어 올려요. 먼저 연락하고 먼저 약속을 잡는 쪽이 유리한 달이에요.',
+ '묘목(卯木)의 기운이 감수성과 매력을 살려요. 꽃·향·음악이 있는 자리에서 호감이 자연스럽게 번져요.',
+ '진토(辰土)의 기운이 변화의 문을 열어요. 새로운 모임·소개에 나가면 예상 밖의 인연을 만날 수 있어요.',
+ '사화(巳火)의 기운이 열정을 올려요. 마음이 앞서 말이 세지지 않게 온도만 살짝 낮추면 고백에 좋은 달이에요.',
+ '오화(午火)의 기운이 표현을 밝게 해요. 좋아하는 마음을 숨기지 말고 솔직하게 보여 주면 반응이 좋아요.',
+ '미토(未土)의 기운이 중심을 잡아 줘요. 관계의 틀이 잡히고 서로의 자리를 확인하는 달이에요.',
+ '신금(申金)의 기운이 대화를 활발하게 해요. 말이 통하는 상대와는 대화가 길어지며 가까워져요.',
+ '유금(酉金)의 기운이 기준을 또렷하게 해요. 진심이 통하는 사람과 아닌 사람이 분명히 갈리는 달이에요.',
+ '술토(戌土)의 기운이 신뢰를 깊게 해요. 약속을 지키는 모습 하나가 관계를 단단하게 굳혀요.',
+ '해수(亥水)의 기운이 감성을 적셔요. 조용한 대화와 여유가 오래 남는 인연을 만들어요.'
+];
+var LOVE_MONTH_TIP={
+ '비견':'솔직하게 마음을 표현하기 — 이 달은 내 쪽에서 먼저 말을 꺼내면 잘 통해요',
+ '겁재':'상대를 다른 사람과 비교하지 않기 — 질투가 올라오면 한 박자 쉬어 가기',
+ '식신':'맛있는 것을 함께 먹고 많이 웃기 — 편안한 매력이 그대로 통하는 달',
+ '상관':'재치는 좋지만 맞는 말도 한 박자 늦게 꺼내기',
+ '편재':'모임을 늘리되, 한 사람에게만 시선 주기',
+ '정재':'약속을 지키고 작은 챙김으로 신뢰를 쌓기',
+ '편관':'상대의 무심함을 추측하지 말고 직접 묻기',
+ '정관':'진지한 만남, 공식적인 자리로 한 걸음 나아가기',
+ '편인':'혼자만의 시간도 좋지만 짧게라도 안부 전하기',
+ '정인':'상대의 조언과 배려에 고마움을 표현하기'
+};
+
+/* --- 05. 그 사람의 날 향한 첫인상 --- */
+var LOVE_FIRST=[
+ '상대는 당신을 처음 볼 때 "키 크고 당당한, 뭔가 중심을 잡고 있는 사람"으로 느껴요. 말투가 또렷하고 결정을 잘 내리는 모습에 "이 사람은 믿을 수 있겠다"는 인상을 받아요. 다만 첫인상이 세서 "내게 관심이 있나?" 하고 조심스러워할 수 있으니, 처음엔 웃음을 한 번 더 보여 주세요.',
+ '상대는 "부드럽고 말이 통하는, 곁에 있으면 편한 사람"으로 기억해요. 눈을 잘 맞추고 상대 말을 끝까지 들어 주는 태도가 첫 만남에서 큰 점수를 얻어요. 다만 첫인상이 순해서 "누구에게나 다정한 사람"으로 보일 수 있으니, 좋아하는 기색은 조금만 더 분명히 보여 주세요.',
+ '상대는 당신을 "환하고 에너지가 넘치는, 시선을 끄는 사람"으로 느껴요. 웃을 때 표정이 확 밝아지고 분위기를 데우는 재주가 첫 만남부터 빛나요. 다만 너무 밝으면 "이 사람은 나 하나만 보지는 않겠다"는 생각이 들 수 있으니, 한 사람에게 집중하는 눈빛을 보여 주세요.',
+ '상대는 "조용한데 자꾸 궁금해지는 사람"으로 느껴요. 말수는 적어도 눈빛이 따뜻하고, 상대가 한 말을 기억했다가 나중에 챙겨 주는 모습에 마음이 열려요. 첫인상은 은은한 등불 같아서 시간이 갈수록 더 좋아져요.',
+ '상대는 "든든하고 믿음직스러운, 흔들리지 않는 사람"으로 느껴요. 말수는 적어도 한 번 한 말은 지킬 것 같은 인상이고, 급할 때 침착한 모습이 신뢰를 줘요. 다만 무뚝뚝해서 "차가운 사람"으로 오해받기 쉬우니, 먼저 미소와 인사를 건네 주세요.',
+ '상대는 "다정하고 살뜰한, 같이 있으면 살림이 잘 될 것 같은 사람"으로 느껴요. 상대의 작은 것까지 챙기는 태도가 첫인상부터 신뢰를 만들어요. 다만 첫 만남부터 너무 챙기면 부담이 될 수 있으니, 반은 듣고 반은 표현하는 온도를 지켜 주세요.',
+ '상대는 "결단력 있고 깔끔한, 냉정해 보일 만큼 또렷한 사람"으로 느껴요. 말이 간결하고 앞장서는 모습에 신뢰가 가지만, 직설적인 첫인상이 상대를 긴장하게 할 수 있어요. 처음에는 부드러운 말투와 웃음을 한 스푼 얹어 주세요.',
+ '상대는 "세련되고 기준이 높은, 쉽게 마음을 열지 않을 것 같은 사람"으로 느껴요. 깔끔한 차림과 섬세한 말투가 품격 있어 보이고, 알아보는 사람은 그 안의 다정함을 찾아내요. 첫인상이 차가울 수 있으니 칭찬 한마디를 먼저 건네면 굳어 있던 벽이 열려요.',
+ '상대는 "여유 있고 통이 큰, 함께 있으면 세상이 넓어지는 사람"으로 느껴요. 유머와 유연함으로 분위기를 살리고 대화가 막힘없이 이어지는 게 큰 매력이에요. 다만 첫인상이 쿨해서 "내가 특별한가?" 싶게 할 수 있으니, 관심을 말로 한 번 더 표현해 주세요.',
+ '상대는 "조용하고 신비로운, 왠지 마음을 읽힐 것 같은 사람"으로 느껴요. 말수는 적어도 상대의 감정을 알아봐 주는 눈빛이 깊은 인상을 남겨요. 첫인상은 잔잔한 호수 같아서 가까워질수록 빠져들게 되는 타입이에요.'
+];
+
+/* --- 06. 그 사람과의 결혼 가능성 --- */
+var LOVE_MARRIAGE_STYLE={
+ '비견':'동료 같은 부부. 서로 존중하며 각자의 일을 이어 가요. 역할을 나누고 경쟁하지 않으면 오래가는 결혼이에요.',
+ '겁재':'친구 같은 부부지만 힘의 균형이 중요해요. 재정과 결정권을 미리 나눠 두면 부딪힘이 줄어요.',
+ '식신':'편안하고 따뜻한 가정. 함께 먹고 여행 다니는 일상이 행복의 밑천이에요. 자녀와의 인연도 좋아요.',
+ '상관':'대화가 많은 활기찬 부부. 서로의 재주를 인정해 주면 웃음이 끊이지 않지만 말의 온도를 조절하는 게 관건이에요.',
+ '편재':'넓게 어울리고 활동적인 가정. 바깥일과 사람이 많아 바쁘지만 가족 시간을 따로 정해 두면 안정돼요.',
+ '정재':'성실하고 안정된 가정. 함께 살림을 설계하고 쌓아 가는 데 강해요. 돈 관리가 곧 사랑의 표현이 돼요.',
+ '편관':'서로를 단단하게 다잡아 주는 부부. 긴장감이 있지만 그만큼 끈끈해요. 집에서는 다그치지 않고 기대게 두면 좋아요.',
+ '정관':'예의와 신뢰가 있는 가정. 약속을 지키고 공식적인 자리를 소중히 여겨요. 안정적인 결혼 생활에 가장 어울리는 결이에요.',
+ '편인':'각자의 공간이 있는 부부. 혼자만의 시간을 인정해 주면 깊게 이해하는 관계가 돼요. 취미나 공부를 함께하면 더 가까워져요.',
+ '정인':'다정한 보살핌이 있는 가정. 서로 기대고 받쳐 주는 따뜻한 결혼이에요. 과한 기대만 정리하면 오래가요.'
+};
+var LOVE_REL_YEAR={
+ '충':'변동과 새 시작 — 약속·거주지가 바뀌기 쉬운 해예요.',
+ '육합':'관계가 깊어지는 해 — 만남·약속이 잘 이뤄져요.',
+ '삼합':'함께하는 기운이 살아나는 해 — 공통의 목표가 생겨요.',
+ '형':'서운함이 쌓이지 않게 말을 조심해야 하는 해예요.',
+ '해':'오해를 말로 풀어야 하는 해예요.',
+ '원진':'이유 없는 서운함이 올라올 수 있어요.',
+ '파':'계획이 틀어지기 쉬우니 여유를 두세요.',
+ '병존':'평소 패턴이 반복되는 해 — 한 번쯤 다르게 움직여 보세요.'
+};
+function loveMarriageScore(s,a,pi){
+  var sc=60,pc=s.counts[pi.el],notes=[];
+  if(pi.el===a.yong||pi.el===a.hee){sc+=9;notes.push('인연의 별이 용신·희신과 같은 기운이에요.');}
+  else if(pi.el===a.gi){sc-=9;notes.push('인연의 별이 기신과 겹쳐 조율이 필요한 기운이에요.');}
+  if(pc>=2){sc+=8;notes.push('인연의 별이 사주에 두 개 이상 들어 있어요.');}
+  else if(pc===1){sc+=4;notes.push('인연의 별이 사주에 한 개 들어 있어요.');}
+  else{sc-=2;notes.push('인연의 별이 원국에 드물어 들어오는 해에 크게 열려요.');}
+  var spEl=B_EL[s.dayBranch];
+  if(spEl===a.yong||spEl===a.hee)sc+=6;
+  else if(spEl===a.gi)sc-=5;
+  var pos=[['년지',s.yearBranch],['월지',s.monthBranch]];
+  if(s.hourBr!==null)pos.push(['시지',s.hourBr]);
+  var names={year:'년지',month:'월지',hour:'시지'};
+  var relsAll=[];
+  for(var i=0;i<pos.length;i++){
+    var rs=branchRelFull(s.dayBranch,pos[i][1]);
+    for(var j=0;j<rs.length;j++){
+      var r=rs[j];
+      if(r==='육합')sc+=6;
+      else if(r==='삼합')sc+=5;
+      else if(r==='충')sc-=8;
+      else if(r==='형')sc-=5;
+      else if(r==='해')sc-=4;
+      else if(r==='원진')sc-=5;
+      else if(r==='파')sc-=3;
+      else if(r==='병존')sc+=1;
+      if(relsAll.indexOf(r)<0)relsAll.push(r);
+    }
+  }
+  if(sipGroup(pi.spouseSip)==='관성'||sipGroup(pi.spouseSip)==='재성')sc+=3;
+  if(a.type==='balanced')sc+=2;
+  if(sc>96)sc=96;if(sc<42)sc=42;
+  var grade=sc>=85?'결혼까지 자연스럽게 흐를 인연':sc>=75?'좋은 배우자감을 만나기 쉬운 구조':sc>=65?'노력과 타이밍으로 완성되는 결혼운':'천천히 서두르지 않는 편이 좋은 결혼운';
+  return {score:Math.round(sc),grade:grade,notes:notes,rels:relsAll,starCount:pc};
+}
+function loveYearRows(s){
+  var out=[],yr;
+  for(yr=2027;yr<=2030;yr++){
+    var st=((yr-4)%60+60)%60;
+    var stem=st%10,br=st%12;
+    var sSip=sipseong(s.dayStem,stem),bSip=sipseong(s.dayStem,mainStemOfBranch(br));
+    var star=isLoveStarSip(sSip,s)||isLoveStarSip(bSip,s);
+    var rels=branchRelFull(br,s.dayBranch);
+    var relTxt='';
+    for(var i=0;i<rels.length;i++){if(LOVE_REL_YEAR[rels[i]]){relTxt=LOVE_REL_YEAR[rels[i]];break;}}
+    var txt=(star?'인연의 별(관성·재성)이 드는 해예요. ':'연애보다 내 삶의 기반을 다지는 해예요. ')+(relTxt||'평년처럼 흐르는 해예요.');
+    out.push({y:yr,gz:S_JA[stem]+B_JA[br],sip:sSip,star:star,rels:rels,txt:txt});
+  }
+  return out;
+}
+
+/* --- 07. 반드시 피해야 할 악연 --- */
+var LOVE_TOXIC_EL=[
+ '목 기운이 기신인 당신 — 말은 번지르르하지만 책임을 지지 않고, 새 일만 벌여 놓고 수습은 당신에게 넘기는 사람을 조심하세요. 함께 있으면 기분은 들뜨는데 정작 내 삶은 흐트러지고 에너지만 빠져나가요.',
+ '화 기운이 기신인 당신 — 감정 기복이 크고 화가 나면 뒤끝 없이 태우지만, 그 열기에 휩쓸리면 당신이 늘 진정하고 수습하는 쪽이 돼요. 기분 좋을 때만 다정한 사람, 책임보다 재미를 앞세우는 사람을 조심하세요.',
+ '토 기운이 기신인 당신 — 말은 적고 무던해 보이지만 속으로 계산이 길고 변하지 않으려는 사람이에요. 당신이 다 맞춰 주다 어느새 관계가 한쪽으로 기울고 "그동안 내가 뭘 했나" 싶어져요. 지나친 안정과 의존을 요구하는 사람을 조심하세요.',
+ '금 기운이 기신인 당신 — 기준은 높은데 다정함이 없는 사람이에요. 당신의 모든 걸 재고 평가하며 맞지 않으면 칼같이 정리해 버려요. 상처를 말로 주고 "사실 말이야"라고 넘기는 사람과는 거리를 두세요.',
+ '수 기운이 기신인 당신 — 감정이 깊고 조용하지만 속을 다 감춘 채 당신을 서서히 지치게 하는 사람이에요. 답을 안 주고 멀어지면 "내가 뭘 잘못했나" 자책하게 만들어요. 회피형·냉담형을 조심하세요.'
+];
+var LOVE_TOXIC_REL={
+ '충':'충(沖) — 생활 리듬과 고집이 정면으로 부딪히는 띠. 끌림이 강한 대신 다툼이 잦고 함께 결정을 내릴 때마다 방향이 어긋나기 쉬워요.',
+ '원진':'원진(怨嗔) — 이유를 설명하기 어려운 서운함이 쌓이는 띠. 처음엔 괜찮다가 사소한 말투에 서로 상처를 주고받기 쉬워요.',
+ '형':'형(刑) — 사소한 일이 오해로 커지고 서로의 말투가 칼이 되는 띠. 감정이 올라올 때 그 자리에서 결론을 내리면 오래 상처가 남아요.',
+ '해':'해(害) — 겉은 괜찮은데 서운함이 쌓이는 띠. 기대를 말로 하지 않으면 서로 무심해 보여요.',
+ '파':'파(破) — 계획과 약속이 자주 틀어지는 띠. 여행·일정이 어긋나면서 감정도 흔들리기 쉬워요.'
+};
+var REL_ORDER=['충','원진','형','해','파'];
+function loveClashBranches(dayBranch){
+  var map={},i,k;
+  function add(br,rel){
+    if(br===dayBranch)return;
+    if(!map[br])map[br]=[];
+    if(map[br].indexOf(rel)<0)map[br].push(rel);
+  }
+  add((dayBranch+6)%12,'충');
+  for(i=0;i<BR_WONJIN.length;i++){
+    if(BR_WONJIN[i][0]===dayBranch)add(BR_WONJIN[i][1],'원진');
+    if(BR_WONJIN[i][1]===dayBranch)add(BR_WONJIN[i][0],'원진');
+  }
+  for(i=0;i<BR_HYEONG.length;i++){
+    if(BR_HYEONG[i][0]===dayBranch)add(BR_HYEONG[i][1],'형');
+    if(BR_HYEONG[i][1]===dayBranch)add(BR_HYEONG[i][0],'형');
+  }
+  for(i=0;i<BR_HAE.length;i++){
+    if(BR_HAE[i][0]===dayBranch)add(BR_HAE[i][1],'해');
+    if(BR_HAE[i][1]===dayBranch)add(BR_HAE[i][0],'해');
+  }
+  for(i=0;i<BR_PA.length;i++){
+    if(BR_PA[i][0]===dayBranch)add(BR_PA[i][1],'파');
+    if(BR_PA[i][1]===dayBranch)add(BR_PA[i][0],'파');
+  }
+  var out=[];
+  for(k in map){if(map.hasOwnProperty(k))out.push({branch:parseInt(k,10),rels:map[k]});}
+  out.sort(function(x,y){
+    var ax=REL_ORDER.length,ay=REL_ORDER.length;
+    for(var q=0;q<REL_ORDER.length;q++){if(x.rels.indexOf(REL_ORDER[q])>=0){ax=q;break;}}
+    for(var w=0;w<REL_ORDER.length;w++){if(y.rels.indexOf(REL_ORDER[w])>=0){ay=w;break;}}
+    return ax-ay;
+  });
+  return out;
+}
+
+/* --- 08. 상대를 유혹할 수 있는 맞춤 비법 --- */
+var LOVE_FLIRT=[
+ '밀고 당기기보다 곁에서 든든하게 서 주는 모습이 통해요. 상대가 고민을 털어놓을 때 해결법을 바로 주지 말고 "그럴 만했어" 한마디로 받아 주세요. 격식 있는 식사 자리나 함께 무언가를 배우는 데이트에서 매력이 커져요.',
+ '부드러운 공감과 작은 기억이 무기예요. 상대가 좋아한다고 했던 음료 한 가지를 기억해 다음 만남에 챙겨 주세요. 꽃·향·음악이 있는 조용한 카페에서 "너랑 있으면 마음이 놓여"라고 솔직하게 말해 보세요.',
+ '당신의 웃음과 밝은 에너지가 가장 큰 유혹이에요. 상대를 칭찬할 때 얼굴, 표정, 말투를 구체적으로 짚어 주세요. 해 질 녘 전망대나 사진 잘 나오는 활기찬 장소에서 함께 추억을 남기면 마음이 빠르게 열려요.',
+ '한 사람에게만 깊이 집중하는 태도가 매력이에요. 상대 이야기를 길게 들어 주고 나중에 그 얘기를 다시 꺼내 주세요. 촛불·무드등·스페셜티 카페처럼 은은한 분위기에서 작은 선물과 손편지를 건네면 결정적이에요.',
+ '말보다 행동이에요. 상대가 힘들 때 조용히 옆에 있어 주고, 무거운 것 들어 주고, 가는 길을 미리 알아봐 주세요. 익숙한 동네의 맛집에서 편하게 밥을 먹고 "집에 잘 들어갔어?"라고 챙기는 연락이 마음을 녹여요.',
+ '살뜰한 챙김이 무기예요. 상대의 식성, 일정, 컨디션을 기억해 준비해 주세요. 집에서 함께 요리하거나 시장 보는 데이트가 잘 맞고, "내가 해 줄게"로 시작해 상대의 취향을 먼저 물어보세요.',
+ '결단력 있는 직진이 통해요. 호감이 있으면 애매하게 두지 말고 "나 너랑 더 가까워지고 싶어"라고 분명하게 말하세요. 상대가 좋아하는 취미를 내가 먼저 배워 보여 주는 모습에 마음이 돌아서요.',
+ '섬세한 칭찬이 결정타예요. 상대가 오늘 바꾼 작은 것까지 알아보고 정확하게 칭찬해 주세요. 전시·미술관·조용한 레스토랑 같은 깔끔한 장소에서, 취향이 담긴 선물을 이유와 함께 건네 보세요.',
+ '넓은 그릇과 여유가 유혹이에요. 상대를 좁게 가두지 않고 "하고 싶은 거 다 해 봐"라고 기다려 주는 태도가 좋아요. 함께 여행 계획을 세우거나 새로운 음식을 먹어 보는 데이트에서 매력이 배가 돼요.',
+ '조용한 관찰과 깊은 공감이 무기예요. 상대가 말하지 않은 기분을 읽고 "오늘 좀 지쳤지?"라고 먼저 물어 주세요. 비 오는 날 조용한 카페, 물가 산책길에서 나누는 진솔한 이야기가 마음을 엽니다.'
+];
+var LOVE_CHARM=[
+ {look:'초록·민트 계열 소품이나 화분, 싱그러운 향으로 첫인상을 맑게 만들어 주세요.',talk:'새로 배우는 것, 여행 계획처럼 앞으로 뻗어 나가는 이야기를 던지면 대화가 잘 통해요.',action:'공원 산책, 전시·클래스 체험처럼 함께 성장하는 데이트가 상대의 마음을 열어요.'},
+ {look:'코랄·레드 립이나 밝은 색 액세서리로 얼굴빛을 살리면 존재감이 확 올라가요.',talk:'칭찬과 유머로 분위기를 밝히세요. 밤보다 낮에, 밝은 조명 아래에서 진심이 잘 전달돼요.',action:'햇빛 드는 카페, 전망대, 야시장처럼 활기 있는 장소에서 함께 사진을 남기면 기억에 오래 남아요.'},
+ {look:'버터·베이지처럼 부드러운 색과 도자기·머그 같은 소품이 당신의 안정감을 잘 보여 줘요.',talk:'서두르지 말고 상대의 말을 끊지 않는 것, "천천히 해도 돼"라는 말이 매력으로 들려요.',action:'익숙한 동네 맛집·전통시장·함께 요리하기처럼 편안한 데이트가 잘 맞아요.'},
+ {look:'화이트·실버, 정돈된 옷차림과 최소한의 액세서리로 깔끔한 품격을 보여 주세요.',talk:'핵심을 정확하게 칭찬하세요. "그 옷 색 정말 잘 어울려"처럼 구체적인 한마디가 오래 남아요.',action:'전시관·미술관·조용한 레스토랑처럼 정리된 공간에서 작은 선물에 이유를 적어 주면 감동이 커져요.'},
+ {look:'네이비·블루 계열이나 은은한 향, 부드러운 재질의 옷이 당신의 깊은 분위기를 살려요.',talk:'긴 대화와 진솔한 이야기가 무기예요. 늦은 밤보다 저녁 산책길에서 나눈 대화가 더 깊게 스며요.',action:'물가 산책·강변 카페·비 오는 날 실내 데이트가 잘 맞고, 각자의 혼자만의 시간을 존중해 주면 마음이 깊어져요.'}
+];
+
+/* --- 09. 연애할 때 조심해야 하는 실수 --- */
+var LOVE_PITFALL=[
+ '내가 다 이끌려다 상대의 의견을 묻는 걸 잊어요. 계획을 정하기 전에 "너는 어떻게 하고 싶어?"를 묻는 습관이 관계를 지켜요.',
+ '서운한 걸 참다가 한 번에 터뜨려요. 그때그때 "이게 조금 서운했어"를 짧게 말하면 큰 싸움이 줄어요.',
+ '화날 때의 말이 너무 세요. 그날의 감정으로 결론을 내리지 말고 하루만 묵혔다가 이야기하세요.',
+ '서운하면 말 대신 마음의 문을 닫아요. "지금 나 마음이 닫혔어"라고 먼저 알려 주면 상대가 기다려줄 수 있어요.',
+ '표현을 아껴 상대가 무관심으로 오해해요. 좋아하는 마음을 말로도 한 번씩 꺼내 주세요.',
+ '챙기다 지쳐 서운함을 속으로 계산해요. 원하는 것을 구체적으로 말로 정리해 두세요.',
+ '세게 밀수록 상대가 위축돼요. 이긴 대화보다 남는 관계를 먼저 생각해 주세요.',
+ '차가워진 태도로 서운함을 표현해요. 솔직하게 삐진 표정과 함께 한마디 건네면 금방 풀려요.',
+ '연락의 기복이 커요. 바쁠 때 미리 "오늘은 연락이 뜸할 수 있어"라고 말해 두세요.',
+ '혼자 생각이 많아져 틀어박혀요. 짧게라도 안부를 전하면 상대의 오해가 사라져요.'
+];
+var LOVE_TYPE_PITFALL={
+ strong:'신강한 당신의 실수 — 주도권과 기세가 넘쳐 상대가 숨차 할 수 있어요. "내가 맞다"를 한 박자 내려놓고 상대에게 먼저 고르게 해 주세요.',
+ weak:'신약한 당신의 실수 — 좋아하는 사람에게 지나치게 맞춰 주다 정작 내 마음을 잃어요. "나는 이게 좋아"를 작은 것부터 연습해 보세요.',
+ balanced:'중화된 당신의 실수 — 어느 쪽으로도 치우치지 않아 먼저 다가가는 신호가 약해요. 좋아하는 마음은 한 번 더 분명하게 표현해야 전해져요.'
+};
+var LOVE_LEAK=[
+ '기신 목 기운이 새는 실수 — 새 일과 새 사람에 마음이 팔려 정작 곁의 사람을 소홀히 해요. 연애를 시작하면 다른 관심사를 줄이고 한 사람에게 집중하세요.',
+ '기신 화 기운이 새는 실수 — 감정 기복과 즉흥 지출·즉흥 연락으로 관계를 흔들어요. 화가 오르면 결제와 연락을 10분만 멈추세요.',
+ '기신 토 기운이 새는 실수 — 변하지 않으려는 고집과 계산이 관계를 정체시켜요. 한 달에 한 번은 새로운 데이트를 시도해 보세요.',
+ '기신 금 기운이 새는 실수 — 기준과 평가로 상대를 재고 칼같이 정리해요. "저건 나와 다른 점"이라고 구분해 두고 말은 부드럽게 하세요.',
+ '기신 수 기운이 새는 실수 — 생각이 깊어져 혼자 상상하고 회피해요. 의심이 들면 추측 대신 직접 물어보세요.'
+];
+
+/* --- 잠금 미리보기 --- */
+function lovePreview(s,rawName){
+  var nm=(rawName||'').trim();
+  var st=LOVE_STEM[s.dayStem];
+  var you=nm?nm+' 님':'당신';
+  return you+'의 일간 '+S_KO[s.dayStem]+' — '+st.title+'. '+st.love;
+}
+
+/* --- 연애사주 리포트 본문 --- */
+function buildLoveReport(s,rawName){
+  var nm=(rawName||'').trim().slice(0,12);
+  var nmHtml=nm?escHtml(nm):'';
+  var you=nm?nm+' 님':'당신';
+  var youHtml=nm?nmHtml+' 님':'당신';
+  var a=analyzeSaju(s),pi=partnerInfo(s),ms=monthListScored(s,a);
+  var de=S_EL[s.dayStem],il=ILGAN[s.dayStem],ch=ILJU_CHAR[s.dayIdx];
+  var st=LOVE_STEM[s.dayStem];
+  var titles=loveTitles(nm);
+  var yongKo=EL_KO[a.yong],heeKo=EL_KO[a.hee],giKo=EL_KO[a.gi],deKo=EL_KO[de];
+  var piElKo=EL_KO[pi.el];
+  var pTip=YONG_TIPS[pi.el],yTip=YONG_TIPS[a.yong];
+  var gTxt=genderLabel(s.gender);
+  var meStr=S_KO[s.dayStem]+deKo,ptStr=S_KO[pi.pStem]+piElKo;
+  var relToMe=fillStemRel(STEM_REL_TXT[pi.rel],ptStr,meStr,piElKo);
+  var ch3Sub=(s.gender==='f'?'여성 · 관성(官星)':(s.gender==='m'?'남성 · 재성(財星)':'배우자궁 '+B_JA[s.dayBranch]))+' 기준 · '+pi.name+' '+S_JA[pi.pStem]+'('+S_KO[pi.pStem]+piElKo+')';
+  var h='';
+
+  /* 헤더 */
+  h+='<div class="rep-top love-top">';
+  h+='<span class="rep-badge">💘 연애사주 리포트 · 01~09</span>';
+  h+='<h3 class="rep-title">'+youHtml+'의 연애사주</h3>';
+  h+='<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+' (양력) · '+S_KO[s.dayStem]+B_KO[s.dayBranch]+'일주 · '+gTxt+' · 절기 기반 명식</p>';
+  h+='<div class="rep-tags">'+pills([S_KO[s.dayStem]+deKo+' 일간',S_JO_BR(s.dayBranch)+' 일지',pi.name+' '+piElKo,'용신 '+yongKo,'2027 정미년'])+'</div>';
+  h+='</div>';
+
+  h+='<div class="rep-card love-summary">';
+  h+='<h5>한눈에 보는 '+youHtml+'의 연애 지도</h5>';
+  h+='<div class="rep-tipgrid">';
+  h+='<div class="rep-tipcell"><span>타고난 연애 결</span><b>'+st.title+'</b></div>';
+  h+='<div class="rep-tipcell"><span>배우자궁의 별</span><b>'+pi.spouseSip+'</b></div>';
+  h+='<div class="rep-tipcell"><span>인연의 별</span><b>'+pi.name+' · '+piElKo+' 기운</b></div>';
+  h+='<div class="rep-tipcell"><span>매력 보충 기운</span><b>'+yongKo+' · '+heeKo+'</b></div>';
+  h+='</div>';
+  h+='<p class="love-quote">“'+st.love.split('.')[0]+'.”</p>';
+  h+='</div>';
+
+  h+='<div class="love-pillars">'+dayPillarMini(s)+'</div>';
+
+  /* 01 */
+  h+='<section class="rep-sec love-ch" id="love-ch1">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">01</span><div><h4 class="love-ch-t">'+titles[0]+'</h4><p class="love-ch-s">일간 '+S_JA[s.dayStem]+'('+S_KO[s.dayStem]+deKo+') · '+il.img+' · 강한 기운 '+EL_KO[a.top]+' / 약한 기운 '+EL_KO[a.low]+'</p></div></div>';
+  h+='<p class="rep-p"><b>'+you+'</b>의 본질은 <b>'+il.img+'</b>이에요. '+il.nature+'</p>';
+  h+='<p class="rep-p">'+st.love+'</p>';
+  h+='<p class="rep-p">'+st.charm+'</p>';
+  h+='<p class="rep-p">'+LOVE_TYPE_LOVE[a.type]+'</p>';
+  h+='<p class="rep-p">'+st.flaw+'</p>';
+  h+='<p class="rep-p">오행 밸런스로 보면 '+you+'는 <b>'+EL_KO[a.top]+' 기운</b>이 가장 강하고 <b>'+EL_KO[a.low]+' 기운</b>이 가장 약해요. '+EL_STRONG[a.top]+' 연애에서도 이 결이 그대로 드러나요. '+EL_MISSING[a.low]+'</p>';
+  h+='<div class="rep-card"><h5>'+you+'의 연애 키워드</h5><div class="rep-keywords">'+pills(ch.t)+'</div><p>'+ch.l+'</p></div>';
+  h+='</section>';
+
+  /* 02 */
+  var defTxt=LOVE_DEFICIT[s.dayBranch];
+  h+='<section class="rep-sec love-ch" id="love-ch2">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">02</span><div><h4 class="love-ch-t">'+titles[1]+'</h4><p class="love-ch-s">일지 '+B_JA[s.dayBranch]+'('+S_JO_BR(s.dayBranch)+') · 배우자궁에 앉은 별 '+pi.spouseSip+'</p></div></div>';
+  h+='<p class="rep-p">편할 때는 보이지 않는데, 가까워질수록 <b>일지(배우자궁)</b>의 결이 드러나요. 배우자궁이 '+B_JA[s.dayBranch]+'('+EL_KO[B_EL[s.dayBranch]]+' 기운)이라 '+defTxt+'</p>';
+  h+='<p class="rep-p">그리고 배우자궁에는 <b>'+pi.spouseSip+'</b>의 별이 앉아 있어요. '+LOVE_SIP_NEED[pi.spouseSip]+' 이 별이 원하는 것을 직접 말로 표현하지 않고 상대가 알아서 채워 주길 바라면, 아무리 다정해도 마음 한켠이 비어 보여요.</p>';
+  h+='<p class="rep-p">그래서 '+you+'에게 사랑은 "얼마나 잘해 주느냐"보다 <b>"내가 무엇을 바라는지 말로 꺼내느냐"</b>에서 갈려요. 서운함이 올라올 때 세 문장만 연습해 보세요. “지금 나는 (상황) 때문에 (감정)이 났어. 나는 (바라는 것)이면 좋겠어.” 이 틀만 손에 익으면 같은 말도 훨씬 부드럽게 전해져요.</p>';
+  h+='<p class="rep-p">구체적으로 이렇게 해 보세요. '+LOVE_DEFICIT_FIX[s.dayBranch]+'</p>';
+  h+='<p class="rep-p">또 하나, '+you+'의 사주는 '+a.typeKo+'이에요. '+ (a.type==='strong'?'기운이 넘쳐 상대를 이끌려는 힘이 강하니, 한 번씩 "네가 먼저 골라"라고 양보해 주세요.':(a.type==='weak'?'받쳐 주는 기운이 필요해서 상대에게 기대는 마음이 커요. 그만큼 상대의 말 한마디에 크게 흔들리니, 내 중심을 잡아 주는 작은 루틴을 함께 가져 보세요.':'기운이 고르게 균형을 이뤄 편안함을 주는 대신, 마음이 앞서 나가는 표현이 약해요. 좋아하는 마음은 한 번 더 분명하게 보여 주세요.'))+'</p>';
+  h+='</section>';
+
+  /* 03 */
+  var posList=loveStarPositions(s);
+  var starCount=s.counts[pi.el];
+  var starCountTxt=starCount>=3?'인연의 별이 사주에 세 개 이상 들어 있어요. 사람이 끊이지 않고 인연이 자주 오가는 팔자예요.':starCount===2?'인연의 별이 사주에 두 개 들어 있어요. 선택지가 넓고, 한 번 마음이 가면 오래 가는 편이에요.':starCount===1?'인연의 별이 사주에 한 개 들어 있어요. 필요한 순간에 인연이 딱 들어오는 알찬 구조예요.':'인연의 별이 원국에 드물어요. 대신 인연의 별이 들어오는 해에 한 번에 크게 열리는 타입이에요.';
+  h+='<section class="rep-sec love-ch" id="love-ch3">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">03</span><div><h4 class="love-ch-t">'+titles[2]+'</h4><p class="love-ch-s">'+ch3Sub+'</p></div></div>';
+  h+='<p class="rep-p">'+you+'의 인연은 <b>'+pi.name+' '+piElKo+' 기운</b>을 가진 사람이에요. '+(s.gender==='f'?'여성에게 남편·연인을 뜻하는 관성이 ':(s.gender==='m'?'남성에게 연인·아내를 뜻하는 재성이 ':'성별 선택이 없어 배우자궁의 본기 오행으로 본 인연의 별이 '))+'<b>'+piElKo+'</b>이니, '+you+'는 '+piElKo+'의 결을 가진 사람에게 끌리고 그런 사람에게서 사랑을 배워요. '+starCountTxt+'</p>';
+  h+='<div class="rep-card2">';
+  h+='<div class="rep-card"><h5>외모 · 분위기</h5><p>'+LOVE_PARTNER_EL[pi.el]+'</p></div>';
+  h+='<div class="rep-card"><h5>성격 · 직업 느낌</h5><p>'+LOVE_PARTNER_SIP[pi.partnerSip]+'</p></div>';
+  h+='</div>';
+  h+='<div class="rep-card"><h5>어디서, 어떻게 만나나</h5><p>'+LOVE_MEET[pi.el]+'</p>';
+  if(posList.length){
+    h+='<ul class="rep-list">';
+    for(var pp=0;pp<posList.length;pp++){h+='<li>'+STAR_POS_TXT[posList[pp]]+'</li>';}
+    h+='</ul>';
+  }
+  if(isLoveStarSip(pi.spouseSip,s))h+='<p>또한 배우자궁(일지)에 인연의 별이 앉아 있어요 — 배우자 자리가 든든해, 결혼하면 삶이 안정되는 사람이에요.</p>';
+  if(posList.length===0&&!isLoveStarSip(pi.spouseSip,s))h+='<p>원국에 인연의 별이 잘 보이지 않아요. 대신 인연의 별이 드는 해(아래 06장 타이밍 참고)에 인연이 크게 열리니, 평소의 작은 소개와 모임을 흘려보내지 마세요.</p>';
+  h+='</div>';
+  h+='<p class="rep-p">인연의 별이 용신·희신 쪽이라면 이 사람이 '+you+'에게 <b>쉼과 힘</b>을 주는 사람이에요. 반대로 기신 쪽이라면 끌림은 강한데 함께 있을수록 기운이 새니, 관계의 속도를 천천히 하며 서로의 생활 리듬을 꼭 확인해 보세요. '+you+'의 용신은 '+yongKo+', 희신은 '+heeKo+' 기운이에요.</p>';
+  h+='<p class="rep-p"><b>'+piElKo+' 기운을 가진 사람과 '+you+'의 궁합</b> — '+LOVE_DESTINY[pi.rel]+'</p>';
+  h+='</section>';
+
+  /* 04 */
+  var ranked=ms.slice().sort(function(x,y){return y.score-x.score;});
+  var top1=ranked[0],top2=ranked[1],top3=ranked[2];
+  var caution=ms.filter(function(m){return m.tone==='caution';}).sort(function(x,y){return x.score-y.score;});
+  var ySip=sipseong(s.dayStem,Y2027_STEM),ybSip=sipseong(s.dayStem,mainStemOfBranch(Y2027_BRANCH));
+  var yStar=isLoveStarSip(ySip,s)||isLoveStarSip(ybSip,s);
+  var yRels=branchRelFull(Y2027_BRANCH,s.dayBranch);
+  var yRelTxt='';for(var yr0=0;yr0<yRels.length;yr0++){if(LOVE_REL_YEAR[yRels[yr0]]){yRelTxt=LOVE_REL_YEAR[yRels[yr0]];break;}}
+  h+='<section class="rep-sec love-ch" id="love-ch4">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">04</span><div><h4 class="love-ch-t">'+titles[3]+'</h4><p class="love-ch-s">2027 정미년 월별 연애 흐름 · 용신 '+yongKo+' 기준</p></div></div>';
+  h+='<p class="rep-p"><b>2027 정미년(丁未年)</b>은 '+you+'에게 <b>'+ySip+'·'+ybSip+'</b>의 기운이 들어오는 해예요. '+(yStar?'인연의 별(관성·재성)이 함께 들어오는 해라 연애의 문이 열리기 좋아요. ':'연애의 별보다는 내 삶의 기반과 실력을 다지는 기운이 강한 해예요. ') +(yRelTxt?'게다가 세운의 미(未)가 배우자궁과 '+yRels.join('·')+' 관계를 맺어요. '+yRelTxt+' ':'세운의 미(未)와 배우자궁의 특별한 합충은 없어 평년처럼 흐르지만, 아래 달의 흐름을 보면 좋은 달이 뚜렷해요. ') +'그중에서도 연애·만남에 활짝 열리는 달은 <b>'+top1.start.m+'월('+top1.label.split('(')[0]+')</b>, 다음이 <b>'+top2.start.m+'월('+top2.label.split('(')[0]+')</b>과 <b>'+top3.start.m+'월('+top3.label.split('(')[0]+')</b>이에요.</p>';
+  h+='<p class="rep-p">'+you+'의 용신은 '+yongKo+' 기운이라, 만남의 장소도 '+yTip.place+' 쪽이 인연을 부릅니다. '+yTip.time+' 사이에, '+yTip.color+' 계열 소품으로 자신감을 더해 보세요.</p>';
+
+  var tops=[top1,top2,top3];
+  for(var ti=0;ti<tops.length;ti++){
+    var m=tops[ti],tpl=SIP_MONTH[m.mSip];
+    h+='<div class="month '+m.tone+'">';
+    h+='<header class="month-head"><div class="month-id"><b>'+m.start.m+'월</b><span class="month-name">'+m.label.split('(')[0]+'</span></div>';
+    h+='<span class="month-tone '+m.tone+'"><i></i>'+TONE_META[m.tone].label+'</span>';
+    h+='<span class="month-period">'+monthRangeText(m)+'</span>';
+    h+='<span class="month-gz"><span class="gz-ja"><b class="'+EL_CLS[S_EL[m.stem]]+'">'+S_JA[m.stem]+'</b><b class="'+EL_CLS[B_EL[m.branch]]+'">'+B_JA[m.branch]+'</b></span><small>'+m.mSip+'월</small></span></header>';
+    h+='<p class="month-title">'+BR_LOVE_HEAD[m.branch]+'</p>';
+    h+='<p class="month-sum">'+SIP_MONTH[m.mSip].summary+' '+tpl.love+'</p>';
+    h+='<p class="month-sum">'+BR_LOVE_MONTH[m.branch]+'</p>';
+    if(m.note)h+='<p class="month-sum">'+m.note+'</p>';
+    h+='<div class="month-tip"><span class="month-tip-k"><i>💘</i>이 달의 연애 한마디</span><p>'+LOVE_MONTH_TIP[m.mSip]+'</p></div>';
+    h+='</div>';
+  }
+
+  h+='<div class="mcal love-mcal"><div class="mcal-head"><span class="mcal-title">2027 연애 달력 <small>12개월 한눈에</small></span></div><div class="mcal-grid">';
+  for(var mi=0;mi<ms.length;mi++){
+    var mm=ms[mi];
+    h+='<div class="mcal-cell '+mm.tone+' is-static"><span class="mcal-m"><b>'+mm.start.m+'월</b><i>'+mm.label.split('(')[0]+'</i></span>';
+    h+='<span class="mcal-gz"><b class="'+EL_CLS[S_EL[mm.stem]]+'">'+S_JA[mm.stem]+'</b><b class="'+EL_CLS[B_EL[mm.branch]]+'">'+B_JA[mm.branch]+'</b></span>';
+    h+='<span class="mcal-tone"><i></i>'+mm.mSip+' · '+TONE_SHORT[mm.tone]+'</span></div>';
+  }
+  h+='</div></div>';
+
+  h+='<div class="rep-card"><h5>나머지 달 한 줄 연애운</h5><ul class="rep-list">';
+  for(mi=0;mi<ms.length;mi++){
+    var mm2=ms[mi];
+    if(mm2===top1||mm2===top2||mm2===top3)continue;
+    h+='<li><b>'+mm2.start.m+'월 '+mm2.label.split('(')[0]+'('+mm2.mSip+')</b> — '+SIP_MONTH[mm2.mSip].love+' '+BR_LOVE_MONTH[mm2.branch]+' '+LOVE_MONTH_TIP[mm2.mSip]+'.</li>';
+  }
+  h+='</ul></div>';
+  if(caution.length){
+    h+='<div class="rep-card love-caution"><h5>이 달은 서두르지 마세요</h5><ul class="rep-list">';
+    for(mi=0;mi<caution.length;mi++){
+      var cm=caution[mi];
+      h+='<li><b>'+cm.start.m+'월 '+cm.label.split('(')[0]+'('+cm.mSip+')</b> — '+SIP_MONTH[cm.mSip].love+(cm.note?' '+cm.note:'')+'</li>';
+    }
+    h+='</ul></div>';
+  }
+  h+='<p class="rep-p">만남의 장소는 <b>'+yTip.place+'</b>처럼 '+yongKo+' 기운이 도는 곳이 좋아요. '+EL_DATE[a.yong]+' 처음 만나는 자리라면 '+yTip.time+' 사이가 가장 좋아요.</p>';
+  h+='</section>';
+
+  /* 05 */
+  var firstCh=ILJU_CHAR[s.dayIdx];
+  h+='<section class="rep-sec love-ch" id="love-ch5">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">05</span><div><h4 class="love-ch-t">'+titles[4]+'</h4><p class="love-ch-s">일주 '+S_JA[s.dayStem]+B_JA[s.dayBranch]+' · '+ILJU[s.dayIdx]+' · '+firstCh.n+'</p></div></div>';
+  h+='<p class="rep-p">'+LOVE_FIRST[s.dayStem]+'</p>';
+  h+='<p class="rep-p">일주로 보면 '+you+'는 <b>'+ILJU[s.dayIdx]+'</b>의 결, 한 줄로는 <b>'+firstCh.n+'</b>이에요. '+firstCh.l+' 처음 만난 사람이 '+you+'에게 반하는 순간도 바로 이 지점이에요 — '+ch.t.join(' ')+'.</p>';
+  h+='<p class="rep-p">상대의 눈에 비친 '+you+'는 이래요. '+SIP_PULL_PT[pi.meToPartner]+'</p>';
+  h+='<p class="rep-p">그리고 '+you+'에게 인연의 별은 <b>'+SIP_TO_ME[pi.partnerSip]+'</b>이에요. '+SIP_PULL_ME[pi.partnerSip]+' '+relToMe+'</p>';
+  h+='<p class="rep-p">곁에 앉았을 때의 첫 느낌은 이래요. '+BR_SPOUSE[s.dayBranch]+' 첫인상을 오래 남기고 싶다면 '+yTip.prop+' 같은 소품이나 '+yTip.color+' 계열 포인트로 '+yongKo+' 기운을 살짝 더해 보세요.</p>';
+  h+='<p class="rep-p">'+LOVE_TALK_TOPIC[a.yong]+'</p>';
+  h+='</section>';
+
+  /* 06 */
+  var mar=loveMarriageScore(s,a,pi);
+  var yrows=loveYearRows(s);
+  h+='<section class="rep-sec love-ch" id="love-ch6">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">06</span><div><h4 class="love-ch-t">'+titles[5]+'</h4><p class="love-ch-s">배우자궁 '+B_JA[s.dayBranch]+' · '+pi.name+' · '+pi.spouseSip+'</p></div></div>';
+  h+='<div class="gauge love-gauge"><div class="gauge-top"><span class="gauge-name">결혼 가능성 지수</span><span class="gauge-val">'+mar.score+'<small>/100</small></span></div><span class="gauge-track"><span class="gauge-fill g-last" style="width:'+mar.score+'%"></span></span><div class="gauge-note">'+mar.grade+'</div></div>';
+  h+='<p class="rep-p">'+mar.notes.join(' ')+' 배우자궁의 주인 '+B_JA[s.dayBranch]+'는 '+BR_SPOUSE[s.dayBranch]+' 결혼하면 배우자궁에 앉은 <b>'+pi.spouseSip+'</b>의 결로 가정이 흘러가요. '+LOVE_MARRIAGE_STYLE[pi.spouseSip]+'</p>';
+  h+='<p class="rep-p">생활 리듬을 보면 '+you+'의 월지는 '+BR_LIFE_SELF[s.monthBranch]+' 그래서 결혼 생활에서는 "같이 밥을 먹고 같이 잠드는 리듬"이 무엇보다 중요해요. '+(mar.rels.length?'배우자궁이 주변 기둥과 '+mar.rels.join('·')+' 관계를 맺고 있어, 이 결을 이해하면 결혼 후 갈등을 미리 줄일 수 있어요.':'배우자궁이 주변 기둥과 크게 부딪히지 않아 결혼 생활이 비교적 평탄하게 흘러요.')+'</p>';
+  h+='<div class="rep-card"><h5>2027~2030 결혼·연애 타이밍</h5><ul class="rep-list">';
+  for(var yi=0;yi<yrows.length;yi++){
+    var yrow=yrows[yi];
+    h+='<li><b>'+yrow.y+'년 '+yrow.gz+'</b> — '+yrow.txt+'</li>';
+  }
+  h+='</ul></div>';
+  h+='<p class="rep-p">결혼은 서두를수록 어려워지는 법이에요. '+you+'에게 맞는 속도는 '+ (a.type==='strong'?'상대의 리듬을 먼저 맞춰 주는 것':(a.type==='weak'?'내가 먼저 약속을 정하고 확인하는 것':'서로의 공식적인 자리를 천천히 넓혀 가는 것')) +'이에요. 인연이 정해졌다 싶을 때는 한 번쯤 함께 여행을 가 보세요. 여행에서 '+piElKo+' 기운의 상대가 어떤 방식으로 당신을 챙기는지가 결혼 생활을 미리 보여 줘요.</p>';
+  h+='</section>';
+
+  /* 07 */
+  var clashes=loveClashBranches(s.dayBranch);
+  var giSip=sipseong(s.dayStem,yangStemOfEl(a.gi));
+  h+='<section class="rep-sec love-ch" id="love-ch7">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">07</span><div><h4 class="love-ch-t">'+titles[6]+'</h4><p class="love-ch-s">기신 '+giKo+' · 배우자궁 '+B_JA[s.dayBranch]+'의 충·원진·형·해·파</p></div></div>';
+  h+='<p class="rep-p">'+you+'에게 가장 경계해야 할 기운은 <b>'+giKo+'</b>이에요. '+LOVE_TOXIC_EL[a.gi]+' 이런 사람은 당신에게 <b>'+giSip+'</b>의 별로 작용해, 처음엔 끌림으로 시작하지만 오래 있을수록 기운이 새어 나가요.</p>';
+  if(clashes.length){
+    h+='<div class="rep-card"><h5>띠로 보는 조심할 인연</h5><ul class="rep-list">';
+    for(var ci=0;ci<clashes.length;ci++){
+      var cb=clashes[ci];
+      var txts=[];
+      for(var cr=0;cr<cb.rels.length;cr++){if(LOVE_TOXIC_REL[cb.rels[cr]])txts.push(LOVE_TOXIC_REL[cb.rels[cr]]);}
+      h+='<li><b>'+B_ANIMAL[cb.branch]+'띠('+B_JA[cb.branch]+')</b> — '+txts.join(' ')+'</li>';
+    }
+    h+='</ul></div>';
+    h+='<p class="rep-p">물론 이 띠의 사람이 모두 악연은 아니에요. 다만 위의 관계가 겹치는 사람과 가까워질 때는 "처음의 끌림에 취해 빨리 마음을 주지 않기"를 기억하세요. 초반의 설렘이 강할수록 3개월 뒤에도 대화가 편하게 이어지는지, 내 감정을 말로 꺼냈을 때 귀 기울여 주는지, 나를 자책하게 만들지 않는지 — 이 세 가지를 꼭 확인해 보세요.</p>';
+  }
+  h+='<p class="rep-p">피해야 할 사람은 조건이 나쁜 사람이 아니라 <b>'+you+'를 자주 불안하게 만드는 사람</b>이에요. 답장이 늦어 이유를 캐묻게 하고, 좋아할수록 나를 낮추게 만들고, 방에서 나가면 마음이 무거워지는 사람이라면 시선을 거두세요. '+yongKo+' 기운이 가득한 밝은 사람 곁에서 편안함을 느끼는지가 가장 좋은 판단 기준이에요.</p>';
+  h+='</section>';
+
+  /* 08 */
+  var lc=LOVE_CHARM[a.yong];
+  h+='<section class="rep-sec love-ch" id="love-ch8">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">08</span><div><h4 class="love-ch-t">'+titles[7]+'</h4><p class="love-ch-s">용신 '+yongKo+' · 희신 '+heeKo+' · 매력 포인트 '+il.tags.join(' ')+'</p></div></div>';
+  h+='<p class="rep-p">'+you+'가 가진 매력은 '+il.tags.join(' ')+'이에요. 여기에 용신 <b>'+yongKo+'</b> 기운을 살짝 더하면 같은 태도도 훨씬 반짝이게 보여요. '+lc.look+'</p>';
+  h+='<p class="rep-p">'+LOVE_FLIRT[s.dayStem]+'</p>';
+  h+='<p class="rep-p">'+lc.talk+' '+lc.action+'</p>';
+  h+='<div class="rep-card love-line"><h5>오늘 밤 보낼 첫 연락 한 줄</h5><p>'+LOVE_LINE[s.dayStem]+'</p><p class="love-line-tip">문장은 길수록 부담이 돼요. 위 한 줄에 상대의 이름을 살짝 넣어 보내면 훨씬 자연스러워요.</p></div>';
+  h+='<div class="rep-tipgrid">';
+  h+='<div class="rep-tipcell"><span>매력 컬러</span><b>'+yTip.color+'</b></div>';
+  h+='<div class="rep-tipcell"><span>황금 시간</span><b>'+yTip.time+'</b></div>';
+  h+='<div class="rep-tipcell"><span>인연 장소</span><b>'+yTip.place+'</b></div>';
+  h+='<div class="rep-tipcell"><span>행운 소품</span><b>'+yTip.prop+'</b></div>';
+  h+='</div>';
+  h+='<div class="rep-card"><h5>오늘부터 해 볼 유혹 루틴</h5><ul class="rep-list">';
+  h+='<li>'+yTip.mood+' — '+yongKo+' 기운을 채우는 가장 쉬운 첫걸음이에요.</li>';
+  h+='<li>인연의 별 <b>'+piElKo+'</b> 기운을 닮은 사람과 어울릴 때는 '+pTip.place+'에서 만나 보세요. '+pTip.prop+' 같은 작은 소품이 대화의 실마리가 돼요.</li>';
+  h+='<li>호감이 보이면 '+ (a.type==='strong'?'한 박자 천천히, 대신 마음은 분명하게':'작게라도 먼저 한 걸음 다가가') +' 표현해 주세요. '+you+'의 진심은 말로 할 때 가장 잘 전해져요.</li>';
+  h+='</ul></div>';
+  h+='</section>';
+
+  /* 09 */
+  h+='<section class="rep-sec love-ch" id="love-ch9">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">09</span><div><h4 class="love-ch-t">'+titles[8]+'</h4><p class="love-ch-s">일간 '+S_KO[s.dayStem]+deKo+' · '+a.typeKo+' · 기신 '+giKo+'</p></div></div>';
+  h+='<p class="rep-p">'+you+'의 대표적인 실수는 이거예요. <b>'+LOVE_PITFALL[s.dayStem]+'</b></p>';
+  h+='<p class="rep-p">화가 날 때의 모습은 이래요. '+EL_FIGHT[de]+' '+STEM_LOVE_STYLE[s.dayStem].h+'</p>';
+  h+='<p class="rep-p">'+LOVE_TYPE_PITFALL[a.type]+'</p>';
+  h+='<p class="rep-p">'+LOVE_LEAK[a.gi]+'</p>';
+  h+='<div class="rep-card"><h5>헤어지기 전에 꼭 기억할 네 가지</h5><ul class="rep-list">';
+  h+='<li><b>서운함은 24시간 안에 말로 꺼내기</b> — 참으면 쌓이고, 쌓이면 터져요.</li>';
+  h+='<li><b>상대의 말을 끝까지 듣고 나서 반응하기</b> — '+you+'는 답을 먼저 주고 싶어지는 사람이에요.</li>';
+  h+='<li><b>좋아하는 마음은 하루에 한 번은 말이나 행동으로 보여 주기</b> — '+yTip.mood+'도 좋은 방법이에요.</li>';
+  h+='<li><b>연락의 온도는 상대의 리듬에 맞추고, 바쁠 땐 미리 알려 주기</b> — '+LOVE_PITFALL[s.dayStem]+'</li>';
+  h+='</ul></div>';
+  h+='<div class="rep-card love-closing"><h5>'+you+'에게 꼭 전하고 싶은 말</h5>';
+  h+='<p>'+you+'의 사주는 '+deKo+' 일간에 배우자궁 '+B_JA[s.dayBranch]+', 인연의 별 '+pi.name+' '+piElKo+' 기운으로 이루어져 있어요. 좋아하는 마음을 아껴 두지 않는 것, 그리고 서운함을 그때그때 말로 꺼내는 것 — 이 두 가지만 지켜도 사랑은 훨씬 오래, 훨씬 따뜻하게 이어져요.</p>';
+  h+='<p>2027년은 '+top1.start.m+'월에 문이 활짝 열리고 '+top3.start.m+'월에 마음이 안정되는 해예요. 그 달이 오기 전까지 '+yTip.color+' 계열의 작은 물건 하나를 곁에 두고, '+yTip.mood+'를 매일 조금씩 실천해 보세요. 당신에게 어울리는 인연은 이미 그 길 위에서 걸어오고 있어요.</p>';
+  h+='<p class="rep-foot">이 연애사주 풀이는 양력 '+fmtDate(s.y,s.m,s.d)+'생의 명식을 절기 기반 만세력으로 계산해 일간·일지·월지·십신·오행·용신·합충원진과 2027년 월별 흐름을 바탕으로 쓴 재미·자기이해용 콘텐츠입니다. 사람과 인연은 명식만으로 정해지지 않아요.</p>';
+  h+='</div>';
+  h+='</section>';
+
+  return h;
+}
+function S_JO_BR(b){return B_ANIMAL[b]+'('+B_JA[b]+')';}
+
+/* ============================================================
    6. 결제 · 즉시 열람 흐름
    ============================================================ */
 /* 오픈채팅 주소는 단순 문의용입니다. 미니앱에서는 파일에 적힌 <a href>만 실제로 열리므로,
@@ -3101,6 +3940,8 @@ var OPEN_CHAT_URL='https://open.kakao.com/o/snUWmS1i';
 var KAKAO_PAY_URL='https://qr.kakaopay.com/FFoYqL38n';
 
 var PRODUCTS={
+  love:{name:'연애사주 리포트',price:12900,orig:19900,partner:false,
+    lead:'타고난 연애 성향부터 만나게 될 사람, 결혼 가능성, 피해야 할 악연과 유혹 비법까지 01~09 아홉 챕터로 풀었어요. 지금은 15분 선착순 할인가 12,900원(정가 19,900원) — 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
   newyear:{name:'심화 2027 신년운세',price:9900,partner:false,
     lead:'2027년 한 해, 어느 달에 돈이 들어오고 어느 달에 새는지 — 월별 흐름과 용신 보완 처방, 대운과 세운이 겹치는 자리까지 담았어요. 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
   match:{name:'1:1 궁합 리포트',price:14900,partner:true,
@@ -3108,7 +3949,7 @@ var PRODUCTS={
 };
 var ORDER={pid:'newyear',open:false};
 var PARTNER={date:'',slot:-1,gender:''};
-var UNLOCK={newyear:false,match:false};
+var UNLOCK={love:false,newyear:false,match:false};
 
 function $(id){return document.getElementById(id);}
 function won(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원';}
@@ -3134,6 +3975,7 @@ function summaryRows(){
   var sep='<span class="sep">·</span>';
   var out=[];
   out.push(fmtDate(parseInt(p[0],10),parseInt(p[1],10),parseInt(p[2],10))+' <i>(양력)</i>');
+  if(state.name)out.unshift('<b>'+escHtml(state.name)+'</b> 님');
   out.push(state.slot>=0? sl.name+' <i>'+sl.range+'</i>' : '<i>시간 모름</i>');
   out.push(state.gender? genderText() : '<i>성별 미선택</i>');
   if(CUR){
@@ -3145,12 +3987,14 @@ function summaryRows(){
 /* --- 열람 상태 저장 --- */
 function saveUnlock(){
   try{
+    localStorage.setItem('saju.unlocked.love', UNLOCK.love?'1':'');
     localStorage.setItem('saju.unlocked.newyear', UNLOCK.newyear?'1':'');
     localStorage.setItem('saju.unlocked.match', UNLOCK.match?'1':'');
   }catch(e){}
 }
 function loadOrderBits(){
   try{
+    UNLOCK.love=localStorage.getItem('saju.unlocked.love')==='1';
     UNLOCK.newyear=localStorage.getItem('saju.unlocked.newyear')==='1';
     UNLOCK.match=localStorage.getItem('saju.unlocked.match')==='1';
     var pd=localStorage.getItem('saju.partner.date')||'';
@@ -3185,7 +4029,7 @@ function openOrder(pid){
   ORDER.pid=pid;
   var t=$('order-title'),pr=$('order-price'),ld=$('order-lead');
   if(t)t.textContent=p.name;
-  if(pr)pr.textContent=won(p.price);
+  if(pr)pr.innerHTML=won(p.price)+(p.orig?' <s class="order-orig">정가 '+won(p.orig)+'</s>':'');
   if(ld)ld.textContent=p.lead;
   var amt=$('order-pay-amt');
   if(amt)amt.textContent=won(p.price);
@@ -3252,7 +4096,7 @@ function fillPartnerSlots(){
 
 /* --- 잠금/열람 화면 반영 --- */
 function paintUnlocked(){
-  var ids=['newyear','match'];
+  var ids=['love','newyear','match'];
   for(var i=0;i<ids.length;i++){
     var pid=ids[i],open=!!UNLOCK[pid];
     var card=$('paid-'+pid),locked=$('locked-'+pid),cta=$('cta-'+pid),rep=$('report-'+pid),price=$('price-'+pid);
@@ -3266,6 +4110,8 @@ function paintUnlocked(){
 function refreshPreviews(){
   try{
     var s=gather();
+    var bl=$('blur-love');
+    if(bl)bl.textContent=lovePreview(s,state.name);
     var bn=$('blur-newyear');
     if(bn)bn.textContent=newyearPreview(s);
     var bm=$('blur-match');
@@ -3275,6 +4121,10 @@ function refreshPreviews(){
 function renderReports(){
   try{
     var s=gather();
+    if(UNLOCK.love){
+      var rl=$('report-love');
+      if(rl)rl.innerHTML=buildLoveReport(s,state.name);
+    }
     if(UNLOCK.newyear){
       var rn=$('report-newyear');
       if(rn)rn.innerHTML=buildNewyearReport(s);
@@ -3342,6 +4192,47 @@ function bindOrder(){
   if(pgEl)pgEl.value=PARTNER.gender||'';
 }
 
+/* --- 선착순 할인 타이머 (15분) --- */
+var DEAL={ms:15*60*1000,key:'saju.deal.end',end:0,timer:null};
+function dealEnsure(){
+  var now=Date.now(),end=0;
+  try{end=parseInt(sessionStorage.getItem(DEAL.key)||'',10)||0;}catch(e){}
+  if(!end||end-now<=0||end-now>DEAL.ms){end=now+DEAL.ms;try{sessionStorage.setItem(DEAL.key,String(end));}catch(e){}}
+  DEAL.end=end;
+}
+function dealLabel(){
+  var t=(state.name||'').trim();
+  return t?t+' 님만을 위한 선착순 할인':'당신만을 위한 선착순 할인';
+}
+function paintDeal(){
+  var now=Date.now();
+  if(!DEAL.end)dealEnsure();
+  var left=Math.max(0,Math.ceil((DEAL.end-now)/1000));
+  if(left<=0){
+    /* 15분이 지나면 다음 선착순 회차가 새로 시작해요 */
+    DEAL.end=now+DEAL.ms;
+    try{sessionStorage.setItem(DEAL.key,String(DEAL.end));}catch(e){}
+    left=Math.ceil(DEAL.ms/1000);
+  }
+  var hh=Math.floor(left/3600),mm=Math.floor((left%3600)/60),ss=left%60;
+  var tt=$('deal-time');
+  if(tt)tt.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);
+  var tx=$('deal-txt'),lab=dealLabel();
+  if(tx)tx.textContent=lab;
+  var btn=$('deal-btn');
+  if(btn)btn.setAttribute('aria-label',lab+' · 연애사주 리포트 열기');
+}
+function paintLoveToc(){
+  var box=$('love-toc');
+  if(box)box.innerHTML=loveTocHTML(state.name);
+}
+function startDealTimer(){
+  dealEnsure();
+  paintDeal();
+  if(DEAL.timer)clearInterval(DEAL.timer);
+  DEAL.timer=setInterval(paintDeal,1000);
+}
+
 /* ---------- 저장 ---------- */
 function saveState(){
   if(saving)return;
@@ -3349,6 +4240,7 @@ function saveState(){
     localStorage.setItem('saju.date',state.date);
     localStorage.setItem('saju.slot',String(state.slot));
     localStorage.setItem('saju.gender',state.gender);
+    localStorage.setItem('saju.name',state.name||'');
   }catch(e){}
 }
 function loadState(){
@@ -3356,9 +4248,11 @@ function loadState(){
     var d=localStorage.getItem('saju.date');
     var sl=localStorage.getItem('saju.slot');
     var g=localStorage.getItem('saju.gender');
+    var n=localStorage.getItem('saju.name');
     if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))state.date=d;
     if(sl!==null&&!isNaN(parseInt(sl,10)))state.slot=parseInt(sl,10);
     if(g==='m'||g==='f')state.gender=g;
+    if(n)state.name=String(n).slice(0,12);
   }catch(e){}
 }
 
@@ -3389,6 +4283,20 @@ function flashSlots(){
   loadState();
   loadOrderBits();
   document.getElementById('birth').value=state.date;
+  var nmEl=$('name');
+  if(nmEl){
+    nmEl.value=state.name||'';
+    nmEl.addEventListener('input',function(){
+      var v=(this.value||'').replace(/\s+/g,' ').trim().slice(0,12);
+      state.name=v;
+      saveState();
+      paintDeal();
+      paintLoveToc();
+      refreshPaid();
+    });
+  }
+  paintLoveToc();
+  startDealTimer();
   paintChips();
   bindChips();
   renderToday();
