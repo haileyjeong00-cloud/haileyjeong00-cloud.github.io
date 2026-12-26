@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
-<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트, 01~09 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
+<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트, 01~11 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
 <title>당신의 사주</title>
 <style>
 /* ============================================================
@@ -1047,6 +1047,136 @@ input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px
 .love-line p{font-size:13.5px;font-weight:700;color:var(--ink)}
 .rep-card p.love-line-tip{font-size:11px;font-weight:500;color:var(--muted);margin-top:6px}
 .order-orig{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:5px}
+/* ---------- 10장 — 배우자 서사 소설 카드 ---------- */
+.love-novel{--nv-ink:#2B2435;--nv-muted:#7B7189;--nv-paper:#FFFDF7;--nv-paper2:#FAF5EA;--nv-line:rgba(108,77,246,.22);--nv-accent:#5B43D6;--nv-rose:#B65A72;--nv-soft:rgba(108,77,246,.07)}
+@media (prefers-color-scheme: dark){.love-novel{--nv-ink:#EFE9F6;--nv-muted:#A79DB6;--nv-paper:#201C27;--nv-paper2:#191620;--nv-line:rgba(155,132,255,.30);--nv-accent:#B7A6FF;--nv-rose:#FF9DB3;--nv-soft:rgba(155,132,255,.12)}}
+.love-novel .novel-card{
+  position:relative;margin:12px 0 6px;padding:20px 16px 16px 24px;
+  border:1px solid var(--nv-line);border-radius:18px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(108,77,246,.09),transparent 44%),
+    radial-gradient(circle at 0% 100%,rgba(255,92,138,.07),transparent 42%),
+    linear-gradient(180deg,var(--nv-paper),var(--nv-paper2));
+  box-shadow:0 18px 38px -32px rgba(64,46,150,.60), inset 0 1px 0 rgba(255,255,255,.7);
+  overflow:hidden;
+}
+@media (prefers-color-scheme: dark){.love-novel .novel-card{box-shadow:0 18px 38px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04)}}
+.love-novel .novel-card::before{
+  content:'';position:absolute;left:11px;top:18px;bottom:18px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--nv-accent),rgba(182,90,114,.45) 55%,transparent);
+  opacity:.55;
+}
+.love-novel .novel-head{padding:0 0 12px;border-bottom:1px solid var(--nv-line)}
+.love-novel .novel-kicker{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  color:var(--nv-accent);background:var(--nv-soft);border-radius:99px;padding:4px 10px;
+}
+.love-novel .novel-title{
+  margin:9px 0 0;font-family:var(--hanja);font-weight:600;font-size:21px;line-height:1.4;
+  letter-spacing:-.01em;color:var(--nv-ink);word-break:keep-all;
+}
+.love-novel .novel-sub{margin:4px 0 0;font-size:11.5px;font-weight:600;color:var(--nv-muted);letter-spacing:.01em}
+.love-novel .novel-scene{padding:16px 0 2px}
+.love-novel .novel-sc-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 9px}
+.love-novel .novel-no{
+  flex:0 0 auto;font-family:var(--display);font-weight:400;font-size:11.5px;line-height:1.2;
+  color:var(--nv-rose);background:rgba(182,90,114,.10);border:1px solid rgba(182,90,114,.22);
+  border-radius:99px;padding:3px 9px;letter-spacing:.02em;
+}
+.love-novel .novel-sc-t{
+  margin:0;font-family:var(--display);font-weight:400;font-size:16.5px;line-height:1.35;
+  letter-spacing:-.01em;color:var(--nv-ink);word-break:keep-all;
+}
+.love-novel .novel-scene p{
+  margin:0 0 11px;font-size:clamp(14.5px,4.05vw,15.5px);line-height:1.9;
+  letter-spacing:-.005em;color:var(--nv-ink);word-break:keep-all;text-wrap:pretty;
+}
+.love-novel .novel-scene p:last-child{margin-bottom:0}
+.love-novel .novel-break{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:var(--nv-rose)}
+.love-novel .novel-break::before,.love-novel .novel-break::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--nv-line),transparent)}
+.love-novel .novel-break span{font-size:10px;letter-spacing:.35em;padding-left:.35em;opacity:.85}
+.love-novel .novel-end{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--nv-line);text-align:center;font-family:var(--display);font-size:12px;letter-spacing:.28em;color:var(--nv-muted)}
+.love-novel .novel-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.love-novel .novel-link{
+  font:inherit;font-size:12px;font-weight:700;line-height:1.3;color:var(--nv-accent);
+  background:var(--nv-soft);border:1px solid var(--nv-line);border-radius:99px;
+  padding:9px 13px;min-height:38px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.love-novel .novel-link:active{transform:translateY(1px)}
+@media (max-width:360px){
+  .love-novel .novel-card{padding:16px 12px 14px 20px}
+  .love-novel .novel-title{font-size:19px}
+  .love-novel .novel-sc-t{font-size:15.5px}
+  .love-novel .novel-scene p{line-height:1.86}
+}
+/* ---------- 11장 — 지금 나를 좋아하는 사람 있을까? (호감 신호) ---------- */
+.love-crush{--cr-core:#5B43D6;--cr-soft:#F0ECFF;--cr-line:rgba(108,77,246,.22);--cr-ink:#2A2438;--cr-muted:#7C7289;--cr-red:#E8456B;--cr-amber:#D98A0B;--cr-green:#129C74}
+@media (prefers-color-scheme: dark){.love-crush{--cr-core:#B7A6FF;--cr-soft:#262138;--cr-line:rgba(155,132,255,.28);--cr-ink:#EFEAF7;--cr-muted:#A79DB6;--cr-red:#FF7A9A;--cr-amber:#F0B849;--cr-green:#3FD6A6}}
+.love-crush .crush-panel{
+  position:relative;margin:12px 0 10px;padding:15px 14px 13px;border-radius:18px;
+  border:1px solid var(--cr-line);
+  background:
+    radial-gradient(circle at 0% 0%,rgba(108,77,246,.15),transparent 46%),
+    radial-gradient(circle at 100% 100%,rgba(255,92,138,.11),transparent 46%),
+    linear-gradient(165deg,var(--card),var(--card-2));
+  box-shadow:var(--shadow);
+}
+.love-crush .crush-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.love-crush .crush-signal{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;line-height:1.2;
+  color:var(--cr-core);background:var(--cr-soft);border:1px solid var(--cr-line);
+  border-radius:99px;padding:6px 11px;
+}
+.love-crush .crush-dots{display:inline-flex;gap:3px}
+.love-crush .crush-dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(124,114,137,.28)}
+.love-crush.tone-calm .crush-dots i:nth-child(1){background:var(--cr-red)}
+.love-crush.tone-soft .crush-dots i:nth-child(2){background:var(--cr-amber)}
+.love-crush.tone-warm .crush-dots i:nth-child(3){background:var(--cr-green);box-shadow:0 0 0 3px rgba(18,156,116,.18)}
+.love-crush.tone-hot .crush-dots i:nth-child(2){background:var(--cr-amber)}
+.love-crush.tone-hot .crush-dots i:nth-child(3){background:var(--cr-green);box-shadow:0 0 0 4px rgba(18,156,116,.22)}
+.love-crush .crush-temp{font-size:12px;font-weight:700;color:var(--cr-muted);white-space:nowrap}
+.love-crush .crush-temp b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;color:var(--cr-core);margin:0 1px;font-variant-numeric:tabular-nums}
+.love-crush .crush-temp small{font-size:11px;color:var(--cr-muted)}
+.love-crush .crush-bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:11px 0 9px}
+.love-crush .crush-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9B84FF,#6C4DF6 55%,#FF5C8A)}
+.love-crush .crush-line{margin:0;font-size:13.5px;font-weight:700;line-height:1.65;color:var(--cr-ink);word-break:keep-all}
+.love-crush .crush-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+.love-crush .crush-fact{background:var(--card);border:1px solid var(--cr-line);border-radius:11px;padding:8px 10px;min-width:0}
+.love-crush .crush-fact span{display:block;font-size:10px;font-weight:700;color:var(--cr-muted);letter-spacing:.01em}
+.love-crush .crush-fact b{display:block;margin-top:2px;font-size:12px;font-weight:800;color:var(--cr-ink);line-height:1.45;word-break:keep-all}
+.love-crush .crush-grid{display:grid;gap:10px}
+@media (min-width:560px){.love-crush .crush-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.love-crush .crush-card{background:var(--card);border:1px solid var(--cr-line);border-radius:14px;padding:13px 13px 12px;min-width:0}
+.love-crush .crush-card h5{margin:0 0 6px;font-size:12.5px;font-weight:800;line-height:1.4;color:var(--cr-core);letter-spacing:.01em;word-break:keep-all}
+.love-crush .crush-card p{margin:0;font-size:12.8px;line-height:1.72;color:var(--cr-ink);word-break:keep-all}
+.love-crush .crush-card p+p{margin-top:6px}
+.love-crush .crush-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.love-crush .crush-chip{font-size:10.5px;font-weight:800;color:var(--cr-core);background:var(--cr-soft);border:1px solid var(--cr-line);border-radius:99px;padding:3px 9px}
+.love-crush .crush-chip.is-el{color:var(--love-deep);background:var(--love-soft);border-color:var(--love-line)}
+.love-crush .crush-signs{margin-top:10px}
+.love-crush .crush-signs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.love-crush .crush-signs li{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:11px;background:var(--card-2);border:1px dashed var(--cr-line);min-width:0}
+.love-crush .crush-num{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:400;font-size:11.5px;line-height:1;color:#fff;background:var(--cr-core)}
+@media (prefers-color-scheme: dark){.love-crush .crush-num{color:#1B1728}}
+.love-crush .crush-signs li div{min-width:0}
+.love-crush .crush-signs li b{display:block;font-size:12.8px;font-weight:800;color:var(--cr-ink);line-height:1.45;word-break:keep-all}
+.love-crush .crush-signs li p{margin:2px 0 0;font-size:12px;line-height:1.65;color:var(--ink-soft);word-break:keep-all}
+.love-crush .crush-timing{margin-top:10px}
+.love-crush .crush-time-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:2px 0 8px}
+.love-crush .crush-time-head b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--cr-core);line-height:1.2;font-variant-numeric:tabular-nums}
+.love-crush .crush-time-badge{font-size:10.5px;font-weight:800;color:var(--cr-core);background:var(--cr-soft);border:1px solid var(--cr-line);border-radius:99px;padding:3px 9px}
+.love-crush .crush-time-sub{font-size:11px;color:var(--cr-muted);font-weight:600}
+.love-crush .crush-tip{margin-top:9px;padding:9px 11px;border-left:3px solid var(--cr-core);border-radius:0 10px 10px 0;background:var(--cr-soft);font-size:12.5px;font-weight:600;line-height:1.65;color:var(--cr-ink);word-break:keep-all}
+.love-crush .crush-tip b{display:block;font-size:10.5px;font-weight:800;color:var(--cr-core);margin-bottom:2px}
+.love-crush .rep-foot{margin-top:10px}
+@media (max-width:360px){
+  .love-crush .crush-panel{padding:13px 11px 12px}
+  .love-crush .crush-fact{padding:7px 8px}
+  .love-crush .crush-fact b{font-size:11.5px}
+  .love-crush .crush-card{padding:11px 11px 10px}
+  .love-crush .crush-card p,.love-crush .crush-signs li b{font-size:12.2px}
+  .love-crush .crush-signs li p{font-size:11.5px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1180,7 +1310,7 @@ input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px
     <div class="paid paid-love" id="paid-love" data-paid="love">
       <div class="paid-strip" aria-hidden="true"></div>
       <div class="paid-in">
-        <div class="paid-kicker">LOVE SAJU REPORT · 01~09</div>
+        <div class="paid-kicker">LOVE SAJU REPORT · 01~11</div>
         <div class="paid-top">
           <h3>내 연애의 모든 것<br>연애사주 리포트</h3>
           <span class="price-wrap"><s class="price-orig" id="orig-love">정가 19,900원</s><span class="price" id="price-love">12,900원</span></span>
@@ -1195,10 +1325,12 @@ input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px
           <li><span class="n">07</span><span class="t">반드시 피해야 할 악연</span></li>
           <li><span class="n">08</span><span class="t">상대를 유혹할 수 있는 맞춤 비법</span></li>
           <li><span class="n">09</span><span class="t">연애할 때 조심해야 하는 실수</span></li>
+          <li><span class="n">10</span><span class="t">두 사람이 만나게 될 서사 (맞춤 소설)</span></li>
+          <li><span class="n">11</span><span class="t">지금 나를 좋아하고 있는 사람 있을까?</span></li>
         </ol>
         <div class="locked" id="locked-love">
           <div class="blur" id="blur-love" aria-hidden="true"></div>
-          <div class="cover"><span>결제하면 01~09 전체 열람</span></div>
+          <div class="cover"><span>결제하면 01~11 전체 열람</span></div>
         </div>
       </div>
       <button class="paid-cta paid-cta-love" type="button" id="cta-love" data-product="love">내 다음 연애 상대 확인하기</button>
@@ -3248,7 +3380,7 @@ function matchPreview(s,p){
 }
 
 /* ============================================================
-   5-2. 연애사주 리포트 (01~09)
+   5-2. 연애사주 리포트 (01~11)
    ============================================================ */
 function escHtml(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function yangStemOfEl(el){return [0,2,4,6,8][el];}
@@ -3283,13 +3415,15 @@ function loveTitles(rawName){
     '그 사람과의 결혼 가능성',
     '반드시 피해야 할 악연',
     '상대를 유혹할 수 있는 맞춤 비법',
-    '연애할 때 조심해야 하는 실수'
+    '연애할 때 조심해야 하는 실수',
+    '두 사람이 만나게 될 서사 (맞춤 소설)',
+    '지금 나를 좋아하고 있는 사람 있을까?'
   ];
 }
 function loveTocHTML(rawName){
   var t=loveTitles(rawName),h='',i;
   for(i=0;i<t.length;i++){
-    h+='<li><span class="n">0'+(i+1)+'</span><span class="t">'+t[i]+'</span></li>';
+    h+='<li><span class="n">'+(i+1<10?'0'+(i+1):''+(i+1))+'</span><span class="t">'+t[i]+'</span></li>';
   }
   return h;
 }
@@ -3694,6 +3828,504 @@ function lovePreview(s,rawName){
   return you+'의 일간 '+S_KO[s.dayStem]+' — '+st.title+'. '+st.love;
 }
 
+/* --- 10. 두 사람이 만나게 될 서사 — 맞춤 소설 --- */
+var NOVEL_TITLE=[
+ '곧게 뻗은 가지 끝에서','덩굴처럼 스며든 사람','햇살이 머문 자리','한 사람만 밝히는 등불','흔들리지 않는 쪽으로',
+ '천천히 피어난 자리','결정의 순간에','보석은 알아보는 사람에게','물길이 만나는 곳','빗물처럼 스며든 이름'
+];
+var NOVEL_SEASON=[
+ {title:'숨이 하얗게 번진 저녁',line:'숨이 하얗게 번지는 겨울 저녁, 공기가 유리처럼 맑은 날이었다.'},
+ {title:'꽃잎이 먼저 도착한 오후',line:'꽃잎이 바람에 흩날리는 봄 오후, 햇살이 한결 부드러운 날이었다.'},
+ {title:'해가 길어진 저녁 무렵',line:'해가 길어진 여름 저녁 무렵, 바람이 겨우 서늘해지는 시간이었다.'},
+ {title:'공기가 맑아진 오후',line:'공기가 맑아진 가을 오후, 햇살이 길게 드리워진 날이었다.'}
+];
+function novelSeasonOf(m){return (m===12||m===1||m===2)?0:((m>=3&&m<=5)?1:((m>=6&&m<=8)?2:3));}
+/* 첫 만남 — 인연의 별 오행(5)별 장소·첫인상·첫 조우 */
+var NOVEL_PLACE=[
+ '동네 도서관 옆, 창가에 초록 화분이 놓인 작은 스터디 카페',
+ '햇빛이 오래 머무는 카페 테라스',
+ '골목 모퉁이의, 오래된 나무 간판이 달린 작은 밥집',
+ '조용한 미술관의 두 번째 전시실',
+ '비가 막 그친 뒤의 강변 산책길'
+];
+var NOVEL_PARTNER_LOOK=[
+ '키가 크거나 늘씬한, 눈이 맑고 표정이 싱그러운 사람이었다. 차림새는 화려하기보다 깔끔했고, 움직임이 부드러웠다.',
+ '웃으면 얼굴 전체가 환해지는 사람이었다. 방에 들어오자마자 시선이 갈 만큼 존재감이 있었고, 목소리에도 온도가 있었다.',
+ '인상이 둥글고 듬직한 사람이었다. 목소리가 낮고 차분해서 옆에 앉아 있는 것만으로도 마음이 놓였고, 차림새는 편안했다.',
+ '이목구비가 또렷하고 분위기가 서늘하게 느껴지는 사람이었다. 단정한 코트, 간결한 말투 — “저 사람은 기준이 있겠다” 싶은 사람이었다.',
+ '눈이 깊고 조용한 사람이었다. 어딘가 생각이 많아 보였고, 말수는 적은데 목소리가 낮아 귀에 오래 남았다.'
+];
+var NOVEL_FIRST_MEET=[
+ '나는 빌린 책을 돌려주러 갔다가, 같은 책을 찾고 있던 {pr.w} 서가 앞에서 마주쳤다.',
+ '나는 창가 자리에 앉으려다, 이미 앉아 있던 {pr.w} 눈이 마주쳤다. {pr.t} 웃으면서 자리를 반쯤 비켜 주었다.',
+ '나는 늘 가던 밥집에서 메뉴를 고르다가, 옆자리에서 먼저 고개를 숙여 인사하는 {pr.w} 마주쳤다.',
+ '나는 안내판을 들여다보다가, 같은 그림 앞에 멈춰 선 {pr.w} 나란히 서게 되었다.',
+ '나는 비가 그친 강변을 걷다가, 같은 속도로 걸어오던 {pr.w} 우산을 접으며 마주쳤다.'
+];
+/* 파트너가 기억한 내 첫인상 — 일간(10) */
+var NOVEL_ME_FIRST=[
+ '“키 크고 당당한데, 뭘 결정해 줄 것 같은 사람”이었다고.',
+ '“부드럽고 말이 통할 것 같은, 곁에 있으면 편한 사람”이었다고.',
+ '“환하고 에너지가 넘쳐서, 들어오자마자 시선을 끄는 사람”이었다고.',
+ '“조용한데 자꾸 궁금해지는 사람”이었다고.',
+ '“든든하고 흔들리지 않는, 한 번 한 말은 지킬 사람”이었다고.',
+ '“다정하고 살뜰해서, 같이 있으면 살림이 잘 될 것 같은 사람”이었다고.',
+ '“결단력 있고 깔끔한, 냉정해 보일 만큼 또렷한 사람”이었다고.',
+ '“세련되고 기준이 높아서, 쉽게 마음을 열지 않을 것 같은 사람”이었다고.',
+ '“여유 있고 통이 커서, 함께 있으면 세상이 넓어지는 사람”이었다고.',
+ '“조용하고 신비로운, 왠지 마음을 읽힐 것 같은 사람”이었다고.'
+];
+/* 마음이 움직인 순간 — 일간(10) */
+var NOVEL_HEART_MOVE=[
+ '마음이 움직인 건, {pr.s} 내 결정을 기다려 주었을 때였다. 나는 늘 내가 이끌어야 편한 사람인데, {pr.n} 앞에서는 한 번쯤 기대도 괜찮다는 생각이 들었다.',
+ '나는 좋아하는 티를 잘 안 내는데, {pr.t} 내 말끝의 작은 주저리까지 다 알아들었다. “그거, 하고 싶었던 거지?” 그 한마디에 어느새 마음이 기울어 있었다.',
+ '처음에 마음이 간 건, {pr.s} 웃을 때 나도 모르게 같이 웃고 있었기 때문이다. 내 밝음이 {pr.o} 따라가지 않고, {pr.s} 내 밝음을 받아 주는 느낌이 좋았다.',
+ '마음이 움직인 건, {pr.s} 나를 보는 눈빛이 오래 머물렀을 때였다. 말수는 적어도 내가 한 말을 다 기억하는 사람이라는 걸 알았을 때, 조용히 마음의 문이 열렸다.',
+ '마음이 움직인 건, 내가 말없이 힘들어할 때 {pr.s} 아무것도 묻지 않고 옆에 앉아 주었을 때였다. 무뚝뚝한 나도 그날은 고맙다는 말을 꺼내게 됐다.',
+ '마음이 움직인 건, {pr.s} 내 손이 미처 챙기지 못한 것 하나를 알아서 챙겨 주었을 때였다. 챙기는 걸 좋아하는 나도, 받아 보는 건 이렇게 다른 일이라는 걸 알았다.',
+ '마음이 움직인 건, 내가 “오늘은 내가 정할게”라고 했을 때 {pr.s} 흔쾌히 “좋아”라고 대답했을 때였다. 이기는 대화만 해 본 사람에게는 그 한마디가 꽤 오래 남았다.',
+ '마음이 움직인 건, {pr.s} 내가 오늘 바꾼 아주 작은 것까지 알아보았을 때였다. 기준이 높은 나도, {pr.n} 앞에서는 굳이 완벽하지 않아도 된다는 걸 알았다.',
+ '마음이 움직인 건, {pr.s} 나를 좁게 가두려고 하지 않았을 때였다. “하고 싶은 거 다 해 봐”라는 말에, 나는 오히려 {pr.pos} 곁으로 돌아오고 싶어졌다.',
+ '마음이 움직인 건, {pr.s} 내가 말하지 않은 기분을 먼저 알아챘을 때였다. “오늘 좀 지쳤지?”라는 한마디에, 오래 닫아 두었던 마음이 조금씩 스며나왔다.'
+];
+/* 2장 소제목 — 배우자궁의 별(10) */
+var NOVEL_SC2_TITLE={
+ '비견':'닮은 걸음이 맞춰진 순간','겁재':'눈빛이 뜨거워진 순간','식신':'함께 웃다 밥까지 먹은 순간','상관':'말이 통한다는 걸 알게 된 순간',
+ '편재':'세상이 넓어지는 쪽으로','정재':'작은 챙김에 마음이 풀린 순간','편관':'밀고 당김 끝에 남은 한마디','정관':'약속이 반듯하게 쌓인 순간',
+ '편인':'남들 못 본 걸 서로 알아본 순간','정인':'기대도 된다는 걸 알게 된 순간'
+};
+/* 그 사람이 마음을 보여 주는 방식 — 인연의 별 십신(10) */
+var NOVEL_PARTNER_GESTURE={
+ '비견':'{pr.t} 내 생각을 먼저 물었다. “너는 어떻게 하고 싶어?” 그것만으로도 우리는 경쟁이 아닌 같은 편이 됐다.',
+ '겁재':'{pr.t} 사람들 앞에서 내 말을 끝까지 들어 주고 크게 웃어 주었다. 그 당당함이 나를 자꾸 눈길 가게 했다.',
+ '식신':'{pr.t} 내가 좋아하는 걸 한눈에 알아보고, 맛있는 것 앞에서는 누구보다 진심으로 기뻐했다.',
+ '상관':'{pr.t} 내 말이 끝나기가 무섭게 받아쳐서, 대화가 한 시간이 지나도 지루할 틈이 없었다.',
+ '편재':'{pr.t} “주말에 여기 가 보자”며 내가 가 본 적 없는 곳을 자기 일처럼 마음에 담았다.',
+ '정재':'{pr.t} 내가 좋아한다고 한 음료수를 기억했다가, 다음에 아무렇지 않게 내 앞에 놓았다.',
+ '편관':'{pr.t} 내 일정을 일일이 챙기지 않았다. 대신 내가 힘든 날이면 묻지도 않고 그냥 내 곁에 앉아 있었다.',
+ '정관':'{pr.t} 약속 시간을 어기지 않았고, 내가 말한 작은 일도 빠짐없이 지켰다.',
+ '편인':'{pr.t} 아무도 눈여겨보지 않은 것 하나를 집어 들고, 나랑 같은 곳을 오래 들여다봤다.',
+ '정인':'{pr.t} 지친 날 내 말을 끊지 않고 들어 주고, 마지막에 “고생했어” 한마디를 꼭 얹었다.'
+};
+/* 배우자궁의 별이 속으로 바라는 사랑 — 십신(10) */
+var NOVEL_NEED={
+ '비견':'사실 나는 나와 닮은 동지를 원했다. 경쟁하지 않고, 같은 편처럼 이해해 주는 사람.',
+ '겁재':'사실 나는 함께 있으면 나도 모르게 타오르는, 당당한 사람에게 끌렸다.',
+ '식신':'사실 나는 말없이도 마음이 놓이고, 잘 먹고 잘 웃는 사람이 좋았다.',
+ '상관':'사실 나는 말이 통하고 지루할 틈 없는 사람에게 약했다.',
+ '편재':'사실 나는 새로운 걸 함께 해 주고, 세상을 넓혀 주는 사람을 원했다.',
+ '정재':'사실 나는 말보다 행동으로 챙겨 주고, 함께 미래를 그려 주는 사람이 좋았다.',
+ '편관':'사실 나는 “이 사람에게 나는 특별한가” 싶은 밀고 당김에 약했다.',
+ '정관':'사실 나는 예의를 지키고 책임감 있는, 안정적인 사람에게 마음을 주었다.',
+ '편인':'사실 나는 남들이 못 보는 걸 보고 깊게 이야기하는 사람에게 끌렸다.',
+ '정인':'사실 나는 지친 날 기대고 싶고, 다정하게 받아 주는 사람이 좋았다.'
+};
+/* 첫 고백 이후 — 신강·신약·중화(3) */
+var NOVEL_AFTER={
+ strong:'그날 이후로 먼저 연락하는 쪽은 나였다. 마음이 정해진 사람에게 남는 건 망설임이 아니라 걸음이었다.',
+ weak:'그날 이후로 나는 답장이 오기를 몇 번이나 화면을 들여다봤다. {pr.s} 한 걸음 다가와 줄 때마다, 왜 그렇게 마음이 놓였는지 모르겠다.',
+ balanced:'우리는 반 발짝씩 번갈아 다가갔다. 그 느린 속도가 이상하게도 내게는 편했다.'
+};
+/* 두 번째·세 번째 만남 — 용신 오행(5) */
+var NOVEL_MORE=[
+ '그 뒤 우리는 공원 산책길에서 두 번 더 만났다. 내가 새로 배운다는 이야기를 꺼낼 때마다, {pr.s} 눈을 반짝이며 들었다.',
+ '그 뒤 우리는 햇빛이 좋은 카페에서 두 번 더 만났다. 내가 웃을 때마다, {pr.s} “그 얼굴 보고 싶었어”라고 아무렇지 않게 말했다.',
+ '그 뒤 우리는 동네의 같은 자리에서 두 번 더 밥을 먹었다. 내가 반찬을 남기는 것까지 기억하고, {pr.s} 미리 덜어 주었다.',
+ '그 뒤 우리는 조용한 전시관과 카페를 오가며 두 번 더 만났다. 내가 마음에 들어 한 것 하나를 정확히 기억해, {pr.s} 다음에 들고 왔다.',
+ '그 뒤 우리는 물가를 따라 두 번 더 걸었다. 내가 말을 아끼는 날에도, {pr.s} 조용히 곁을 지켜 주는 사람이었다.'
+];
+/* 처음 다툰 날 — 일간의 오행(5) */
+var NOVEL_FIGHT=[
+ '처음 다툰 건 사소한 일정 때문이었다. 나는 화가 나면 상대를 설득하려고 논리를 길게 폈다. 그날도 나는 한참을 설명했고, {pr.t} 조용히 들었다.',
+ '처음 다툰 건 사소한 약속 때문이었다. 내 화는 불처럼 올라왔다가 금방 식었다. 말이 세게 나온 뒤에야, 그 자리에서 한 박자 쉬어야 했다는 걸 알았다.',
+ '처음 다툰 건 사소한 일정 때문이었다. 나는 말을 아끼고 시간을 끄는 쪽이었다. 한참 동안 아무 말도 하지 않자, {pr.s} 먼저 물었다. “무슨 일인지 말해 줄래?”',
+ '처음 다툰 건 사소한 약속 때문이었다. 나는 맞고 틀림을 또렷하게 짚어야 직성이 풀리는 사람이었다. 그날도 나는 하나씩 짚었고, 그 말이 {pr.pos} 가슴에 칼처럼 꽂혔다는 걸 나중에야 알았다.',
+ '처음 다툰 건 사소한 약속 때문이었다. 나는 서운함을 말로 꺼내기보다 속에서 오래 삭이는 편이었다. 그날도 한참을 참고 있는데, {pr.s} 먼저 내 표정을 알아봤다. “나한테 서운한 거 있어?”'
+];
+/* 결정적 계기 — 2027 미(未)와 배우자궁의 관계(7) */
+var NOVEL_SC3_TITLE={
+ '육합':'빈자리가 맞춰진 날','충':'어긋난 덕분에 알게 된 것','형':'서운함을 말로 꺼낸 밤',
+ '해':'오해를 풀어 낸 날','원진':'설명이 필요했던 순간','파':'어긋난 계획 끝에 남은 것','삼합':'같은 방향을 보게 된 날','병존':'같은 자리에 서 있던 날','none':'평범한 하루가 결정이 된 날'
+};
+var NOVEL_TURN_YREL={
+ '육합':'마침 2027 정미년의 미(未)가 내 배우자궁 {bj}와 육합(六合)을 이루는 해였다. 말이 끝나기도 전에 {pr.t} 먼저 웃었다. “그 얘기, 나도 어제 밤새 생각했어.” 어긋날 뻔한 자리에서 우리는 서로의 빈자리를 맞춰 앉았다.',
+ '충':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 충(沖)을 이루는 해였다. 부딪히는 게 당연한 해였다. 다만 우리는 그 부딪힘을 피하지 않고, 같은 자리에 앉아 서로의 속도를 맞춰 보기로 했다.',
+ '형':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 형(刑)을 이루는 해였다. 서로의 말투가 작은 칼이 될 수 있다는 걸 그날 처음 알았다. 그래서 우리는 규칙을 하나 정했다. 화가 나면 그 자리에서 결론 내리지 않기.',
+ '해':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 해(害)를 이루는 해였다. 말하지 않은 기대가 서운함으로 쌓이기 쉬운 구조였다. 그날 나는 처음으로 “나는 이걸 기대했어”라고 말로 꺼냈고, {pr.t} 다정하게 받아 주었다.',
+ '원진':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 원진(怨嗔)을 이루는 해였다. 이유 없이 서운함이 올라오기 쉬운 해라, 우리는 추측 대신 묻기로 했다. “그 말, 나는 이렇게 들었어.”',
+ '파':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 파(破)를 이루는 해였다. 계획이 어긋나기 쉬운 해였고, 그날도 우리의 약속은 어긋났다. 그런데 그 어긋남 끝에 우리는 계획에 없던 노을을 함께 봤다.',
+ '삼합':'마침 2027 정미년의 미(未)가 내 배우자궁 {bj}와 삼합(三合)의 기운으로 이어지는 해였다. 우리는 함께 무언가를 만들어 보기로 했다. 작은 계획 하나가 두 사람을 같은 방향으로 걸어가게 했다.',
+ '병존':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 같은 글자로 겹치는 해였다. 닮은 만큼 편하고, 닮은 만큼 같은 곳에서 부딪혔다. 그날 우리는 한쪽이 먼저 다르게 움직여 보면 된다는 걸 배웠다.',
+ 'none':'마침 2027 정미년의 미(未)는 내 배우자궁 {bj}와 특별한 충합 없이 흘러가는 해였다. 큰 사건도, 극적인 고백도 없었다. 다만 그 평범한 하루 끝에, {pr.t} 내 손을 잡고 말했다. “내일도 있으면 좋겠다.”'
+};
+/* 2027 정미년이 내게 들어오는 기운 — 세운 십신(10) */
+var NOVEL_YEAR_FLOW={
+ '비견':'2027년은 내 주관이 세지는 해였다. 내 페이스를 지켜도 괜찮다는 걸, {pr.s} 먼저 알려 주었다.',
+ '겁재':'2027년은 경쟁과 욕심이 같이 오르는 해였다. 그 안에서 나는 타고난 당당함을 숨기지 않기로 했고, {pr.t} 그런 내가 좋다고 했다.',
+ '식신':'2027년은 내 재주가 자연스럽게 흘러나오는 해였다. {pr.n} 앞에서는 굳이 꾸미지 않아도 괜찮은 사람이 됐다.',
+ '상관':'2027년은 내가 가진 걸 밖으로 드러내야 하는 해였다. 나는 처음으로 감추지 않고 내 생각을 다 말했고, {pr.t} 그걸 귀 기울여 들었다.',
+ '편재':'2027년은 기회가 넓게 열리는 해였다. 나는 {pr.w} 함께 가 본 적 없는 곳으로 떠나 보기로 했다.',
+ '정재':'2027년은 벌이와 자리가 차분히 잡히는 해였다. 나는 {pr.w} 내일의 계획을 하나씩 적기 시작했다.',
+ '편관':'2027년은 압박 속에서 단단해지는 해였다. 그 압박을 버틸 수 있었던 건, 내 편이 하나 생겼기 때문이었다.',
+ '정관':'2027년은 규칙 안에서 인정받는 해였다. 나는 우리 사이를 어둠 속에 두지 않고, 당당히 사람들 앞에 세우기로 했다.',
+ '편인':'2027년은 남다른 시선이 열리는 해였다. {pr.w} 나는 남들이 지나친 걸 함께 보는 사이다.',
+ '정인':'2027년은 나를 받쳐 주는 기운이 들어오는 해였다. 오래 기대 보지 못한 내가, {pr.pos} 어깨에 처음으로 기대 보았다.'
+};
+/* 결정의 한마디 — 용신 오행(5) */
+var NOVEL_TURN_LAST=[
+ '{pr.s} 내게 “우리, 뭐 하나 같이 배워 보자”라고 했다. 그 한마디가 오래 닫혀 있던 내 안의 무언가를 열었다.',
+ '{pr.s} 내 손을 잡고 햇빛이 드는 창가로 걸었다. 말보다 먼저 온기가 와 닿는 사람이라는 걸 그날 알았다.',
+ '{pr.s} 내 앞에 따뜻한 밥 한 그릇을 내려놓고 “먼저 먹고 얘기하자”라고 했다. 이상하게도 그 한마디에 눈물이 돌았다.',
+ '{pr.s} 내가 흐트러뜨린 계획표를 조용히 접어 주고 “천천히 해도 돼”라고 했다. 기준만 높던 내가 처음으로 한숨을 놓았다.',
+ '{pr.s} “오늘은 그냥 아무 말도 하지 말고 같이 있자”라고 했다. 침묵이 이렇게 편한 건 처음이었다.'
+];
+/* 다음 장 — 결혼 가능성 지수 4단계 */
+var NOVEL_SC4_TITLE=['서두르지 않고, 오래','서로의 속도를 맞추며','우산을 하나씩 두는 사이','같은 집, 같은 아침'];
+var NOVEL_NEXT=[
+ '그 뒤로 우리는 서두르지 않기로 했다. 계절이 바뀔 때마다 한 걸음씩 가까워지는 것도, 사랑의 한 가지 모양이라는 걸 알았기 때문이다.',
+ '그 뒤로 우리는 서로의 속도를 알아 가는 중이다. 빠른 날에는 내가 기다리고, 느린 날에는 {pr.s} 기다려 주었다. 그것이 우리가 사랑을 쌓는 방식이었다.',
+ '그 뒤로 우리는 서로의 집에 우산을 하나씩 두고 다니는 사이가 됐다. 비가 오는 날이면 누가 먼저 올지 몰라도, 한 사람은 꼭 그 문 앞에 서 있었다.',
+ '그 뒤로 우리는 아침을 같이 먹는 사이가 됐다. {pr.s} 커피를 내리면 내가 잔을 두었고, 말이 없어도 그릇 부딪히는 소리가 우리 집의 아침이 됐다.'
+];
+/* 앞으로의 집 — 배우자궁의 별(10) */
+var NOVEL_FUTURE_STYLE={
+ '비견':'우리는 각자의 일을 가진, 동료 같은 부부가 될 거다.',
+ '겁재':'우리는 친구처럼 떠들지만, 결정권을 반쯤 나눠 가진 부부가 될 거다.',
+ '식신':'우리는 함께 먹고 자주 웃는, 편안한 집을 가질 거다.',
+ '상관':'우리는 대화가 끊이지 않는, 웃음 많은 집을 가질 거다.',
+ '편재':'우리는 주말마다 나가 놀 계획을 세우는, 활기찬 집을 가질 거다.',
+ '정재':'우리는 살림을 꼼꼼히 함께 설계하는, 안정된 집을 가질 거다.',
+ '편관':'우리는 서로를 단단하게 다잡아 주되, 집에서는 서로 기대게 두는 집을 가질 거다.',
+ '정관':'우리는 약속을 지키고 공식적인 자리를 소중히 여기는, 반듯한 집을 가질 거다.',
+ '편인':'우리는 각자의 방과 책상이 따로 있어도, 저녁에는 같은 소파에 앉는 집을 가질 거다.',
+ '정인':'우리는 서로가 지친 날 기대고 앉는, 따뜻한 집을 가질 거다.'
+};
+/* 비어 있는 기운이 채워지는 순간 — 오행(5) */
+var NOVEL_FILL=[
+ '{pr.w} 있으면 새로 배우고 싶은 마음이 생겼다. 사주에 비어 있던 목 기운이, {pr.o} 통해 나에게 돋아났다.',
+ '{pr.w} 있으면 말하고 싶은 마음이 생겼다. 사주에 비어 있던 화 기운이, {pr.o} 통해 나에게 피어올랐다.',
+ '{pr.w} 있으면 하루를 차분히 쌓고 싶어졌다. 사주에 비어 있던 토 기운이, {pr.o} 통해 나에게 자리를 잡았다.',
+ '{pr.w} 있으면 미뤄 둔 걸 정리하고 싶어졌다. 사주에 비어 있던 금 기운이, {pr.o} 통해 나에게 또렷해졌다.',
+ '{pr.w} 있으면 마음이 조용히 가라앉았다. 사주에 비어 있던 수 기운이, {pr.o} 통해 나에게 스며들었다.'
+];
+function novelFill(t,pr,bj){
+  return String(t).replace(/\{bj\}/g,bj).replace(/\{pr\.([a-z]+)\}/g,function(_,k){return pr[k]||'';});
+}
+function buildLoveNovel(s,rawName,a,pi,ms){
+  var nm=(rawName||'').trim().slice(0,12);
+  var nmHtml=escHtml(nm);
+  var you=nm?nmHtml+' 님':'당신';
+  var de=S_EL[s.dayStem],deKo=EL_KO[de];
+  var yongKo=EL_KO[a.yong],topKo=EL_KO[a.top],lowKo=EL_KO[a.low];
+  var piElKo=EL_KO[pi.el];
+  var bj=B_JA[s.dayBranch];
+  var it=YONG_TIPS[a.yong];
+  var pr=(s.gender==='m')?{n:'그녀',s:'그녀가',t:'그녀는',o:'그녀를',pos:'그녀의',w:'그녀와'}:(s.gender==='f')?{n:'그',s:'그가',t:'그는',o:'그를',pos:'그의',w:'그와'}:{n:'그 사람',s:'그 사람이',t:'그 사람은',o:'그 사람을',pos:'그 사람의',w:'그 사람과'};
+  var ranked=ms.slice().sort(function(x,y){return y.score-x.score;});
+  var top1=ranked[0];
+  var se=NOVEL_SEASON[novelSeasonOf(top1.start.m)];
+  var ySip=sipseong(s.dayStem,Y2027_STEM);
+  var yRels=branchRelFull(Y2027_BRANCH,s.dayBranch);
+  var relKey='none',i;
+  for(i=0;i<yRels.length;i++){if(NOVEL_TURN_YREL[yRels[i]]){relKey=yRels[i];break;}}
+  var mar=loveMarriageScore(s,a,pi);
+  var tier=mar.score>=85?3:(mar.score>=75?2:(mar.score>=65?1:0));
+  var ilju=ILJU[s.dayIdx];
+  var prop=it.prop;
+  var h='';
+
+  h+='<section class="rep-sec love-ch love-novel" id="love-ch10">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">10</span><div><h4 class="love-ch-t">두 사람이 만나게 될 서사 (맞춤 소설)</h4><p class="love-ch-s">일간 '+S_KO[s.dayStem]+deKo+' · 배우자궁 '+B_JA[s.dayBranch]+' · 인연의 별 '+pi.name+' '+piElKo+' · 2027 정미년 '+top1.start.m+'월</p></div></div>';
+  h+='<p class="rep-p"><b>'+you+'</b>의 명식으로 짚어 본 결을, 한 편의 짧은 소설로 풀어 봤어요. 일간 '+S_KO[s.dayStem]+deKo+'·배우자궁 '+B_JA[s.dayBranch]+'·인연의 별 '+piElKo+' 기운, 그리고 2027 정미년의 흐름을 이야기 속에 그대로 담았어요. 앞의 03장에서 만난 사람의 얼굴과 04장의 시기, 05장의 첫인상이 이 이야기의 재료가 됐고, 가장 강한 <b>'+topKo+' 기운</b>은 첫인상에, 일간 '+deKo+' 기운은 두 사람이 부딪히고 화해하는 방식에, 가장 약한 <b>'+lowKo+' 기운</b>은 '+pr.s+' 건네는 온기로 담았어요.</p>';
+
+  /* 소설 카드 */
+  h+='<div class="novel-card">';
+  h+='<div class="novel-head">';
+  h+='<span class="novel-kicker">맞춤 단편소설 · 네 장면</span>';
+  h+='<h5 class="novel-title">「'+NOVEL_TITLE[s.dayStem]+'」</h5>';
+  h+='<p class="novel-sub">'+(nm?nmHtml+' 님의 ':'')+'배우자 서사 · 2027 정미년 '+top1.start.m+'월</p>';
+  h+='</div>';
+
+  /* 프롤로그 */
+  h+='<div class="novel-scene">';
+  h+='<div class="novel-sc-head"><span class="novel-no">프롤로그</span><h6 class="novel-sc-t">'+se.title+'</h6></div>';
+  h+='<p>2027년 '+top1.start.m+'월, '+se.line+' 04장에서 “'+BR_LOVE_HEAD[top1.branch]+'”이라고 한 게 바로 이 무렵이었다. 나는 '+NOVEL_PLACE[pi.el]+'에서 '+pr.o+' 처음 보았다. 마침 그날은 '+it.color+' 계열의 옷을 입은 날이었고, 나는 그 색이 유난히 눈에 남는 걸 느꼈다.</p>';
+  h+='<p>'+pr.t+' 나중에 처음 본 날의 나를 떠올리며 이렇게 말했다. '+NOVEL_ME_FIRST[s.dayStem]+' 나를 한 번 훑고 지나간 시선이, 이상하게 오래 남았다.</p>';
+  h+='<p>'+novelFill(NOVEL_FIRST_MEET[pi.el],pr,bj)+' '+NOVEL_PARTNER_LOOK[pi.el]+' 그날 우리는 짧은 인사만 나누고 각자의 길로 돌아섰다.</p>';
+  if(nm){
+    h+='<p>“'+nmHtml+' 씨, 맞죠?” 헤어질 때 '+pr.s+' 다시 한번 내 이름을 불렀고, 나는 고개를 끄덕였다. 그날 저녁, 내 이름이 이상하게 오래 입 안에 맴돌았다.</p>';
+  }else{
+    h+='<p>헤어질 때 '+pr.s+' 내 이름을 물었고, 나는 이름을 말했다. 그 짧은 두 글자가 그날 저녁 내내 입 안에 맴돌았다.</p>';
+  }
+  h+='</div>';
+
+  h+='<div class="novel-break" aria-hidden="true"><span>· · ·</span></div>';
+
+  /* 1장 — 마음이 움직이는 순간 */
+  h+='<div class="novel-scene">';
+  h+='<div class="novel-sc-head"><span class="novel-no">1장</span><h6 class="novel-sc-t">'+NOVEL_SC2_TITLE[pi.spouseSip]+'</h6></div>';
+  h+='<p>'+novelFill(NOVEL_HEART_MOVE[s.dayStem],pr,bj)+'</p>';
+  h+='<p>'+novelFill(NOVEL_MORE[a.yong],pr,bj)+'</p>';
+  h+='<p>'+novelFill(NOVEL_PARTNER_GESTURE[pi.partnerSip],pr,bj)+' '+NOVEL_NEED[pi.spouseSip]+'</p>';
+  h+='<p>'+(nm?'“'+nmHtml+' 씨.” ':'')+pr.s+' 내 이름을 처음 불렀을 때, 이름이라는 게 이렇게 따뜻할 수 있다는 걸 알았다. '+novelFill(NOVEL_AFTER[a.type],pr,bj)+'</p>';
+  h+='</div>';
+
+  h+='<div class="novel-break" aria-hidden="true"><span>· · ·</span></div>';
+
+  /* 2장 — 서로를 알아보는 결정적 계기 */
+  h+='<div class="novel-scene">';
+  h+='<div class="novel-sc-head"><span class="novel-no">2장</span><h6 class="novel-sc-t">'+NOVEL_SC3_TITLE[relKey]+'</h6></div>';
+  h+='<p>'+novelFill(NOVEL_FIGHT[de],pr,bj)+'</p>';
+  h+='<p>'+novelFill(NOVEL_TURN_YREL[relKey],pr,bj)+'</p>';
+  h+='<p>'+novelFill(NOVEL_YEAR_FLOW[ySip],pr,bj)+' '+novelFill(NOVEL_TURN_LAST[a.yong],pr,bj)+'</p>';
+  h+='</div>';
+
+  h+='<div class="novel-break" aria-hidden="true"><span>· · ·</span></div>';
+
+  /* 3장 — 두 사람이 그려 갈 다음 장 */
+  h+='<div class="novel-scene">';
+  h+='<div class="novel-sc-head"><span class="novel-no">3장</span><h6 class="novel-sc-t">'+NOVEL_SC4_TITLE[tier]+'</h6></div>';
+  h+='<p>'+novelFill(NOVEL_NEXT[tier],pr,bj)+' '+NOVEL_FUTURE_STYLE[pi.spouseSip]+'</p>';
+  h+='<p>내 책상 위에는 '+pr.s+' 건넨 '+ija(prop)+' 놓여 있다. '+it.color+' 계열의 그 작은 물건이 '+yongKo+' 기운을 불러온다. 우리의 기념일은 '+top1.start.m+'월이다. 2027년 그 달, 문이 열렸던 자리에서 우리는 매년 같은 자리에 앉기로 했다.</p>';
+  h+='<p>예전의 나를 한 줄로 하면 ‘'+ilju+'’'+(hasBatchim(ilju)?'이었다':'였다')+'. 그런데 이제는 다르다. '+novelFill(NOVEL_FILL[a.low],pr,bj)+' 다음 장의 첫 줄에는 '+(nm?nmHtml+(hasBatchim(nm)?'이라는':'라는')+' 이름과 '+pr.pos+' 이름이':'두 사람의 이름이')+' 나란히 적힌다.</p>';
+  h+='</div>';
+
+  h+='<div class="novel-end" aria-hidden="true">― 끝 ―</div>';
+  h+='</div>';
+
+  h+='<p class="rep-p">이 이야기는 2027년 <b>'+top1.start.m+'월</b>에 연애의 문이 활짝 열리는 '+you+'의 흐름을 소설로 옮긴 것이에요. 04장의 타이밍, 06장의 결혼 가능성 지수 <b>'+mar.score+'점</b>, 08장의 '+yongKo+' 기운 매력 포인트와 함께 읽으면 더 또렷해져요.</p>';
+  h+='<p class="rep-p">가장 약한 '+lowKo+' 기운은 소설 속에서 '+pr.pos+' 곁에서 채워지는 쪽으로 그렸어요. '+EL_MISSING[a.low]+'</p>';
+
+  h+='<div class="novel-links" aria-label="함께 보면 좋은 장">';
+  h+='<button type="button" class="novel-link" data-goto="love-ch4">04 · 2027 연애 시기</button>';
+  h+='<button type="button" class="novel-link" data-goto="love-ch6">06 · 결혼 가능성</button>';
+  h+='<button type="button" class="novel-link" data-goto="love-ch8">08 · 유혹 비법</button>';
+  h+='</div>';
+  h+='<p class="rep-foot">이 소설은 양력 '+fmtDate(s.y,s.m,s.d)+'생의 명식(일간·배우자궁·십신·용신·2027 정미년 세운)을 바탕으로 지은 맞춤 창작 이야기예요. 사람과 인연은 명식만으로 정해지지 않아요.</p>';
+  h+='</section>';
+  return h;
+}
+
+/* --- 11. 지금 나를 좋아하고 있는 사람 있을까? --- */
+var CRUSH_DOHWA=[0,6,3,9];            /* 도화살 자·오·묘·유 */
+var CRUSH_HONGYEOM=[6,6,2,7,4,4,10,9,0,8]; /* 홍염살 — 갑오 을오 병인 정미 무진 기진 경술 신유 임자 계신 */
+function crushInfo(s,a,pi){
+  var brs=[['년지',s.yearBranch],['월지',s.monthBranch],['일지',s.dayBranch]];
+  if(s.hourBr!==null)brs.push(['시지',s.hourBr]);
+  var dh=[],i;
+  for(i=0;i<brs.length;i++){if(CRUSH_DOHWA.indexOf(brs[i][1])>=0)dh.push(brs[i][0]);}
+  var hyB=CRUSH_HONGYEOM[s.dayStem],hy=[];
+  for(i=0;i<brs.length;i++){if(brs[i][1]===hyB)hy.push(brs[i][0]);}
+  var posList=loveStarPositions(s);
+  var starCount=s.counts[pi.el]||0;
+  var s26=sipseong(s.dayStem,2),b26=sipseong(s.dayStem,mainStemOfBranch(6)); /* 2026 병오년 */
+  var y26Star=isLoveStarSip(s26,s)||isLoveStarSip(b26,s);
+  var y26Rels=branchRelFull(6,s.dayBranch);
+  var ySip=sipseong(s.dayStem,Y2027_STEM),ybSip=sipseong(s.dayStem,mainStemOfBranch(Y2027_BRANCH));
+  var yStar=isLoveStarSip(ySip,s)||isLoveStarSip(ybSip,s);
+  var yRels=branchRelFull(Y2027_BRANCH,s.dayBranch);
+  var de=S_EL[s.dayStem],tot=s.total||8;
+  var outShare=(s.counts[(de+1)%5]||0)/tot,sameShare=(s.counts[de]||0)/tot;
+  var score=44;
+  if(starCount>=3)score+=9;else if(starCount===2)score+=6;else if(starCount===1)score+=3;else score-=4;
+  score+=Math.min(10,posList.length*3);
+  if(dh.length>=2)score+=7;else if(dh.length===1)score+=4;
+  if(dh.indexOf('일지')>=0)score+=2;
+  if(hy.length)score+=5;
+  if(hy.indexOf('일지')>=0)score+=2;
+  if(y26Star)score+=5;
+  if(yStar)score+=5;
+  function relPts(rels,isBase){
+    for(var k=0;k<rels.length;k++){
+      var r=rels[k];
+      if(r==='육합')score+=4;
+      else if(r==='삼합')score+=2;
+      else if(r==='충')score+=(isBase?1:-1);
+      else if(r==='병존')score+=(isBase?1:0);
+      else if(r==='형'||r==='해'||r==='원진'||r==='파')score-=1;
+    }
+  }
+  relPts(y26Rels,true);relPts(yRels,false);
+  if(outShare>=0.30)score+=3;else if(outShare>=0.20)score+=1;
+  if(sameShare>=0.40)score-=3;
+  if(pi.el===a.yong||pi.el===a.hee)score+=3;else if(pi.el===a.gi)score-=3;
+  if(a.type==='weak')score+=1;
+  if(score>93)score=93;if(score<30)score=30;
+  var tone=score>=78?'hot':(score>=66?'warm':(score>=54?'soft':'calm'));
+  return {dh:dh,hy:hy,hyB:hyB,posList:posList,starCount:starCount,y26Star:y26Star,y26Rels:y26Rels,yStar:yStar,yRels:yRels,score:score,tone:tone,outShare:outShare,sameShare:sameShare};
+}
+var CRUSH_TONE={
+ hot:{label:'호감 신호 ON',line:'지금 주변에 당신을 의식하고 지켜보는 사람이 있을 가능성이 높아요. 먼저 다가오길 기다리기보다, 눈인사 한 번부터 건네 보세요.'},
+ warm:{label:'은근한 신호 감지',line:'은근히 지켜보는 사람이 있을 가능성이 커요. 아직 확신이 없는 만큼, 조금씩 마주칠 자리를 만들어 주면 흐름이 가까워져요.'},
+ soft:{label:'기류 감지 중',line:'호감이 오가는 기류는 있지만 아직 방향이 흐려요. 상대를 추측하기보다, 내 일상의 접점을 조금 넓혀 보세요.'},
+ calm:{label:'아직 고요',line:'지금은 나를 향한 시선보다, 내가 나를 빛내기 좋은 때예요. 내 매력을 정리해 두면 문이 열리는 달에 훨씬 반짝여요.'}
+};
+/* 그 사람이 나에게 끌리는 이유 — 일간(10) */
+var CRUSH_WHY=[
+ '곧게 뻗는 사람의 당당함이 먼저 보여요. 결정해야 할 때 망설이지 않고 앞장서는 태도에, 지켜보던 사람은 “저 사람이면 믿겠다”는 인상을 받아요.',
+ '부드러운 눈치와 섬세한 공감이 무기예요. 상대가 말하지 않은 기분까지 알아채는 다정함에, 가까이 있던 사람이 어느새 마음을 기울여요.',
+ '들어오면 방의 온도가 올라가는 밝음이 매력이에요. 웃는 얼굴과 시원한 표현에 “저 사람과 있으면 기분이 좋아지겠다”는 생각이 들게 해요.',
+ '한 사람에게만 온도를 쏟는 집중이 매력이에요. 말보다 눈빛과 작은 챙김에, 곁에 있던 사람이 “저 사람은 나를 다르게 본다”고 느껴요.',
+ '흔들리지 않는 든든함이 매력이에요. 말수는 적어도 한 번 한 말은 지키는 모습에, 주변에서 “저 사람은 믿을 수 있다”는 말이 따라요.',
+ '챙기고 살뜰한 현실감이 매력이에요. 상대가 지칠 때 먹을 것부터 챙기는 다정함에, 가까이 지내던 사람이 자연스럽게 기대고 싶어져요.',
+ '결단력 있고 깔끔한 태도가 매력이에요. 망설이지 않고 정리하는 모습에 “저 사람에게 맡기면 된다”는 신뢰가 따라요.',
+ '섬세한 감각과 단정한 분위기가 매력이에요. 남이 놓친 작은 변화를 알아봐 주는 섬세함에, 한 번 관심을 보인 사람은 오래 봐요.',
+ '여유와 넓은 그릇이 매력이에요. 좁게 가두지 않고 “하고 싶은 거 해 봐”라고 말해 주는 사람에게, 곁에 있는 사람이 편안함을 느껴요.',
+ '조용히 스며드는 감수성이 매력이에요. 말수는 적어도 상대의 기분을 먼저 읽는 눈빛에, 가까워질수록 빠져드는 사람이 생겨요.'
+];
+/* 가장 강한 기운이 주는 첫인상 — 오행(5) */
+var CRUSH_AURA=[
+ '가장 강한 목 기운은 뻗어 나가는 생동감이에요. 새로 배우고 앞장서는 모습이 주변에 “살아 있는 사람”으로 비쳐요.',
+ '가장 강한 화 기운은 밝은 표현과 온기예요. 표정과 말이 시원시원해서, 모임에서 분위기를 데우는 사람으로 기억돼요.',
+ '가장 강한 토 기운은 신뢰와 안정이에요. 말보다 꾸준함으로 쌓아 온 모습이 “저 사람은 오래 가겠다”는 인상을 줘요.',
+ '가장 강한 금 기운은 기준과 마무리예요. 깔끔하게 정리하는 태도가 “선택받은 사람” 같은 품격으로 보여요.',
+ '가장 강한 수 기운은 깊은 생각과 유연함이에요. 상황을 읽는 눈이 빨라 “얘기해 보면 다르다”는 말을 들어요.'
+];
+/* 가까워질 창구 — 인연의 별 자리(6) */
+var CRUSH_ROUTE={
+ '월주':'월주(月柱)에 인연의 별이 들어 있어요 — 직장·학교·업무처럼 내가 매일 시간을 쓰는 자리에서 가까워질 가능성이 커요.',
+ '월지':'월지(月支)에 인연의 별이 들어 있어요 — 같은 업계·같은 동네처럼 자주 마주치는 자리에서 인연이 커져요.',
+ '년주':'년주(年柱)에 인연의 별이 들어 있어요 — 가족·친척·오랜 친구의 “아는 사람 소개”로 연결되는 경로가 강해요.',
+ '년지':'년지(年支)에 인연의 별이 들어 있어요 — 오랜 아는 사람이나 판이 넓은 모임을 통해 연결될 수 있어요.',
+ '시주':'시주(時柱)에 인연의 별이 들어 있어요 — 취미 모임·온라인 커뮤니티·일상의 작은 접점이 대화의 문이 돼요.',
+ '시지':'시지(時支)에 인연의 별이 들어 있어요 — 나만의 취미나 일상 루틴 속에서 천천히 스며드는 방식으로 가까워져요.'
+};
+var CRUSH_PLACE=[
+ '도서관·스터디 카페·동호회처럼 같이 배우는 자리',
+ '카페 테라스·모임·공연처럼 온기와 사람이 도는 자리',
+ '동네 밥집·시장·사무실처럼 익숙한 루틴이 오가는 자리',
+ '전시관·회의실·정리된 카페처럼 기준과 품격이 있는 자리',
+ '강변·물가·조용한 카페처럼 말이 깊어지는 자리'
+];
+/* 놓치기 쉬운 사인 1 — 인연의 별 자리 */
+var CRUSH_SIGN_WHERE={
+ '월주':{t:'직장에서 “우연”이 잦아졌다면',d:'업무 메신저에 답이 빨라지고, 별것 아닌 질문을 자주 보낸다면 그게 첫 신호예요.'},
+ '월지':{t:'같은 동네·같은 업계의 공통점이 보인다면',d:'“저 카페 저도 가요”처럼 사소한 겹침이 생기고, 대화가 업무 밖으로 이어져요.'},
+ '년주':{t:'주변 사람이 그 사람 이름을 먼저 꺼낸다면',d:'“너랑 잘 맞을 것 같다”는 말이 우연처럼 나오는 게 소개형 인연의 신호예요.'},
+ '년지':{t:'오랜 아는 사람이 갑자기 연락해 온다면',d:'한참 뜸했던 사람이 안부를 묻는 건 생각보다 흔한 첫걸음이에요.'},
+ '시주':{t:'취미·온라인에서 반응이 붙는다면',d:'“이거 좋아하세요?” 같은 댓글·질문 하나가 대화의 문이 돼요.'},
+ '시지':{t:'일상 루틴에서 시선이 겹친다면',d:'같은 시간대에 같은 길을 걷거나, 같은 곳에 자주 앉아 있는 사람을 살펴보세요.'},
+ 'none':{t:'새로운 모임·소개에 “한 번 더” 나간다면',d:'2027년 인연의 별이 드는 달에는 사람이 모이는 자리에서 한 번 더 머무는 게 중요해요.'}
+};
+/* 놓치기 쉬운 사인 2 — 도화·홍염 */
+var CRUSH_SIGN_CHARM={
+ 'both':{t:'가까이서 자꾸 시선이 느껴진다면',d:'도화와 홍염을 함께 가진 사주는 첫눈의 매력과 오래 볼수록 스미는 매력이 둘 다 있어요. 먼 곳의 시선보다 “자주 마주치는 사람”을 의심해 보세요.'},
+ 'dh':{t:'먼저 눈이 마주치는 일이 잦다면',d:'도화살이 있어 존재감이 먼저 보이는 편이에요. 내가 의식하지 못한 사이에도 나를 보는 시선이 있을 수 있어요.'},
+ 'hy':{t:'“알고 보면 좋다더라”는 말을 듣는다면',d:'홍염살은 가까이 지낼수록 스며드는 매력이에요. 오래 알고 지낸 사람의 태도 변화를 살펴보세요.'},
+ 'none':{t:'내 매력은 “표현”에서 드러난다면',d:'도화·홍염이 없어도 일간의 진심과 식상 기운이 대화를 이끌어요. 먼저 표현했을 때 상대가 눈을 반짝이면 그게 신호예요.'}
+};
+/* 놓치기 쉬운 사인 3 — 2026·2027 세운 */
+var CRUSH_SIGN_YEAR={
+ 'both':{t:'2026~2027, 두 해 모두 인연의 별이 든다면',d:'2026 병오년부터 2027 정미년까지 관성·재성 기운이 이어져요. “요즘 이상하게 인연이 가까이 있다”는 느낌은 기분만은 아니에요.'},
+ 'y26':{t:'2026 병오년의 반짝이는 시선이 남아 있다면',d:'2026년은 인연의 별이 드는 해였어요. 이미 스쳐 간 모임·연락을 다시 떠올려 보세요.'},
+ 'y27':{t:'2027 정미년에 문이 열릴 예정이라면',d:'2027년은 인연의 별이 들어오는 해예요. 지금부터 가벼운 연락을 하나씩 쌓아 두면 그 달이 왔을 때 자연스럽게 이어져요.'},
+ 'none':{t:'2026~2027 세운에는 인연의 별이 드물게 든다면',d:'두 해 모두 인연의 별이 드물게 들어요. 다만 도화·홍염과 원국의 인연의 별이 강하면 이미 곁에 있는 사람에게서 신호가 와요. 새로운 인연보다 “익숙한 사람의 태도 변화”를 살펴보세요.'}
+};
+/* 타이밍 한 마디 — 용신 오행(5) */
+var CRUSH_TIP=[
+ '먼저 가볍게 인사하고, 그 사람이 요즘 빠져 있는 것 하나를 물어보세요. 목 기운은 “같이 배우자”는 말에서 활짝 열려요.',
+ '칭찬은 구체적으로 한 번, 웃음은 크게 한 번. 화 기운은 솔직한 표현에서 가장 빛나요.',
+ '서두르지 말고 “오늘은 어땠어요?”를 한 번 더 물어보세요. 토 기운은 꾸준함에서 신뢰로 바뀌어요.',
+ '메시지는 짧고 정확하게, 약속 시간은 꼭 지키세요. 금 기운은 깔끔한 태도에서 매력이 드러나요.',
+ '밤에 조심스럽게 안부를 건네 보세요. 수 기운은 짧은 진심 한마디에 오래 스며들어요.'
+];
+function buildLoveCrush(s,rawName,a,pi,ms){
+  var nm=(rawName||'').trim().slice(0,12);
+  var nmHtml=escHtml(nm);
+  var you=nm?nmHtml+' 님':'당신';
+  var youObj=nm?nmHtml+eulP(nm):'당신을';
+  var de=S_EL[s.dayStem],deKo=EL_KO[de];
+  var piElKo=EL_KO[pi.el],yongKo=EL_KO[a.yong];
+  var it=YONG_TIPS[a.yong];
+  var ci=crushInfo(s,a,pi);
+  var ct=CRUSH_TONE[ci.tone];
+  var pri=['월지','월주','년지','년주','시지','시주'],picked=[],i;
+  for(i=0;i<pri.length;i++){if(ci.posList.indexOf(pri[i])>=0)picked.push(pri[i]);}
+  var dhN=ci.dh.length,hyN=ci.hy.length;
+  var charmKey=(dhN&&hyN)?'both':(dhN?'dh':(hyN?'hy':'none'));
+  var yearKey=(ci.y26Star&&ci.yStar)?'both':(ci.y26Star?'y26':(ci.yStar?'y27':'none'));
+  var whereKey=picked.length?picked[0]:'none';
+  var dhTxt=dhN?dhN+'개 · '+ci.dh.join('·'):'없음';
+  var hyTxt=hyN?ci.hy.join('·')+' ('+B_JA[ci.hyB]+')':'없음';
+  var posTxt=picked.length?picked.slice(0,2).join('·')+(picked.length>2?' 외':''):'원국에 드묾';
+  var pctOut=Math.round(ci.outShare*100),pctSame=Math.round(ci.sameShare*100);
+  var fh=ms.filter(function(m){return m.start.m>=2&&m.start.m<=6;});
+  var fhS=fh.sort(function(x,y){return y.score-x.score;});
+  var fh1=fhS[0],fh2=fhS[1];
+  var h='';
+
+  h+='<section class="rep-sec love-ch love-crush tone-'+ci.tone+'" id="love-ch11">';
+  h+='<div class="love-ch-head"><span class="love-ch-n" aria-hidden="true">11</span><div><h4 class="love-ch-t">지금 나를 좋아하고 있는 사람 있을까?</h4><p class="love-ch-s">일간 '+S_KO[s.dayStem]+deKo+' · 도화살 '+dhN+'개 · 홍염살 '+(hyN?'1':'–')+' · 인연의 별 '+pi.name+' '+piElKo+' · 2026 병오년 → 2027 정미년</p></div></div>';
+  h+='<p class="rep-p"><b>'+you+'</b>의 도화살·홍염살, 일지·월지·년지에 앉은 인연의 별, 그리고 2026 병오년에서 2027 정미년으로 넘어가는 세운의 기운을 모아 “호감 신호”를 읽어 봤어요. 명식으로 누가 몇 명 있다고 단정할 수는 없지만, 누가 어느 쪽에서 '+youObj+' 의식하기 쉬운지 — 그 신호를 알아보는 법은 짚어 줄 수 있어요.</p>';
+
+  /* 신호 요약 패널 */
+  h+='<div class="crush-panel">';
+  h+='<div class="crush-top">';
+  h+='<span class="crush-signal"><span class="crush-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+ct.label+'</span>';
+  h+='<span class="crush-temp">호감 기운 <b>'+ci.score+'</b><small>/100</small></span>';
+  h+='</div>';
+  h+='<div class="crush-bar" role="img" aria-label="지금 호감 기운 지수 '+ci.score+'점"><span style="width:'+ci.score+'%"></span></div>';
+  h+='<p class="crush-line">“'+ct.line+'”</p>';
+  h+='<div class="crush-facts">';
+  h+='<div class="crush-fact"><span>도화살 자·오·묘·유</span><b>'+dhTxt+'</b></div>';
+  h+='<div class="crush-fact"><span>홍염살</span><b>'+hyTxt+'</b></div>';
+  h+='<div class="crush-fact"><span>인연의 별 자리</span><b>'+posTxt+'</b></div>';
+  h+='<div class="crush-fact"><span>인연의 별 듦</span><b>병오 '+(ci.y26Star?'●':'○')+' → 정미 '+(ci.yStar?'●':'○')+'</b></div>';
+  h+='</div>';
+  h+='</div>';
+
+  /* 끌리는 이유 + 경로 */
+  h+='<div class="crush-grid">';
+  h+='<div class="crush-card"><h5>그 사람이 나에게 끌리는 이유</h5>';
+  h+='<p>'+CRUSH_WHY[s.dayStem]+'</p>';
+  h+='<p>'+CRUSH_AURA[a.top]+'</p>';
+  if(charmKey==='both')h+='<p>게다가 '+ci.dh.join('·')+'의 도화살과 '+ci.hy.join('·')+'의 홍염살이 함께 있어요. 첫눈에 눈에 띄는 매력과, 가까울수록 스며드는 매력이 둘 다 있는 사주예요.</p>';
+  else if(charmKey==='dh')h+='<p>'+ci.dh.join('·')+'에 도화살(자·오·묘·유)이 들어 있어, 첫눈에 시선을 끄는 편이에요.</p>';
+  else if(charmKey==='hy')h+='<p>'+ci.hy.join('·')+'의 홍염살이 가까운 사이에서 은근히 분위기를 살려요. 오래 볼수록 매력이 드러나는 타입이에요.</p>';
+  else h+='<p>도화살·홍염살 같은 신살이 없어도, '+deKo+' 일간의 진심과 표현이 사람을 끌어요.</p>';
+  if(pctOut>=30)h+='<p>표현하는 식상 기운이 '+pctOut+'%로 넉넉해요. 말과 재주로 호감을 사기 쉬운 구조예요.</p>';
+  else if(pctOut>=20)h+='<p>표현하는 식상 기운이 '+pctOut+'%로 적당히 있어, 알게 모르게 다정한 기색이 배어 나와요.</p>';
+  else h+='<p>식상 기운은 '+pctOut+'%로 적은 편이라, 좋아하는 마음이 겉으로 잘 드러나지 않아요. 아는 만큼 표현해 보세요.</p>';
+  if(pctSame>=40)h+='<p>비겁 기운이 '+pctSame+'%로 강해 자기 색이 뚜렷해요 — “저 사람은 쉽게 흔들리지 않는다”는 인상을 줘요.</p>';
+  h+='</div>';
+
+  h+='<div class="crush-card"><h5>어디서 가까워질 가능성이 클까</h5>';
+  if(picked.length){
+    h+='<p>'+CRUSH_ROUTE[picked[0]]+'</p>';
+    if(picked[1])h+='<p>'+CRUSH_ROUTE[picked[1]]+'</p>';
+  }else{
+    h+='<p>원국에 인연의 별이 드물게 보여요. 대신 인연의 별이 들어오는 2026~2027년처럼 소개·모임이 겹치는 시기에 접점을 놓치지 않는 게 중요해요.</p>';
+  }
+  h+='<p>인연의 별 '+piElKo+' 기운을 닮은 사람은 '+CRUSH_PLACE[pi.el]+'에서 가까워지기 쉬워요. '+yongKo+' 기운이 도는 '+it.place+' 쪽도 우연한 접점이 생기는 자리예요.</p>';
+  if(picked.length){
+    h+='<div class="crush-chips">';
+    for(i=0;i<picked.length&&i<6;i++)h+='<span class="crush-chip">'+picked[i]+'</span>';
+    h+='<span class="crush-chip is-el">'+piElKo+' 기운</span>';
+    h+='</div>';
+  }
+  h+='</div>';
+  h+='</div>';
+
+  /* 사인 3가지 */
+  h+='<div class="crush-card crush-signs"><h5>호감 신호 체크리스트 — 놓치기 쉬운 사인 3가지</h5><ul>';
+  h+='<li><span class="crush-num" aria-hidden="true">1</span><div><b>'+CRUSH_SIGN_WHERE[whereKey].t+'</b><p>'+CRUSH_SIGN_WHERE[whereKey].d+'</p></div></li>';
+  h+='<li><span class="crush-num" aria-hidden="true">2</span><div><b>'+CRUSH_SIGN_CHARM[charmKey].t+'</b><p>'+CRUSH_SIGN_CHARM[charmKey].d+'</p></div></li>';
+  h+='<li><span class="crush-num" aria-hidden="true">3</span><div><b>'+CRUSH_SIGN_YEAR[yearKey].t+'</b><p>'+CRUSH_SIGN_YEAR[yearKey].d+'</p></div></li>';
+  h+='</ul></div>';
+
+  /* 타이밍 & 팁 */
+  h+='<div class="crush-card crush-timing"><h5>먼저 가볍게 열어 볼 타이밍</h5>';
+  h+='<div class="crush-time-head"><b>2027년 '+fh1.start.m+'월</b><span class="crush-time-badge">'+TONE_META[fh1.tone].label+'</span><span class="crush-time-sub">'+fh1.label.split('(')[0]+' · '+S_JA[fh1.stem]+B_JA[fh1.branch]+' · '+fh1.mSip+'월</span></div>';
+  h+='<p>2027년 상반기에서 문이 열리기 좋은 달은 <b>'+fh1.start.m+'월</b>이에요. '+BR_LOVE_HEAD[fh1.branch]+' — '+SIP_MONTH[fh1.mSip].love+' '+BR_LOVE_MONTH[fh1.branch]+' 다음으로 좋은 달은 '+fh2.start.m+'월이에요.</p>';
+  h+='<p>그달까지 '+yongKo+' 기운을 채우는 작은 루틴을 이어 가 보세요. '+it.color+' 계열 소품 하나, '+it.time+'의 산책 한 번이면 충분해요.'+(ci.y26Star?' 2026 병오년에 스친 인연이 있다면, '+fh1.start.m+'월에 가볍게 안부를 건네 보세요.':'')+'</p>';
+  h+='<div class="crush-tip"><b>오늘 건네볼 한 마디</b>'+CRUSH_TIP[a.yong]+'</div>';
+  h+='</div>';
+
+  h+='<p class="rep-foot">이 호감 풀이는 양력 '+fmtDate(s.y,s.m,s.d)+'생 명식의 일간·지지·십신·신살(도화·홍염)·2026 병오년과 2027 정미년 세운을 바탕으로 쓴 재미·자기이해용 콘텐츠예요. 호감은 단정이 아니라 방향이에요 — 신호가 하나라도 스치면 한 번 더 눈인사, 한 마디를 건네 보세요. 사람과 인연은 명식만으로 정해지지 않아요.</p>';
+  h+='</section>';
+  return h;
+}
+
 /* --- 연애사주 리포트 본문 --- */
 function buildLoveReport(s,rawName){
   var nm=(rawName||'').trim().slice(0,12);
@@ -3715,7 +4347,7 @@ function buildLoveReport(s,rawName){
 
   /* 헤더 */
   h+='<div class="rep-top love-top">';
-  h+='<span class="rep-badge">💘 연애사주 리포트 · 01~09</span>';
+  h+='<span class="rep-badge">💘 연애사주 리포트 · 01~11</span>';
   h+='<h3 class="rep-title">'+youHtml+'의 연애사주</h3>';
   h+='<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+' (양력) · '+S_KO[s.dayStem]+B_KO[s.dayBranch]+'일주 · '+gTxt+' · 절기 기반 명식</p>';
   h+='<div class="rep-tags">'+pills([S_KO[s.dayStem]+deKo+' 일간',S_JO_BR(s.dayBranch)+' 일지',pi.name+' '+piElKo,'용신 '+yongKo,'2027 정미년'])+'</div>';
@@ -3927,6 +4559,12 @@ function buildLoveReport(s,rawName){
   h+='</div>';
   h+='</section>';
 
+  /* 10 */
+  h+=buildLoveNovel(s,rawName,a,pi,ms);
+
+  /* 11 */
+  h+=buildLoveCrush(s,rawName,a,pi,ms);
+
   return h;
 }
 function S_JO_BR(b){return B_ANIMAL[b]+'('+B_JA[b]+')';}
@@ -3941,7 +4579,7 @@ var KAKAO_PAY_URL='https://qr.kakaopay.com/FFoYqL38n';
 
 var PRODUCTS={
   love:{name:'연애사주 리포트',price:12900,orig:19900,partner:false,
-    lead:'타고난 연애 성향부터 만나게 될 사람, 결혼 가능성, 피해야 할 악연과 유혹 비법까지 01~09 아홉 챕터로 풀었어요. 지금은 15분 선착순 할인가 12,900원(정가 19,900원) — 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
+    lead:'타고난 연애 성향부터 만나게 될 사람, 결혼 가능성, 피해야 할 악연과 유혹 비법, 그리고 두 사람이 만나게 될 맞춤 소설, 지금 나를 좋아하고 있는 사람이 있는지까지 01~11 열한 개 챕터로 풀었어요. 지금은 15분 선착순 할인가 12,900원(정가 19,900원) — 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
   newyear:{name:'심화 2027 신년운세',price:9900,partner:false,
     lead:'2027년 한 해, 어느 달에 돈이 들어오고 어느 달에 새는지 — 월별 흐름과 용신 보완 처방, 대운과 세운이 겹치는 자리까지 담았어요. 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
   match:{name:'1:1 궁합 리포트',price:14900,partner:true,
@@ -4328,6 +4966,14 @@ function flashSlots(){
     el.classList.add('is-jump');
     try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){el.scrollIntoView();}
     setTimeout(function(){el.classList.remove('is-jump');},1400);
+  });
+  var rnLv=$('report-love');
+  if(rnLv)rnLv.addEventListener('click',function(e){
+    var go=e.target.closest?e.target.closest('[data-goto]'):null;
+    if(!go)return;
+    var el=document.getElementById(go.getAttribute('data-goto'));
+    if(!el)return;
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){el.scrollIntoView();}
   });
   saving=false;
   document.getElementById('saju').addEventListener('click',function(e){
