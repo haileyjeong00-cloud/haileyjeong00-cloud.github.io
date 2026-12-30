@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
-<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트, 01~11 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
+<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트(이 사람이 나를 좋아할 확률), 01~11 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
 <title>당신의 사주</title>
 <style>
 /* ============================================================
@@ -783,6 +783,68 @@ details.evidence .body p.jj b{color:var(--ink-soft);margin-right:4px}
 .rx-promise{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.45;color:var(--ink)}
 .rx-box .rep-tipcell{background:var(--card);border-color:rgba(108,77,246,.16)}
 
+/* ---------- 「이 사람이 나를 좋아할 확률」 ---------- */
+.crushp{--cp-core:#5B43D6;--cp-soft:#F0ECFF;--cp-line:rgba(108,77,246,.24);--cp-ink:#2A2438;--cp-muted:#7C7289;--cp-rose:#E8456B;--cp-amber:#D98A0B;--cp-green:#129C74;--cp-fill:linear-gradient(90deg,#9B84FF 0%,#6C4DF6 46%,#FF5C8A 100%);
+  border:1.5px solid var(--cp-line);border-radius:20px;
+  background:linear-gradient(160deg,var(--cp-soft),var(--card-2) 78%);
+  padding:14px 14px 13px;margin-top:9px;min-width:0;overflow:hidden}
+@media (prefers-color-scheme: dark){.crushp{--cp-core:#B7A6FF;--cp-soft:#262138;--cp-line:rgba(155,132,255,.30);--cp-ink:#EFEAF7;--cp-muted:#A79DB6;--cp-rose:#FF7A9A;--cp-amber:#F0B849;--cp-green:#3FD6A6;--cp-fill:linear-gradient(90deg,#8C79FF 0%,#B7A6FF 48%,#FF7EA3 100%)}}
+.crushp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.crushp-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--cp-core)}
+.crushp-v{display:block;font-family:var(--display);font-weight:400;font-size:58px;line-height:.98;letter-spacing:-.03em;color:var(--cp-core);font-variant-numeric:tabular-nums}
+.crushp-v small{font-size:22px;margin-left:2px;letter-spacing:0}
+.crushp-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border-radius:99px;padding:6px 12px;border:1.5px solid var(--cp-line);background:var(--card);color:var(--cp-core);white-space:nowrap;margin-top:2px}
+.crushp-badge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block;flex:0 0 auto}
+.crushp.tone-hot .crushp-badge{color:var(--cp-rose);border-color:rgba(232,69,107,.38);background:rgba(232,69,107,.09)}
+.crushp.tone-warm .crushp-badge{color:var(--cp-core);background:var(--card)}
+.crushp.tone-soft .crushp-badge{color:var(--cp-green);border-color:rgba(18,156,116,.36);background:rgba(18,156,116,.09)}
+.crushp.tone-wait .crushp-badge{color:var(--cp-amber);border-color:rgba(217,138,11,.38);background:rgba(217,138,11,.09)}
+.crushp.tone-calm .crushp-badge{color:var(--cp-muted);background:var(--card-2)}
+.crushp-bar{position:relative;height:12px;border-radius:99px;background:var(--line);margin:12px 0 10px}
+.crushp-bar span{display:block;height:100%;border-radius:99px;background:var(--cp-fill);max-width:100%}
+.crushp-bar i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--cp-core);transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.crushp-line{margin:0;font-size:13px;font-weight:700;line-height:1.68;color:var(--cp-ink);word-break:keep-all}
+.crushp-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.crushp-chip{font-size:10.5px;font-weight:800;color:var(--cp-core);background:var(--card);border:1px solid var(--cp-line);border-radius:99px;padding:3px 9px;line-height:1.45}
+.crushp-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+@media (min-width:620px){.crushp-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.crushp-m{background:var(--card);border:1px solid var(--cp-line);border-radius:12px;padding:8px 9px 7px;min-width:0}
+.crushp-m-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.crushp-m-name{font-size:10.5px;font-weight:800;color:var(--cp-ink);line-height:1.3;word-break:keep-all}
+.crushp-m-val{font-family:var(--display);font-weight:400;font-size:17px;line-height:1;color:var(--cp-core);font-variant-numeric:tabular-nums;white-space:nowrap}
+.crushp-m-val small{font-family:var(--sans);font-size:8.5px;color:var(--cp-muted);font-weight:700;margin-left:1px}
+.crushp-m-track{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 4px}
+.crushp-m-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9B84FF,var(--cp-core))}
+.crushp-m.is-caution .crushp-m-fill{background:linear-gradient(90deg,var(--cp-amber),var(--cp-rose))}
+.crushp-m-note{display:block;font-size:9.5px;color:var(--cp-muted);line-height:1.5;word-break:keep-all}
+.crushp-why,.crushp-signs{margin-top:12px}
+.crushp h5{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--cp-core)}
+.crushp-why ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.crushp-why li{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--cp-ink);line-height:1.64;word-break:keep-all}
+.crushp-why li i{font-style:normal;flex:0 0 auto;font-weight:800;line-height:1.64}
+.crushp-why li.pos i{color:var(--cp-green)}
+.crushp-why li.neg i{color:var(--cp-rose)}
+.crushp-why li b{color:var(--cp-core);font-weight:800}
+.crushp-signs ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.crushp-signs li{background:var(--card);border:1px solid var(--cp-line);border-radius:12px;padding:9px 10px 7px;min-width:0}
+.crushp-signs li>b{display:block;font-size:11px;font-weight:800;color:var(--cp-ink);margin-bottom:4px;line-height:1.45;word-break:keep-all}
+.crushp-sig{display:flex;gap:7px;align-items:flex-start;padding:5px 0}
+.crushp-sig + .crushp-sig{border-top:1px dashed var(--cp-line)}
+.crushp-sig span{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:99px;padding:2px 7px;line-height:1.55;white-space:nowrap}
+.crushp-sig.real span{background:rgba(18,156,116,.12);color:var(--cp-green);border:1px solid rgba(18,156,116,.30)}
+.crushp-sig.fake span{background:rgba(217,138,11,.12);color:var(--cp-amber);border:1px solid rgba(217,138,11,.32)}
+.crushp-sig p{margin:0;font-size:11.5px;color:var(--cp-ink);line-height:1.62;word-break:keep-all;min-width:0}
+.crushp-tip{margin-top:9px;padding:9px 11px;border-left:3px solid var(--cp-core);border-radius:0 10px 10px 0;background:var(--cp-soft);font-size:12px;line-height:1.65;color:var(--cp-ink);word-break:keep-all}
+.crushp-tip > b{display:block;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--cp-core);margin-bottom:2px}
+.crushp-tip p{margin:0}
+.crushp-tip p b{color:var(--cp-ink);font-weight:800}
+@media (max-width:360px){
+  .crushp{padding:12px 11px 11px}
+  .crushp-v{font-size:50px}
+  .crushp-sig{flex-direction:column;gap:3px}
+  .crushp-metrics{gap:6px}
+}
+
 /* ---------- 신청 시트 ---------- */
 .order-backdrop{
   position:fixed;inset:0;z-index:70;
@@ -1370,6 +1432,8 @@ input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px
           <span class="price" id="price-match">14,900원</span>
         </div>
         <ul>
+          <li><b>이 사람이 나를 좋아할 확률</b> — 큰 % 카드와 4가지 호감 지표</li>
+          <li>진짜 호감 신호 vs 헷갈리는 행동 3가지, 실전 한마디·타이밍 팁</li>
           <li>두 사람 명식 비교 대시보드 — 끌림·소통·현실·지속력 점수</li>
           <li>일간·일지·월지 합충형해 정밀 풀이와 오행 보완 지도</li>
           <li>상황별 공략집, 2027 월별 궁합 흐름, 맞춤 처방전</li>
@@ -2960,6 +3024,263 @@ function matchRelPhrase(rels){
   return '특별한 관계 없음(평년처럼 흐르는 자리)';
 }
 
+/* ---------- 「이 사람이 나를 좋아할 확률」 엔진 ---------- */
+function crushCharmOf(x){
+  var brs=[x.yearBranch,x.monthBranch,x.dayBranch];
+  var lbs=['년지','월지','일지'];
+  if(x.hourBr!==null&&x.hourBr!==undefined){brs.push(x.hourBr);lbs.push('시지');}
+  var dh=[],hy=[],i;
+  for(i=0;i<brs.length;i++){if(CRUSH_DOHWA.indexOf(brs[i])>=0)dh.push(lbs[i]);}
+  var hyB=CRUSH_HONGYEOM[x.dayStem];
+  for(i=0;i<brs.length;i++){if(brs[i]===hyB)hy.push(lbs[i]);}
+  return {dh:dh,hy:hy,hyB:hyB};
+}
+var CRUSHP_TIERS=[
+  {min:78,key:'hot',label:'호감 확실',line:'이 사람, 마음이 거의 기울었어요. 분명한 한마디만 남았으니 표현의 타이밍을 재 보세요.'},
+  {min:65,key:'warm',label:'썸 직전',line:'호감의 씨앗이 확실히 자라고 있어요. 한두 번의 만남이면 “썸” 구간에 들어설 결이에요.'},
+  {min:51,key:'soft',label:'서서히 스며드는 중',line:'싫지 않은 정도를 넘어 천천히 스며드는 중이에요. 아직 자신 없어 보여도 시간이 내 편이에요.'},
+  {min:37,key:'wait',label:'밀당·관망',line:'좋아한다기보다 “지켜보고 있는” 단계예요. 밀어 붙이기보다 가볍게 자리를 만들어 주는 편이 안전해요.'},
+  {min:0,key:'calm',label:'아직 남 일',line:'지금은 상대가 마음을 열 자리가 아니에요. 호감은 강요가 아니라 기회이니, 내 매력을 챙기며 흐름을 봐요.'}
+];
+function crushpTier(pct){for(var i=0;i<CRUSHP_TIERS.length;i++){if(pct>=CRUSHP_TIERS[i].min)return CRUSHP_TIERS[i];}return CRUSHP_TIERS[CRUSHP_TIERS.length-1];}
+function crushNearKey(dRels){
+  if(dRels.indexOf('육합')>=0||dRels.indexOf('삼합')>=0)return 'hap';
+  if(dRels.indexOf('충')>=0)return 'chung';
+  if(dRels.indexOf('병존')>=0)return 'byeong';
+  if(dRels.indexOf('형')>=0||dRels.indexOf('해')>=0||dRels.indexOf('원진')>=0||dRels.indexOf('파')>=0)return 'etc';
+  return 'none';
+}
+/* 결정론적 호감 확률 — 두 사람 명식만으로 매번 같은 값이 나옴 */
+function crushProb(s,p,a1,a2,cs){
+  var sipMe=sipseong(s.dayStem,p.dayStem);   /* 상대가 내게 */
+  var sipPt=sipseong(p.dayStem,s.dayStem);   /* 내가 상대에게 — 상대 눈에 나는 어떤 십신인가 */
+  var gPt=sipGroup(sipPt);
+  var stemExtra=dayStemPairExtra(s.dayStem,p.dayStem);
+  var hasHap=stemExtra.indexOf('천간합')>=0,hasChung=stemExtra.indexOf('천간충')>=0;
+  var dRels=branchRelFull(s.dayBranch,p.dayBranch);
+  var mRels=branchRelFull(s.monthBranch,p.monthBranch);
+  var de1=S_EL[s.dayStem],de2=S_EL[p.dayStem];
+  var meJa=S_JA[s.dayStem],ptJa=S_JA[p.dayStem];
+  var b1=B_JA[s.dayBranch],b2=B_JA[p.dayBranch];
+  var mb1=B_JA[s.monthBranch],mb2=B_JA[p.monthBranch];
+  var chMe=crushCharmOf(s),chPt=crushCharmOf(p);
+  var yinDiff=(s.dayStem%2)!==(p.dayStem%2);
+  var target=p.gender==='f'?'관성':(p.gender==='m'?'재성':'');
+  var starMatch=target?gPt===target:(gPt==='관성'||gPt==='재성');
+  var pos=[],neg=[],i,r;
+  function add(w,t){if(!t||!w)return;if(w>0)pos.push({w:w,t:t,s:1});else neg.push({w:-w,t:t,s:-1});}
+  var att=32,open=34,exprB=0,caut=24;
+
+  /* 1) 상대 눈에 나는 어떤 십신인가 — 이성으로 끌리는 자리인가 */
+  if(target){
+    if(gPt===target){att+=22;add(16,'상대에게 나는 <b>'+sipPt+'</b> 자리예요. '+(target==='관성'?'여성이 이성에게 끌리는 관성':'남성이 이성에게 끌리는 재성')+' 자리에 내가 딱 들어와 호감의 출발점이 좋아요.');}
+    else if(gPt==='관성'||gPt==='재성'){att+=6;add(3,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 이성으로 끌리는 자리는 아니어도 '+(gPt==='관성'?'신뢰와 품격':'현실 감각과 챙김')+'이 매력으로 보여요.');}
+    else if(gPt==='식상'){att+=8;add(5,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 같이 있으면 재밌고 말이 통하는 매력으로 눈에 들어요.');}
+    else if(gPt==='인성'){att+=4;add(2,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 아껴 주고 기대고 싶은 마음이 먼저 드는 사람이에요.');}
+    else {att-=4;add(-4,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 동료 같은 편안함은 큰데, 이성으로 끌리는 불꽃은 한 번 더 표현이 필요해요.');}
+  }else{
+    if(gPt==='관성'||gPt==='재성'){att+=14;add(10,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 상대 성별을 몰라도 관성·재성은 이성에게 끌리는 자리라 호감의 씨앗이 보여요.');}
+    else if(gPt==='식상'){att+=8;add(5,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 같이 있으면 재밌고 말이 통하는 매력으로 눈에 들어요.');}
+    else if(gPt==='인성'){att+=4;add(2,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 아껴 주고 기대고 싶은 마음이 먼저 드는 사람이에요.');}
+    else {att-=2;add(-3,'상대에게 나는 <b>'+sipPt+'</b> 자리 — 동료 같은 편안함은 큰데, 이성으로 끌리는 불꽃은 한 번 더 표현이 필요해요.');}
+  }
+
+  /* 2) 일간 관계 — 상생·상극·비화 */
+  if(cs.rel==='b_to_a'){att+=8;open+=8;add(7,'상대 일간 '+ptJa+'이 내 '+meJa+'을 생해 주는 상생 — 상대가 나에게 기운을 보태는 쪽이라 먼저 관심을 두기 쉬워요.');}
+  else if(cs.rel==='a_to_b'){att+=4;open+=5;add(4,'내 일간 '+meJa+'이 상대 '+ptJa+'을 생하는 상생 — 내가 먼저 다가가는 구도지만 상대는 내 곁에서 편안함을 느껴요.');}
+  else if(cs.rel==='same'){att+=4;open+=5;add(3,'두 일간이 같은 '+EL_KO[de1]+' 기운(비화) — 동지 같은 편안함이 먼저 생겨요.');}
+  else if(cs.rel==='a_ctl_b'){att+=3;open+=2;add(2,'내 일간 '+meJa+'이 상대 '+ptJa+'을 이끄는 상극 — 내가 방향을 잡아 주면 상대가 따라오기 쉬워요.');}
+  else {att+=3;open+=2;add(2,'상대 일간 '+ptJa+'이 내 '+meJa+'을 다잡는 상극 — 상대가 나에게 긴장과 관심을 두기 쉬운 구조예요.');}
+
+  /* 3) 천간합·천간충, 음양 */
+  if(hasHap){att+=14;open+=8;exprB+=8;caut-=10;add(10,'천간합 '+meJa+'·'+ptJa+' — 두 일간이 서로 끌어당기는 합이라 첫인상부터 묘하게 눈이 가는 사이예요.');}
+  if(hasChung){att-=8;open-=6;caut+=12;add(-7,'천간충 '+meJa+'·'+ptJa+' — 생각하는 방향이 정반대라 호감보다 부딪힘이 먼저 올 수 있어요.');}
+  if(yinDiff){att+=5;open+=3;add(4,'두 일간의 음양이 서로 달라 서로를 채워 주는 끌림이 있어요.');}
+
+  /* 4) 일지(배우자궁) */
+  for(i=0;i<dRels.length;i++){
+    r=dRels[i];
+    if(r==='육합'){att+=6;open+=16;add(12,'일지 '+b1+'×'+b2+' 육합 — 배우자궁이 맞물려 가까이 있을수록 편안하고 끌리는 결이에요.');}
+    else if(r==='삼합'){att+=4;open+=10;add(7,'일지 '+b1+'×'+b2+' 삼합 — 함께 목표를 세울 때 케미가 확 살아나요.');}
+    else if(r==='병존'){att+=2;open+=4;add(2,'일지가 같은 '+b1+' — 닮은 만큼 편하고 “이 사람은 나랑 비슷해” 하는 느낌이 들어요.');}
+    else if(r==='충'){att+=4;open+=4;caut+=18;add(2,'일지 '+b1+'×'+b2+' 충 — 끌림은 강한데 생활 리듬이 부딪혀 호감이 오르내릴 수 있어요.');}
+    else if(r==='형'){att-=2;open-=8;caut+=14;add(-5,'일지 '+b1+'×'+b2+' 형 — 사소한 서운함이 쌓이기 쉬워 마음이 열리는 속도가 느려요.');}
+    else if(r==='해'){att-=2;open-=6;caut+=14;add(-4,'일지 '+b1+'×'+b2+' 해 — 겉은 괜찮은데 오해가 쌓이기 쉬워요.');}
+    else if(r==='원진'){att-=3;open-=8;caut+=14;add(-5,'일지 '+b1+'×'+b2+' 원진 — 이유 없는 서운함이 올라와 호감을 확인하기 어려워요.');}
+    else if(r==='파'){att-=2;open-=5;caut+=10;add(-3,'일지 '+b1+'×'+b2+' 파 — 약속이 틀어지기 쉬워 감정의 온도가 흔들릴 수 있어요.');}
+  }
+  /* 5) 월지(생활궁) */
+  for(i=0;i<mRels.length;i++){
+    r=mRels[i];
+    if(r==='육합'){open+=6;caut-=6;add(4,'월지 '+mb1+'×'+mb2+' 육합 — 생활 리듬과 돈 쓰는 결이 비슷해 함께 있는 시간이 편해요.');}
+    else if(r==='삼합'){open+=5;caut-=5;add(4,'월지 '+mb1+'×'+mb2+' 삼합 — 공통 관심사가 생기면 관계가 빨리 가까워져요.');}
+    else if(r==='병존'){open+=2;add(0,'');}
+    else if(r==='충'){open-=3;caut+=8;add(-3,'월지 '+mb1+'×'+mb2+' 충 — 생활 속도가 달라 부딪힘이 생기기 쉬워요.');}
+    else if(r==='형'||r==='해'||r==='원진'){open-=3;caut+=7;add(-2,'월지 '+mb1+'×'+mb2+' '+r+' — 생활 습관에서 서운함이 쌓일 수 있어요.');}
+    else if(r==='파'){open-=2;caut+=6;add(-1,'월지 '+mb1+'×'+mb2+' 파 — 계획이 어긋나며 감정이 틀어지기 쉬워요.');}
+  }
+
+  /* 6) 매력 신살 — 도화·홍염 */
+  if(chMe.dh.length){var dhD=chMe.dh.indexOf('일지')>=0;att+=6+(dhD?3:0);add(4+(dhD?2:0),'내 '+chMe.dh.join('·')+'에 도화살(자·오·묘·유)이 앉아 있어, 상대가 나를 먼저 눈에 담기 쉬워요.');}
+  if(chMe.hy.length){att+=4;exprB+=4;add(4,'내 '+chMe.hy.join('·')+' 홍염살('+B_JA[chMe.hyB]+') — 가까이 지낼수록 스며드는 매력이 있어요.');}
+  if(chPt.dh.length){caut+=8;add(2,'상대에게도 도화살이 있어 이성에게 인기가 많아요. 다정함이 모두에게 같은 건 아닌지 한 번 확인해 보세요.');}
+  if(chPt.hy.length){caut+=6;add(2,'상대에게 홍염살이 있어 가까운 사람에게 은근히 분위기를 잘 살려요.');}
+
+  /* 7) 용신·기신·오행 보완 */
+  var yc2=s.counts[a2.yong]||0;
+  if(yc2>=2){open+=8;add(6,'내 명식에 상대의 용신 '+EL_KO[a2.yong]+' 기운이 '+yc2+'개 — 내가 곁에 있으면 상대가 “같이 있으면 편하다”고 느껴요.');}
+  else if(yc2===1){open+=3;add(2,'상대의 용신 '+EL_KO[a2.yong]+' 기운이 내게 1개 — 작지만 내가 그 기운을 챙겨 주면 상대에게 위로가 돼요.');}
+  if((s.counts[a2.gi]||0)>=2){caut+=8;add(-4,'내게 넘치는 '+EL_KO[a2.gi]+' 기운이 상대의 기신과 겹쳐요. 내 장점이 상대에겐 부담으로 느껴질 수 있어요.');}
+  if(cs.fill){var fw=Math.min(cs.fill,3);open+=fw*2;add(fw*2,'오행이 서로 비는 곳을 채워 주는 사이예요 — 함께 있으면 부족한 기운이 자연스럽게 메워져요.');}
+  if(cs.clash){caut+=cs.clash*8;add(-cs.clash*2,'기신이 겹치는 자리가 있어 표현이 세지면 상대가 위축될 수 있어요.');}
+
+  /* 8) 상대의 표현 성향 */
+  var dra2=(a2.sup+a2.dra)||1;
+  var outPct2=Math.round((a2.out||0)/dra2*100);
+  if(sipPt==='상관'||sipPt==='식신')exprB+=6;
+  if(sipPt==='편관'||sipPt==='정관'||sipPt==='편재')exprB+=4;
+  if(chPt.dh.length||chPt.hy.length)exprB+=5;
+  if(dRels.indexOf('형')>=0||dRels.indexOf('해')>=0||dRels.indexOf('원진')>=0)exprB-=8;
+  var expr=Math.round(22+outPct2*1.1)+exprB;
+
+  function ccl(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+  att=Math.round(ccl(att,18,98));
+  open=Math.round(ccl(open,15,98));
+  expr=Math.round(ccl(expr,15,98));
+  caut=Math.round(ccl(caut,8,95));
+  var wMix=0.38*att+0.28*open+0.20*expr+0.14*(100-caut);
+  var pct=Math.round(ccl(50+1.75*(wMix-50),12,96));
+  var tier=crushpTier(pct);
+
+  /* 근거 문장 — 가중치 큰 순서로 최대 5개 (긍정 3 + 주의 2) */
+  pos.sort(function(x,y){return y.w-x.w;});
+  neg.sort(function(x,y){return y.w-x.w;});
+  var reasons=pos.slice(0,3).concat(neg.slice(0,2));
+  reasons.sort(function(x,y){return y.w-x.w;});
+  if(!reasons.length)reasons=[{w:0,t:'두 사람 명식 사이에 특별한 합이나 충은 없어요. 담백한 관계라 호감은 꾸준한 표현으로 쌓아 가는 편이에요.',s:0}];
+
+  var notes={
+    att:att>=85?'첫눈부터 강한 인력이 있어요':att>=70?'자꾸 눈이 가는 결이에요':att>=55?'알수록 좋아지는 인상이에요':att>=40?'천천히 스며드는 인상이에요':'첫인상보다 시간이 필요한 결이에요',
+    open:open>=85?'금세 마음을 열어요':open>=70?'몇 번 만나면 풀려요':open>=55?'천천히 열지만 한 번 열면 깊어요':open>=40?'시간이 필요한 편이에요':'마음의 문이 두꺼운 편이에요',
+    expr:expr>=85?'좋아하면 바로 표현해요':expr>=70?'표현이 솔직한 편이에요':expr>=55?'은근히 티를 내는 타입이에요':expr>=40?'표현이 아껴져 보일 수 있어요':'속마음을 잘 안 보여 줘요',
+    caut:caut>=70?'표현이 오락가락 헷갈릴 수 있어요':caut>=55?'다정함이 모두에게 같을 수 있어요':caut>=40?'신호를 곧이곧대로 읽어도 괜찮아요':'신호가 또렷해 헷갈릴 일이 적어요'
+  };
+
+  return {pct:pct,tier:tier,att:att,open:open,expr:expr,caut:caut,notes:notes,reasons:reasons,
+    sipPt:sipPt,sipMe:sipMe,gPt:gPt,chMe:chMe,chPt:chPt,dRels:dRels,mRels:mRels,
+    hasHap:hasHap,hasChung:hasChung,stemExtra:stemExtra,target:target,starMatch:starMatch};
+}
+/* 진짜 호감 신호 vs 헷갈리는 행동 — ① 연락의 결 (상대 일간 10) */
+var CRUSHP_SIGNAL_STEM=[
+  {r:'용건 없이도 “뭐 해?”라고 먼저 보내 온다 — 갑 일간은 마음이 생기면 시간과 노력을 아끼지 않고 먼저 길을 만들어요.',f:'답장이 짧고 핵심만 있어도 식은 게 아니에요. 갑은 원래 연락이 짧고 핵심만 하는 편이에요.'},
+  {r:'메시지가 길어지고, 내가 예전에 한 말까지 기억해 다시 꺼낸다 — 을 일간은 섬세한 말과 작은 챙김으로 마음을 쌓아요.',f:'답장이 몇 번씩 늦는다고 마음이 식은 게 아니에요. 을은 답장이 없으면 괜히 몇 번씩 확인하며 생각이 많아지는 편이에요.'},
+  {r:'기분 좋으면 연달아 톡, 웃음과 이모티콘이 확 늘어난다 — 병 일간은 마음이 얼굴과 문자에 다 드러나요.',f:'갑자기 조용해졌다고 관심이 끝난 건 아니에요. 병은 기분이 가라앉으면 잠깐 조용해졌다 금방 돌아와요.'},
+  {r:'자주는 아니어도, 내가 좋아하는 걸 기억했다가 필요할 때 딱 챙겨 준다 — 정 일간은 세심한 관찰로 은은하게 빛나요.',f:'연락 텀은 좀 길어도 톤이 다정하면 그게 신호예요. 정은 답장이 없으면 머릿속에 생각이 많아지는 사람이에요.'},
+  {r:'문자보다 직접 나타나서 뭐라도 챙겨 주고, 필요할 때 제일 먼저 달려온다 — 무 일간은 말보다 행동파예요.',f:'메시지가 무뚝뚝해도 무시하는 게 아니에요. 무는 원래 연락이 짧고 무뚝뚝하게 느껴질 수 있는 타입이에요.'},
+  {r:'사소한 안부를 꼼꼼하게 챙기고, 내 일정과 취향을 기억한다 — 기 일간은 살뜰한 다정함으로 마음을 보여 줘요.',f:'속에 있는 말을 다 꺼내지 않으니, 답장이 성실하다면 일단 신호예요. 서운함이 쌓여 삐치기 전에 먼저 물어보세요.'},
+  {r:'마음에 들면 바로 약속을 잡고 분명하게 표현한다 — 경 일간은 망설이지 않고 결단력 있게 다가와요.',f:'말투가 팩트 중심이라 차갑게 느껴져도 그게 관심의 방식이에요. 경은 길게 떠드는 걸 좋아하지 않아요.'},
+  {r:'내 취향이 드러나는 답장을 정성껏 쓰고, 마음에 드는 사람에게만 까다로움을 풀어 보인다 — 신 일간은 질 높은 대화를 좋아해요.',f:'답장이 늦고 짧아도 질이 있으면 신호예요. 신은 연락 빈도보다 질을 중요하게 봐요.'},
+  {r:'뜬금없이 길게 연락이 오고, “이거 같이 하자”는 초대가 잦다 — 임 일간은 함께 흘러가는 경험으로 마음을 보여 줘요.',f:'갑자기 잠잠해지는 건 마음이 식은 게 아니라 혼자 바빠진 것일 수 있어요. 임은 구속당하면 멀어지는 타입이에요.'},
+  {r:'짧아도 매일 안부를 묻고, 내가 힘든 날을 기억해 조용히 곁을 지킨다 — 계 일간은 말없이 깊게 스며드는 타입이에요.',f:'답이 늦으면 혼자 상상하며 불안해할 수 있으니, “나 오늘 좀 바빴어”처럼 짧게라도 알려 주면 금방 마음을 열어요.'}
+];
+/* ② 만남·약속을 잡는 방식 (상대 눈에 나는 십신 그룹 5) */
+var CRUSHP_SIGNAL_MEET={
+  '관성':{r:'“언제 괜찮아?”라고 날짜를 먼저 맞춰 오고, 약속을 지키려 애쓴다 — 상대는 나를 신뢰와 품격이 있는 사람으로 봐요.',f:'예의를 지키느라 선을 긋는 것처럼 보여도, 다음 약속을 한 번 더 제안하면 진심이 드러나요.'},
+  '재성':{r:'“밥은 먹었어?” 같은 현실적인 챙김과 예약·선물을 직접 챙긴다 — 상대는 나를 편하게 챙기고 싶어 해요.',f:'비용을 챙기는 게 계산처럼 보여도, 상대에게는 나를 살뜰히 챙기고 싶은 마음이에요.'},
+  '식상':{r:'둘만의 대화가 길어지고, 나에게만 더 재밌게 말한다 — 상대는 나와 있으면 말이 풀려요.',f:'편하게 농담만 하는 게 친구로 보는 것일 수도 있어요. “둘만” 만남을 한 번 꺼내 보세요.'},
+  '인성':{r:'내 고민을 오래 들어 주고, 힘든 날 먼저 안부를 묻는다 — 상대는 나에게 기대고 싶은 마음이 있어요.',f:'아껴 주는 게 설렘인지 정인지 헷갈린다면, 스킨십이나 설렘 한 번으로 확인해 보세요.'},
+  '비겁':{r:'내가 좋아하는 것에 같이 빠져 주고, 내 편이 되어 준다 — 동지 같은 편안함이 커요.',f:'“우리 진짜 잘 맞지?”라는 말은 최고의 친구라는 뜻일 수도 있어요. 분위기를 한 번 바꿔 보세요.'}
+};
+/* ③ 가까이 있을 때의 태도 (일지 관계) */
+var CRUSHP_SIGNAL_NEAR={
+  'hap':{r:'가까이 있어도 어색하지 않게 자연스럽게 스며들고, “같이 있고 싶다”는 말을 슬쩍 꺼낸다 — 배우자궁이 합을 이뤄 편안함이 곧 애정으로 이어져요.',f:'편하다고 무심해 보여도 마음이 없는 게 아니에요. 합이 있는 사이는 편안함 자체가 호감이에요.'},
+  'chung':{r:'티격태격하면서도 용건을 만들어 계속 연락한다 — 부딪히는 게 관심의 반대는 아니에요.',f:'장난처럼 놀리거나 약을 올리는 게 친해지고 싶은 신호일 수 있어요. 진지하게 물어보는 한 번이 필요해요.'},
+  'byeong':{r:'내가 좋아하던 것에 훅 빠져 같이 하자고 한다 — 닮아 가는 속도가 곧 신호예요.',f:'나랑 똑같이 굴어서 친구인지 설렘인지 헷갈린다면, “나는 너를 좀 다르게 보고 싶어”를 한 번 흘려 보세요.'},
+  'etc':{r:'서운한 티를 내거나 삐치는 게, 사실은 내가 신경 쓰인다는 표시예요.',f:'말끝이 어정쩡하거나 유난히 조심스러운 건 마음이 없는 게 아니라 서운함이 쌓일까 봐 조심하는 거예요.'},
+  'none':{r:'방금 한 말을 기억했다가 다음 대화에 다시 꺼낸다 — 특별한 합이 없어도 관심의 증거는 문장 속에 있어요.',f:'다정한 말을 원래 누구에게나 잘 해 주는 타입일 수 있어요. “다른 사람한테도 그래?”라고 가볍게 확인해 보세요.'}
+};
+/* 실전 한마디 — 상대 눈에 나는 십신 그룹 5 */
+var CRUSHP_LINE_TIP={
+  '관성':{say:'“너랑 있으면 나도 반듯해지는 것 같아.”',why:'품격과 신뢰를 느낀 사람에게는 이 한마디가 가장 잘 꽂혀요.'},
+  '재성':{say:'“오늘 뭐 먹었어? 주말에 맛있는 거 먹자.”',why:'현실적으로 챙기는 말이 상대에게는 사랑의 말로 들려요.'},
+  '식상':{say:'“오늘 네 말이 재밌어서 계속 생각났어.”',why:'말과 웃음이 통하는 사람에게는 이 한마디가 설렘으로 이어져요.'},
+  '인성':{say:'“오늘 좀 힘들었는데, 너랑 얘기하니 풀린다.”',why:'포용력 있는 상대는 이 말에 마음을 열어요.'},
+  '비겁':{say:'“너랑 있으면 편해서 좋아. 근데, 친구 아닌 쪽으로도 궁금해.”',why:'동지 같은 편안함을 설렘으로 넘기려면 이 한마디가 필요해요.'}
+};
+var CRUSHP_TIMING={
+  hot:'지금이 흐름의 정점이에요. 분명하게 한마디 던져도 받아 줄 시기예요.',
+  warm:'한 걸음만 더 가까이 — 가벼운 약속 두세 번이면 관계가 바뀌는 시기예요.',
+  soft:'서두르지 말고 자주 얼굴 보는 자리부터 늘려 보세요. 지금은 “자주 보는 사람”이 되는 게 이겨요.',
+  wait:'관찰 모드가 편해요. 먼저 다가가기보다 내 일상 속 매력이 보이게 해 두고, 반응을 보며 한 발씩 옮겨 보세요.',
+  calm:'억지로 밀지 말고, 좋은 달에 자연스럽게 스칠 자리부터 만들어 보세요.'
+};
+function buildCrushProbSection(s,p,cp,msMe,msPt){
+  var tier=cp.tier,g=cp.gPt,i;
+  var stemSig=CRUSHP_SIGNAL_STEM[p.dayStem];
+  var meetSig=CRUSHP_SIGNAL_MEET[g]||CRUSHP_SIGNAL_MEET['비겁'];
+  var nearSig=CRUSHP_SIGNAL_NEAR[crushNearKey(cp.dRels)];
+  var tip=CRUSHP_LINE_TIP[g]||CRUSHP_LINE_TIP['비겁'];
+  var bestI=0;
+  for(i=1;i<msMe.length;i++){if(msMe[i].score+msPt[i].score>msMe[bestI].score+msPt[bestI].score)bestI=i;}
+  var bm=msMe[bestI];
+  var bmLabel=(bm.start.y===2028?'2028년 ':'')+bm.start.m+'월 '+bm.name;
+  var meEl=EL_KO[S_EL[s.dayStem]],ptEl=EL_KO[S_EL[p.dayStem]];
+  var h='';
+  h+='<div class="rep-sec crushp-sec">'+secHead('💘','이 사람이 나를 좋아할 확률','상대 → 나 · 명식 근거');
+  h+='<div class="crushp tone-'+tier.key+'">';
+  h+='<div class="crushp-top"><div><span class="crushp-k">상대가 나를 좋아할 확률</span>'
+    +'<b class="crushp-v">'+cp.pct+'<small>%</small></b></div>'
+    +'<span class="crushp-badge"><i aria-hidden="true"></i>'+tier.label+'</span></div>';
+  h+='<div class="crushp-bar" role="img" aria-label="상대가 나를 좋아할 확률 '+cp.pct+'퍼센트"><span style="width:'+cp.pct+'%"></span>'
+    +'<i style="left:'+Math.max(4,Math.min(96,cp.pct))+'%" aria-hidden="true"></i></div>';
+  h+='<p class="crushp-line">'+tier.line+'</p>';
+  h+='<div class="crushp-chips">'
+    +'<span class="crushp-chip">상대 눈에 나는 '+cp.sipPt+'</span>'
+    +'<span class="crushp-chip">일간 '+S_KO[s.dayStem]+meEl+' × '+S_KO[p.dayStem]+ptEl+'</span>'
+    +'<span class="crushp-chip">일지 '+B_KO[s.dayBranch]+' × '+B_KO[p.dayBranch]+'</span>'
+    +'</div>';
+  var mets=[
+    {n:'첫인상 끌림',v:cp.att,note:cp.notes.att,cls:''},
+    {n:'마음 여는 속도',v:cp.open,note:cp.notes.open,cls:''},
+    {n:'표현 솔직도',v:cp.expr,note:cp.notes.expr,cls:''},
+    {n:'밀당·착각 주의도',v:cp.caut,note:cp.notes.caut,cls:' is-caution'}
+  ];
+  h+='<div class="crushp-metrics">';
+  for(i=0;i<mets.length;i++){
+    var mm=mets[i];
+    h+='<div class="crushp-m'+mm.cls+'"><div class="crushp-m-top"><span class="crushp-m-name">'+mm.n+'</span>'
+      +'<span class="crushp-m-val">'+mm.v+'<small>점</small></span></div>'
+      +'<span class="crushp-m-track"><span class="crushp-m-fill" style="width:'+mm.v+'%"></span></span>'
+      +'<span class="crushp-m-note">'+mm.note+'</span></div>';
+  }
+  h+='</div>';
+  h+='<div class="crushp-why"><h5>왜 이 점수일까 — 두 사람 명식 근거</h5><ul>';
+  for(i=0;i<cp.reasons.length;i++){
+    var rs=cp.reasons[i];
+    var cls=rs.s>0?'pos':(rs.s<0?'neg':'');
+    var mark=rs.s>0?'▲':(rs.s<0?'▼':'·');
+    h+='<li class="'+cls+'"><i aria-hidden="true">'+mark+'</i><span>'+rs.t+'</span></li>';
+  }
+  h+='</ul></div>';
+  h+='<div class="crushp-signs"><h5>진짜 호감 신호 vs 헷갈리는 행동 3가지</h5><ul>';
+  h+='<li><b>① 연락의 결 — 상대 '+S_KO[p.dayStem]+ptEl+' 일간</b>'
+    +'<div class="crushp-sig real"><span>진짜 신호</span><p>'+stemSig.r+'</p></div>'
+    +'<div class="crushp-sig fake"><span>헷갈리는 행동</span><p>'+stemSig.f+'</p></div></li>';
+  h+='<li><b>② 만남을 잡는 방식 — 상대 눈에 나는 '+cp.sipPt+'</b>'
+    +'<div class="crushp-sig real"><span>진짜 신호</span><p>'+meetSig.r+'</p></div>'
+    +'<div class="crushp-sig fake"><span>헷갈리는 행동</span><p>'+meetSig.f+'</p></div></li>';
+  h+='<li><b>③ 가까이 있을 때의 태도 — 일지 '+B_KO[s.dayBranch]+'×'+B_KO[p.dayBranch]+'</b>'
+    +'<div class="crushp-sig real"><span>진짜 신호</span><p>'+nearSig.r+'</p></div>'
+    +'<div class="crushp-sig fake"><span>헷갈리는 행동</span><p>'+nearSig.f+'</p></div></li>';
+  h+='</ul></div>';
+  h+='<div class="crushp-tip"><b>실전 한마디</b><p>'+tip.say+' — '+tip.why+'</p></div>';
+  h+='<div class="crushp-tip"><b>타이밍 팁</b><p>'+CRUSHP_TIMING[tier.key]+' 두 사람 기운이 잘 맞는 <b>'+bmLabel+'</b>에 한 발짝 더 가까워지는 약속을 잡아 보세요.</p></div>';
+  h+='</div>';
+  h+='<p class="rep-foot">이 확률은 두 사람 명식의 일간 상생상극·천간합충, 일지·월지 관계, 상대에게 비치는 십신, 도화·홍염, 용신 보완을 결정론적으로 계산한 재미·참고용 지표예요. 사람의 마음은 명식만으로 정해지지 않아요.</p>';
+  h+='</div>';
+  return h;
+}
+
 function buildMatchReport(s,p){
   var a1=analyzeSaju(s),a2=analyzeSaju(p);
   var cs=compatScore(s,p);
@@ -2976,6 +3297,8 @@ function buildMatchReport(s,p){
   var mRelsFull=branchRelFull(s.monthBranch,p.monthBranch);
   var yTip1=YONG_TIPS[a1.yong],yTip2=YONG_TIPS[a2.yong];
   var h='',i,r;
+  var msMe=monthListScored(s,a1),msPt=monthListScored(p,a2);
+  var cp=crushProb(s,p,a1,a2,cs);
 
   /* 머리 */
   h+='<div class="rep-top">'
@@ -2983,8 +3306,11 @@ function buildMatchReport(s,p){
     +'<h3 class="rep-title">'+meStr+' × '+ptStr+'</h3>'
     +'<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+'생 · '+fmtDate(p.y,p.m,p.d)+'생 ('+genderLabel(p.gender)+')'
       +(s.hasHour&&p.hasHour?'':' · 시간 모름은 세 기둥 기준')+'</p>'
-    +'<div class="rep-tags">'+pills([grade,'궁합 온도 '+cs.score+'°','일간 '+sipMe+' / '+sipPt])+'</div>'
+    +'<div class="rep-tags">'+pills([grade,'궁합 온도 '+cs.score+'°','호감 확률 '+cp.pct+'%','일간 '+sipMe+' / '+sipPt])+'</div>'
     +'</div>';
+
+  /* 0. 이 사람이 나를 좋아할 확률 — 대표 섹션 */
+  h+=buildCrushProbSection(s,p,cp,msMe,msPt);
 
   /* 1. 두 사람 명식 비교 & 궁합 총점 대시보드 */
   h+='<div class="rep-sec">'+secHead('🧭','두 사람 명식 비교 & 궁합 총점','만세력 · 오행 · 강약');
@@ -3259,7 +3585,6 @@ function buildMatchReport(s,p){
   h+='</div></div>';
 
   /* 7. 2027 정미년 두 사람의 월별 궁합 흐름 */
-  var msMe=monthListScored(s,a1),msPt=monthListScored(p,a2);
   var comb=[];
   for(i=0;i<msMe.length;i++)comb.push({idx:i,m:msMe[i],pm:msPt[i],score:msMe[i].score+msPt[i].score});
   var ord=comb.map(function(x){return x.idx;});
@@ -3370,11 +3695,13 @@ function newyearPreview(s){
   return tpl.summary+' '+top.label+' '+top.mSip+' — '+tpl.money+' '+top.note;
 }
 function matchPreview(s,p){
-  if(!p){return '상대방 생년월일시를 넣으면 두 사람의 일간·일지 관계, 오행 상생상극 지도, 속궁합과 소통 포인트까지 풀어 드려요.';}
+  if(!p){return '상대방 생년월일시를 넣으면 “이 사람이 나를 좋아할 확률”부터 두 사람의 일간·일지 관계, 오행 상생상극 지도, 속궁합과 소통 포인트까지 풀어 드려요.';}
   var cs=compatScore(s,p);
+  var a1=analyzeSaju(s),a2=analyzeSaju(p);
+  var cp=crushProb(s,p,a1,a2,cs);
   var de1=S_EL[s.dayStem],de2=S_EL[p.dayStem];
   var meStr=S_KO[s.dayStem]+EL_KO[de1],ptStr=S_KO[p.dayStem]+EL_KO[de2];
-  var txt=fillStemRel(STEM_REL_TXT[cs.rel],meStr,ptStr,EL_KO[de1]);
+  var txt='상대가 나를 좋아할 확률 '+cp.pct+'% · '+cp.tier.label+'. '+fillStemRel(STEM_REL_TXT[cs.rel],meStr,ptStr,EL_KO[de1]);
   if(cs.brels.length){var r=cs.brels[0];if(BR_REL_TXT[r])txt+=' '+BR_REL_TXT[r];}
   return txt;
 }
@@ -4583,7 +4910,7 @@ var PRODUCTS={
   newyear:{name:'심화 2027 신년운세',price:9900,partner:false,
     lead:'2027년 한 해, 어느 달에 돈이 들어오고 어느 달에 새는지 — 월별 흐름과 용신 보완 처방, 대운과 세운이 겹치는 자리까지 담았어요. 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
   match:{name:'1:1 궁합 리포트',price:14900,partner:true,
-    lead:'두 사람의 명식을 나란히 놓고, 끌리는 이유·부딪히는 지점·오래 가는 조건까지 담았어요. 상대방 생년월일시를 넣고 송금한 뒤 버튼을 누르면 이 화면에서 바로 열려요.'}
+    lead:'두 사람의 명식을 나란히 놓고, “이 사람이 나를 좋아할 확률”과 끌리는 이유·부딪히는 지점·오래 가는 조건까지 담았어요. 상대방 생년월일시를 넣고 송금한 뒤 버튼을 누르면 이 화면에서 바로 열려요.'}
 };
 var ORDER={pid:'newyear',open:false};
 var PARTNER={date:'',slot:-1,gender:''};
