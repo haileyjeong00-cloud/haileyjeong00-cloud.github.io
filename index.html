@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0C0A">
-<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 신년운세를 바로 보여주는 당신의 사주. 심화 2027 신년운세, 1:1 궁합 리포트(이 사람이 나를 좋아할 확률), 01~10 연애사주 리포트는 결제 후 이 화면에서 바로 열람.">
-<title>당신의 사주</title>
+<meta name="description" content="생년월일시를 넣으면 사주팔자 명식과 오행 분석, 내 사주 한 줄 캐릭터, 2027년 흐름을 바로 보여주는 당신의 운명. 금전운명(2027 신년·재물·흐름), 궁합운명(이 사람이 나를 좋아할 확률), 01~10 연애운명 리포트는 결제 후 이 화면에서 바로 열람.">
+<title>당신의 운명</title>
 <style>
 /* ============================================================
-   당신의 사주 — 옵시디언 블랙 + 샴페인 골드 + 오행 컬러 + 캐릭터 카드
+   당신의 운명 — 옵시디언 블랙 + 샴페인 골드 + 오행 컬러 + 캐릭터 카드
    ============================================================ */
 :root{
   --bg:#0D0C0A;
@@ -672,7 +672,7 @@ details.evidence .body p.jj b{color:var(--ink-soft);margin-right:4px}
 .rep-closing .rep-foot{margin-top:10px}
 .rep-foot{margin:10px 0 0;font-size:10.5px;color:var(--muted);line-height:1.7}
 
-/* ---------- 1:1 궁합 리포트 보강 ---------- */
+/* ---------- 궁합운명 리포트 보강 ---------- */
 .cmp-dash{display:grid;gap:8px;margin-top:9px}
 @media (min-width:620px){.cmp-dash{grid-template-columns:176px minmax(0,1fr)}}
 .cmp-score{
@@ -994,7 +994,7 @@ input[type=text]{
 }
 input[type=text]::placeholder{color:var(--muted);font-weight:500}
 input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-/* ---------- 연애사주 상품 카드 ---------- */
+/* ---------- 연애운명 상품 카드 ---------- */
 .paid.paid-love{
   border-color:rgba(214,186,130,.34);
   background:linear-gradient(176deg,#16130F 0%,var(--card) 38%,var(--card) 100%);
@@ -1026,7 +1026,7 @@ input[type=text]:focus-visible{outline:2px solid var(--brand);outline-offset:1px
 .paid.unlocked .love-price-note{display:none}
 .paid{scroll-margin-top:64px}
 .love-ch,.month{scroll-margin-top:64px}
-/* ---------- 연애사주 리포트 ---------- */
+/* ---------- 연애운명 리포트 ---------- */
 :root{--love:#D9B27C;--love-deep:#C9A46E;--love-soft:rgba(214,186,130,.14);--love-bg:rgba(214,186,130,.06);--love-line:rgba(214,186,130,.28)}
 .love-top .rep-badge{background:var(--love-soft);color:var(--love-deep)}
 .love-top .rep-tag{background:var(--love-soft);color:var(--love-deep)}
@@ -1162,6 +1162,8 @@ body::before{
 .paid.paid-love{border-color:rgba(214,186,130,.34);background:linear-gradient(180deg,#1B1710 0%,#15130F 42%,#15130F 100%)}
 .paid-love .paid-strip{background:linear-gradient(90deg,#8C7040,#E2C792 50%,#F1DDB4 80%,#8C7040)}
 .paid-love .paid-kicker{color:#D6BA82}
+.paid-top h3 .paid-sub{display:block;margin-top:3px;font-family:var(--sans);font-weight:600;font-size:11.5px;line-height:1.45;letter-spacing:0;color:var(--muted)}
+.order-step-b p .opay-amt{color:var(--brand);font-weight:800}
 .paid-love .paid-top .price{color:#E2C792;background:rgba(214,186,130,.14)}
 .love-toc .n{color:#E2C792}
 .locked .cover span{color:#E2C792;background:rgba(15,13,10,.94);border-color:rgba(214,186,130,.45)}
@@ -1287,7 +1289,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 
 <!-- ============ 선착순 할인 타이머 배너 ============ -->
 <div class="deal-bar" id="deal-bar">
-  <button class="deal-pill" type="button" id="deal-btn" data-product="love" aria-label="당신만을 위한 선착순 할인 · 연애사주 리포트 열기">
+  <button class="deal-pill" type="button" id="deal-btn" data-product="love" aria-label="당신만을 위한 선착순 할인 · 연애운명 열기">
     <span class="deal-txt" id="deal-txt">당신만을 위한 선착순 할인</span>
     <span class="deal-time" id="deal-time" role="timer" aria-label="선착순 할인 남은 시간">00:15:00</span>
   </button>
@@ -1296,7 +1298,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 <header class="hero">
   <div class="logo" aria-hidden="true">🔮</div>
   <div class="brand">
-    <h1>당신의 사주</h1>
+    <h1>당신의 운명</h1>
     <p>태어난 여덟 글자로 보는 내 캐릭터</p>
   </div>
   <span class="pill">무료</span>
@@ -1412,12 +1414,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
     <div class="paid paid-love" id="paid-love" data-paid="love">
       <div class="paid-strip" aria-hidden="true"></div>
       <div class="paid-in">
-        <div class="paid-kicker">LOVE SAJU REPORT · 01~10</div>
+        <div class="paid-kicker">연애운명 · 01~10</div>
         <div class="paid-top">
-          <h3>내 연애의 모든 것<br>연애사주 리포트</h3>
-          <span class="price-wrap"><s class="price-orig" id="orig-love">정가 19,900원</s><span class="price" id="price-love">12,900원</span></span>
+          <h3>연애운명<br><span class="paid-sub">나의 인연과 호감 기운 리포트</span></h3>
+          <span class="price-wrap"><s class="price-orig" id="orig-love">정가 19,900원</s><span class="price" id="price-love">11,900원</span></span>
         </div>
-        <ol class="love-toc" id="love-toc" aria-label="연애사주 리포트 목차">
+        <ol class="love-toc" id="love-toc" aria-label="연애운명 목차">
           <li><span class="n">01</span><span class="t">당신이 타고난 연애 성향</span></li>
           <li><span class="n">02</span><span class="t">연애만 하면 드러나는 내면 결핍</span></li>
           <li><span class="n">03</span><span class="t">당신이 만나게 될 사람</span></li>
@@ -1434,20 +1436,20 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
           <div class="cover"><span>결제하면 01~10 전체 열람</span></div>
         </div>
         <section class="teaser" id="teaser-love" aria-label="내 풀이엔 이렇게 적혀 있어요"></section>
-        <div class="peek-wrap" id="peek-love" aria-label="연애사주 리포트 핵심 미리보기"></div>
+        <div class="peek-wrap" id="peek-love" aria-label="연애운명 핵심 미리보기"></div>
       </div>
       <button class="paid-cta paid-cta-love" type="button" id="cta-love" data-product="love">내 다음 연애 상대 확인하기</button>
-      <p class="paid-note love-price-note"><b>선착순 할인</b> — 정가 19,900원 → 지금 12,900원. 위 타이머가 흐르는 동안의 할인가예요.</p>
+      <p class="paid-note love-price-note"><b>선착순 할인</b> — 정가 19,900원 → 지금 11,900원 (약 40% 할인). 위 타이머가 흐르는 동안의 할인가예요.</p>
       <div class="paid-report" id="report-love" hidden></div>
     </div>
 
     <div class="paid" id="paid-newyear" data-paid="newyear">
       <div class="paid-strip" aria-hidden="true"></div>
       <div class="paid-in">
-        <div class="paid-kicker">2027 정미년 심화 리포트</div>
+        <div class="paid-kicker">금전운명 · 2027 정미년</div>
         <div class="paid-top">
-          <h3>내년 돈복·이직운<br>싹 다 뜯어보기</h3>
-          <span class="price" id="price-newyear">9,900원</span>
+          <h3>금전운명<br><span class="paid-sub">2027 신년·재물·흐름 심화 리포트</span></h3>
+          <span class="price" id="price-newyear">11,900원</span>
         </div>
         <ul>
           <li>1~12월 흐름 — 언제 돈이 들어오고 언제 새는지</li>
@@ -1460,18 +1462,18 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
           <div class="cover"><span>결제하면 전체 열람</span></div>
         </div>
         <section class="teaser" id="teaser-newyear" aria-label="내 풀이엔 이렇게 적혀 있어요"></section>
-        <div class="peek-wrap" id="peek-newyear" aria-label="심화 2027 신년운세 핵심 미리보기"></div>
+        <div class="peek-wrap" id="peek-newyear" aria-label="금전운명 핵심 미리보기"></div>
       </div>
-      <button class="paid-cta" type="button" id="cta-newyear" data-product="newyear">9,900원에 열어보기</button>
+      <button class="paid-cta" type="button" id="cta-newyear" data-product="newyear">11,900원에 열어보기</button>
       <div class="paid-report" id="report-newyear" hidden></div>
     </div>
 
     <div class="paid" id="paid-match" data-paid="match">
       <div class="paid-strip" aria-hidden="true" style="background:linear-gradient(90deg,#8C7040,#E2C792 50%,#F1DDB4 80%,#8C7040)"></div>
       <div class="paid-in">
-        <div class="paid-kicker">궁합 · 두 사람의 명식</div>
+        <div class="paid-kicker">궁합운명 · 두 사람의 명식</div>
         <div class="paid-top">
-          <h3>우리 둘 케미<br>&amp; 속마음 리포트</h3>
+          <h3>궁합운명<br><span class="paid-sub">1:1 정밀 궁합 &amp; 호감 확률 리포트</span></h3>
           <span class="price" id="price-match">14,900원</span>
         </div>
         <ul>
@@ -1486,13 +1488,13 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
           <div class="cover"><span>결제하면 전체 열람</span></div>
         </div>
         <section class="teaser" id="teaser-match" aria-label="내 풀이엔 이렇게 적혀 있어요"></section>
-        <div class="peek-wrap" id="peek-match" aria-label="1:1 궁합 리포트 핵심 미리보기"></div>
+        <div class="peek-wrap" id="peek-match" aria-label="궁합운명 핵심 미리보기"></div>
       </div>
       <button class="paid-cta" type="button" id="cta-match" data-product="match">14,900원에 열어보기</button>
       <div class="paid-report" id="report-match" hidden></div>
     </div>
 
-    <p class="paid-note"><b>열람 방법</b> — 카카오페이로 송금한 뒤 '입금 완료했어요 · 리포트 바로 보기'를 누르면 이 화면에서 리포트 전체가 바로 열려요. 한 번 열람한 리포트는 새로고침해도 그대로 남아요.</p>
+    <p class="paid-note"><b>열람 방법</b> — 연애운명은 페이앱 결제, 궁합운명·금전운명은 카카오페이 송금으로 진행해요. 결제(송금)를 마친 뒤 '결제 완료 · 바로 보기'를 누르면 이 화면에서 리포트 전체가 바로 열려요. 한 번 열람한 리포트는 새로고침해도 그대로 남아요.</p>
 
     <!-- 상담 -->
     <section class="contact" id="contact" style="margin-top:20px">
@@ -1513,8 +1515,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   <div class="sticky-in">
     <div class="sticky-info">
       <span class="sticky-kicker">지금 보고 있는 풀이</span>
-      <b class="sticky-name" id="sticky-name">연애사주 리포트</b>
-      <span class="sticky-sub" id="sticky-sub">결제 후 바로 열람 · 12,900원</span>
+      <b class="sticky-name" id="sticky-name">연애운명</b>
+      <span class="sticky-sub" id="sticky-sub">결제 후 바로 열람 · 11,900원</span>
     </div>
     <button class="sticky-btn" type="button" id="sticky-btn">내 풀이 미리보기<span class="arr" aria-hidden="true">↗</span></button>
   </div>
@@ -1527,8 +1529,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
       <span class="order-kicker">결제 · 바로 열람</span>
       <button class="order-x" type="button" id="order-close" aria-label="닫기">✕</button>
     </div>
-    <h2 class="order-title" id="order-title">심화 2027 신년운세</h2>
-    <div class="order-price" id="order-price">9,900원</div>
+    <h2 class="order-title" id="order-title">연애운명</h2>
+    <div class="order-price" id="order-price">11,900원 <s class="order-orig">정가 19,900원</s></div>
     <p class="order-lead" id="order-lead"></p>
 
     <div class="order-block">
@@ -1537,7 +1539,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="order-block" id="order-partner-block" hidden>
-      <div class="order-block-h">상대방 생년월일시 <span>궁합 리포트에 씀</span></div>
+      <div class="order-block-h">상대방 생년월일시 <span>궁합운명에 씀</span></div>
       <div class="order-pgrid">
         <label class="order-pfield" for="order-partner-date">
           <span>생년월일 <i>양력</i></span>
@@ -1562,30 +1564,31 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
     <div class="order-step">
       <span class="order-step-n">1</span>
       <div class="order-step-b">
-        <b>카카오페이로 송금하기</b>
-        <p>버튼을 누르면 카카오페이 송금 화면이 열려요. 금액이 <span id="order-pay-amt">9,900원</span>인지 확인하고 보내 주세요.</p>
-        <a class="order-pay" id="order-pay" href="https://qr.kakaopay.com/FFoYqL38n" target="_blank" rel="noopener noreferrer">카카오페이로 9,900원 송금하기</a>
+        <b id="order-pay-title">페이앱으로 결제하기</b>
+        <p id="order-pay-desc">버튼을 누르면 페이앱 결제 화면이 새 창으로 열려요. 카드·간편결제로 <b>11,900원</b>을 결제해 주세요. 결제 후 이 창으로 돌아와 아래 2단계 버튼을 누르면 이 화면에서 바로 열려요.</p>
+        <a class="order-pay" id="order-pay-payapp" href="https://www.payapp.kr/L/z4rcR0" target="_blank" rel="noopener noreferrer">페이앱으로 11,900원 결제하기 ↗</a>
+        <a class="order-pay" id="order-pay-kakao" href="https://qr.kakaopay.com/FFoYqL38n" target="_blank" rel="noopener noreferrer" hidden>카카오페이로 11,900원 송금하기</a>
       </div>
     </div>
 
     <div class="order-step">
       <span class="order-step-n">2</span>
       <div class="order-step-b">
-        <b>입금 완료했어요 · 바로 보기</b>
-        <p>송금을 마쳤으면 아래 버튼을 누르세요. 이 창이 닫히고 아래 본문에 심화 리포트 전체가 바로 열려요.</p>
-        <button class="order-view" type="button" id="order-view">입금 완료했어요 · 리포트 바로 보기</button>
+        <b id="order-view-title">결제 완료했어요 · 바로 보기</b>
+        <p id="order-view-desc">결제를 마친 뒤 이 창으로 돌아와 아래 버튼을 누르면, 이 화면에서 연애운명 리포트가 바로 열려요. 결제 링크는 새 창에서 열리고, 결제 여부를 자동으로 확인하지는 않아요.</p>
+        <button class="order-view" type="button" id="order-view">결제 완료 · 바로 보기</button>
         <p class="order-status" id="order-status" aria-live="polite"></p>
       </div>
     </div>
 
-    <p class="order-foot">한 번 열람한 리포트는 이 기기에 저장되어 새로고침해도 다시 볼 수 있어요. 송금·열람이 어려우면 <a href="https://open.kakao.com/o/snUWmS1i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>으로 문의해 주세요.</p>
+    <p class="order-foot">한 번 열람한 리포트는 이 기기에 저장되어 새로고침해도 다시 볼 수 있어요. 결제·열람이 어려우면 <a href="https://open.kakao.com/o/snUWmS1i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>으로 문의해 주세요.</p>
   </div>
 </div>
 
 <footer>
   <div class="today"><span class="t">오늘의 일진</span><span id="today"></span></div>
   <div>이 풀이는 전통 명리 이론을 참고한 재미·자기이해용 콘텐츠입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요.</div>
-  <div class="fin"><span>당신의 사주</span><span>양력 입력 · 절기 계산 명식</span></div>
+  <div class="fin"><span>당신의 운명</span><span>양력 입력 · 절기 계산 명식</span></div>
 </footer>
 
 </div>
@@ -2199,7 +2202,7 @@ function renderToday(){
 }
 
 /* ============================================================
-   5. 심화 리포트 엔진 — 즉시 열람 (2027 신년운세 / 1:1 궁합)
+   5. 심화 리포트 엔진 — 즉시 열람 (금전운명 / 궁합운명)
    ============================================================ */
 var EL_GEN=[1,2,3,4,0];  /* 목→화→토→금→수→목 */
 var EL_CTL=[2,3,4,0,1];  /* 목→토→수→화→금→목 */
@@ -2531,7 +2534,7 @@ function secHead(ico,title,sub){
   return '<h4 class="rep-h"><span class="rep-h-ic" aria-hidden="true">'+ico+'</span><span>'+title+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</h4>';
 }
 
-/* ---------- 2027 심화 신년운세 리포트 ---------- */
+/* ---------- 2027 금전운명 리포트 ---------- */
 function buildNewyearReport(s){
   var a=analyzeSaju(s);
   var dw=daewoonOf(s);
@@ -2557,7 +2560,7 @@ function buildNewyearReport(s){
 
   /* 머리 */
   h+='<div class="rep-top">'
-    +'<div class="rep-badge">열람 완료 · 2027 정미년 심화 리포트</div>'
+    +'<div class="rep-badge">열람 완료 · 금전운명 · 2027 정미년</div>'
     +'<h3 class="rep-title">'+stemKo+EL_KO[a.de]+' · '+S_KO[s.dayStem]+B_KO[s.dayBranch]+'일주</h3>'
     +'<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+' 양력 기준 · '+ILJU[s.dayIdx]+' · '+ch.n+'</p>'
     +'<div class="rep-tags">'+pills([a.typeKo, '용신 '+yongKo, '2027 '+ySip, '일주 '+S_JA[s.dayStem]+B_JA[s.dayBranch]])+'</div>'
@@ -2797,7 +2800,7 @@ function buildNewyearReport(s){
   return h;
 }
 
-/* ---------- 1:1 궁합 리포트 ---------- */
+/* ---------- 궁합운명 리포트 ---------- */
 var STEM_REL_TXT={
   a_to_b:'내 일간 {me_iga} 상대 {pt}에게 기운을 보태는 구조(상생)예요. 내가 먼저 다가가고 챙겨 주는 자리가 자연스럽고, 상대는 내 곁에서 안정감을 느껴요.',
   b_to_a:'상대 일간 {pt_iga} 내 {me}에게 기운을 보태요(상생). 상대가 내 편에 서면 기운이 살아나고, 내가 기대고 싶어지는 사이예요.',
@@ -3359,7 +3362,7 @@ function buildMatchReport(s,p){
 
   /* 머리 */
   h+='<div class="rep-top">'
-    +'<div class="rep-badge">열람 완료 · 1:1 궁합 리포트</div>'
+    +'<div class="rep-badge">열람 완료 · 궁합운명</div>'
     +'<h3 class="rep-title">'+meStr+' × '+ptStr+'</h3>'
     +'<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+'생 · '+fmtDate(p.y,p.m,p.d)+'생 ('+genderLabel(p.gender)+')'
       +(s.hasHour&&p.hasHour?'':' · 시간 모름은 세 기둥 기준')+'</p>'
@@ -3764,7 +3767,7 @@ function matchPreview(s,p){
 }
 
 /* ============================================================
-   5-2. 연애사주 리포트 (01~10)
+   5-2. 연애운명 리포트 (01~10)
    ============================================================ */
 function escHtml(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function yangStemOfEl(el){return [0,2,4,6,8][el];}
@@ -4431,7 +4434,7 @@ function buildLoveCrush(s,rawName,a,pi,ms){
   return h;
 }
 
-/* --- 연애사주 리포트 본문 --- */
+/* --- 연애운명 리포트 본문 --- */
 function buildLoveReport(s,rawName){
   var nm=(rawName||'').trim().slice(0,12);
   var nmHtml=nm?escHtml(nm):'';
@@ -4452,8 +4455,8 @@ function buildLoveReport(s,rawName){
 
   /* 헤더 */
   h+='<div class="rep-top love-top">';
-  h+='<span class="rep-badge">💘 연애사주 리포트 · 01~10</span>';
-  h+='<h3 class="rep-title">'+youHtml+'의 연애사주</h3>';
+  h+='<span class="rep-badge">💘 연애운명 · 01~10</span>';
+  h+='<h3 class="rep-title">'+youHtml+'의 연애운명</h3>';
   h+='<p class="rep-sub">'+fmtDate(s.y,s.m,s.d)+' (양력) · '+S_KO[s.dayStem]+B_KO[s.dayBranch]+'일주 · '+gTxt+' · 절기 기반 명식</p>';
   h+='<div class="rep-tags">'+pills([S_KO[s.dayStem]+deKo+' 일간',S_JO_BR(s.dayBranch)+' 일지',pi.name+' '+piElKo,'용신 '+yongKo,'2027 정미년'])+'</div>';
   h+='</div>';
@@ -4660,7 +4663,7 @@ function buildLoveReport(s,rawName){
   h+='<div class="rep-card love-closing"><h5>'+you+'에게 꼭 전하고 싶은 말</h5>';
   h+='<p>'+you+'의 사주는 '+deKo+' 일간에 배우자궁 '+B_JA[s.dayBranch]+', 인연의 별 '+pi.name+' '+piElKo+' 기운으로 이루어져 있어요. 좋아하는 마음을 아껴 두지 않는 것, 그리고 서운함을 그때그때 말로 꺼내는 것 — 이 두 가지만 지켜도 사랑은 훨씬 오래, 훨씬 따뜻하게 이어져요.</p>';
   h+='<p>2027년은 '+top1.start.m+'월에 문이 활짝 열리고 '+top3.start.m+'월에 마음이 안정되는 해예요. 그 달이 오기 전까지 '+yTip.color+' 계열의 작은 물건 하나를 곁에 두고, '+yTip.mood+'를 매일 조금씩 실천해 보세요. 당신에게 어울리는 인연은 이미 그 길 위에서 걸어오고 있어요.</p>';
-  h+='<p class="rep-foot">이 연애사주 풀이는 양력 '+fmtDate(s.y,s.m,s.d)+'생의 명식을 절기 기반 만세력으로 계산해 일간·일지·월지·십신·오행·용신·합충원진과 2027년 월별 흐름을 바탕으로 쓴 재미·자기이해용 콘텐츠입니다. 사람과 인연은 명식만으로 정해지지 않아요.</p>';
+  h+='<p class="rep-foot">이 연애운명 풀이는 양력 '+fmtDate(s.y,s.m,s.d)+'생의 명식을 절기 기반 만세력으로 계산해 일간·일지·월지·십신·오행·용신·합충원진과 2027년 월별 흐름을 바탕으로 쓴 재미·자기이해용 콘텐츠입니다. 사람과 인연은 명식만으로 정해지지 않아요.</p>';
   h+='</div>';
   h+='</section>';
 
@@ -4680,11 +4683,11 @@ var OPEN_CHAT_URL='https://open.kakao.com/o/snUWmS1i';
 var KAKAO_PAY_URL='https://qr.kakaopay.com/FFoYqL38n';
 
 var PRODUCTS={
-  love:{name:'연애사주 리포트',price:12900,orig:19900,partner:false,
-    lead:'타고난 연애 성향부터 만나게 될 사람, 결혼 가능성, 피해야 할 악연과 유혹 비법, 지금 나를 좋아하고 있는 사람이 있는지까지 01~10 열 개 챕터로 풀었어요. 지금은 15분 선착순 할인가 12,900원(정가 19,900원) — 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
-  newyear:{name:'심화 2027 신년운세',price:9900,partner:false,
+  love:{name:'연애운명',price:11900,orig:19900,partner:false,payKind:'payapp',payUrl:'https://www.payapp.kr/L/z4rcR0',
+    lead:'타고난 연애 성향부터 만나게 될 사람, 결혼 가능성, 피해야 할 악연과 유혹 비법, 지금 나를 좋아하고 있는 사람이 있는지까지 01~10 열 개 챕터로 풀었어요. 지금은 15분 선착순 할인가 11,900원(정가 19,900원, 약 40% 할인) — 페이앱으로 결제한 뒤 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
+  newyear:{name:'금전운명',price:11900,partner:false,payKind:'kakao',payUrl:KAKAO_PAY_URL,
     lead:'2027년 한 해, 어느 달에 돈이 들어오고 어느 달에 새는지 — 월별 흐름과 용신 보완 처방, 대운과 세운이 겹치는 자리까지 담았어요. 송금 후 아래 버튼을 누르면 이 화면에서 바로 열려요.'},
-  match:{name:'1:1 궁합 리포트',price:14900,partner:true,
+  match:{name:'궁합운명',price:14900,partner:true,payKind:'kakao',payUrl:KAKAO_PAY_URL,
     lead:'두 사람의 명식을 나란히 놓고, “이 사람이 나를 좋아할 확률”과 끌리는 이유·부딪히는 지점·오래 가는 조건까지 담았어요. 상대방 생년월일시를 넣고 송금한 뒤 버튼을 누르면 이 화면에서 바로 열려요.'}
 };
 var ORDER={pid:'newyear',open:false};
@@ -4772,12 +4775,20 @@ function openOrder(pid){
   if(t)t.textContent=p.name;
   if(pr)pr.innerHTML=won(p.price)+(p.orig?' <s class="order-orig">정가 '+won(p.orig)+'</s>':'');
   if(ld)ld.textContent=p.lead;
-  var amt=$('order-pay-amt');
-  if(amt)amt.textContent=won(p.price);
-  var pay=$('order-pay');
-  if(pay)pay.textContent='카카오페이로 '+won(p.price)+' 송금하기';
-  var vb=$('order-view');
-  if(vb)vb.textContent='입금 완료했어요 · 리포트 바로 보기';
+  var isPay=(p.payKind==='payapp');
+  var pt=$('order-pay-title'),pd=$('order-pay-desc'),pa=$('order-pay-payapp'),pk=$('order-pay-kakao');
+  if(pt)pt.textContent=isPay?'페이앱으로 결제하기':'카카오페이로 송금하기';
+  if(pd)pd.innerHTML=isPay
+    ?('버튼을 누르면 페이앱 결제 화면이 새 창으로 열려요. 카드·간편결제로 <span class="opay-amt">'+won(p.price)+'</span>을 결제해 주세요. 결제 후 이 창으로 돌아와 아래 2단계 버튼을 누르면 이 화면에서 바로 열려요.')
+    :('버튼을 누르면 카카오페이 송금 화면이 열려요. 금액이 <span class="opay-amt">'+won(p.price)+'</span>인지 확인하고 보내 주세요. 송금 후 이 창으로 돌아와 아래 2단계 버튼을 누르면 이 화면에서 바로 열려요.');
+  if(pa){pa.hidden=!isPay;pa.textContent='페이앱으로 '+won(p.price)+' 결제하기 ↗';}
+  if(pk){pk.hidden=isPay;pk.textContent='카카오페이로 '+won(p.price)+' 송금하기';}
+  var vt=$('order-view-title'),vd=$('order-view-desc'),vb=$('order-view');
+  if(vt)vt.textContent=isPay?'결제 완료했어요 · 바로 보기':'입금 완료했어요 · 바로 보기';
+  if(vd)vd.textContent=isPay
+    ?('결제를 마친 뒤 이 창으로 돌아와 아래 버튼을 누르면, 이 화면에서 '+p.name+' 리포트가 바로 열려요. 결제 링크는 새 창에서 열리고, 결제 여부를 자동으로 확인하지는 않아요.')
+    :('송금을 마쳤으면 아래 버튼을 누르세요. 이 창이 닫히고 아래 본문에 '+p.name+' 리포트 전체가 바로 열려요.');
+  if(vb)vb.textContent=isPay?'결제 완료 · 바로 보기':'입금 완료했어요 · 리포트 바로 보기';
   var bd=$('order-birth');
   if(bd)bd.innerHTML=summaryRows();
   var pb=$('order-partner-block');
@@ -4852,9 +4863,9 @@ function paintUnlocked(){
 /* --- 가린 예고 카드 · 핵심 미리보기 카드 · 하단 고정 CTA --- */
 var STICKY={pid:'love'};
 var STICKY_META={
-  love:{name:'연애사주 리포트',sub:'결제 후 바로 열람 · 12,900원'},
-  newyear:{name:'심화 2027 신년운세',sub:'결제 후 바로 열람 · 9,900원'},
-  match:{name:'1:1 궁합 리포트',sub:'결제 후 바로 열람 · 14,900원'}
+  love:{name:'연애운명',sub:'결제 후 바로 열람 · 11,900원'},
+  newyear:{name:'금전운명',sub:'결제 후 바로 열람 · 11,900원'},
+  match:{name:'궁합운명',sub:'결제 후 바로 열람 · 14,900원'}
 };
 function tsVal(v){return '<span class="ts-unit"><b class="ts-val">'+v+'</b><i class="ts-mark">가림</i></span>';}
 function tsRow(n,html){return '<li><span class="ts-n">'+n+'</span><span class="ts-t">'+html+'</span></li>';}
@@ -4896,7 +4907,7 @@ function buildLoveTeaserHtml(s){
     {k:'결혼 가능성',t:'그 사람과의 결혼 가능성 지수',v:tsVal(f.mar.score+'점')}
   ];
   return {teaser:teaserCard('내 풀이엔 이렇게 적혀 있어요',rows,'가린 칸은 내 생년월일로 채워져요. 무료 요약으로 먼저 확인해 보세요.'),
-          peek:peekCards('이 리포트에서 바로 확인하는 포인트',cards)};
+          peek:peekCards('연애운명에서 바로 확인하는 포인트',cards)};
 }
 function buildNewyearTeaserHtml(s){
   var a=analyzeSaju(s),ms=monthListScored(s,a);
@@ -4919,7 +4930,7 @@ function buildNewyearTeaserHtml(s){
     {k:'이직·계약',t:'결정을 내리기 좋은 달',v:tsVal(second.start.m+'월')}
   ];
   return {teaser:teaserCard('내 풀이엔 이렇게 적혀 있어요',rows,'가린 칸은 내 생년월일로 채워져요. 무료 요약으로 먼저 확인해 보세요.'),
-          peek:peekCards('이 리포트에서 바로 확인하는 포인트',cards)};
+          peek:peekCards('금전운명에서 바로 확인하는 포인트',cards)};
 }
 function buildMatchTeaserHtml(s,p){
   if(p){
@@ -4941,7 +4952,7 @@ function buildMatchTeaserHtml(s,p){
       {k:'오래 가는 조건',t:'두 사람 호감의 결',v:tsVal(cp.tier.label)}
     ];
     return {teaser:teaserCard('내 풀이엔 이렇게 적혀 있어요',rows,'가린 칸은 두 사람의 생년월일로 채워져요. 상대방 생년월일을 넣으면 바로 두 사람의 값으로 바뀌어요.'),
-            peek:peekCards('이 리포트에서 바로 확인하는 포인트',cards)};
+            peek:peekCards('궁합운명에서 바로 확인하는 포인트',cards)};
   }
   var q=[
     ['이 사람이 나를 좋아할 확률은 ','??%','이에요.'],
@@ -4958,7 +4969,7 @@ function buildMatchTeaserHtml(s,p){
     cards2.push({k:keys[i],t:titles[i],v:tsVal(q[i][1])});
   }
   return {teaser:teaserCard('내 풀이엔 이렇게 적혀 있어요',rows2,'상대방 생년월일을 넣으면 가린 칸이 두 사람의 값으로 채워져요. 상대를 입력하고 결제하면 이 화면에서 바로 열려요.'),
-          peek:peekCards('이 리포트에서 바로 확인하는 포인트',cards2)};
+          peek:peekCards('궁합운명에서 바로 확인하는 포인트',cards2)};
 }
 function paintTeasers(){
   try{
@@ -5127,7 +5138,7 @@ function paintDeal(){
   var tx=$('deal-txt'),lab=dealLabel();
   if(tx)tx.textContent=lab;
   var btn=$('deal-btn');
-  if(btn)btn.setAttribute('aria-label',lab+' · 연애사주 리포트 열기');
+  if(btn)btn.setAttribute('aria-label',lab+' · 연애운명 열기');
 }
 function paintLoveToc(){
   var box=$('love-toc');
